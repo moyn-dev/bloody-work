@@ -41,3 +41,17 @@ prompt 5 tokens, prefill 34.512 ms, decode 64 tokens in 340.475 ms, 187.9 tok/s
 4.8 tok/s llama.cpp 3.3
 4.2 tok/s llama.cpp 3.5
 5.9 tok/s llama.cpp 109.6
+
+===== measured again on 27 December, in turns, same model and prompt, on a busy Mac: no clear winner
+64 tokens: llama.blood 97.5, llama.cpp 75.3 64
+64 tokens: llama.blood 75.6, llama.cpp 66.4 64
+64 tokens: llama.blood 99.7, llama.cpp 41.2 64
+64 tokens: llama.blood 44.5, llama.cpp 68.6 64
+64 tokens: llama.blood 77.9, llama.cpp 104.5 64
+64 tokens: llama.blood 74.3, llama.cpp 70.9 64
+64 tokens: llama.blood 37.6, llama.cpp 93.4 64
+64 tokens: llama.blood 85.1, llama.cpp 40.6 64
+256 tokens: llama.blood 74.3, llama.cpp 67.3 256
+256 tokens: llama.blood 51.0, llama.cpp 53.8 256
+256 tokens: llama.blood 46.1, llama.cpp 63.8 256
+256 tokens: llama.blood 54.5, llama.cpp 82.9 256
