@@ -21,6 +21,33 @@ const calm=matchMedia("(prefers-reduced-motion: reduce)");
     g.beginPath();g.arc(0,0,r,0,7);const a=g.createRadialGradient(-r*.25,-r*.3,r*.2,0,0,r);a.addColorStop(0,face);a.addColorStop(.72,face);a.addColorStop(1,rim);g.fillStyle=a;g.fill();
     const d=g.createRadialGradient(r*.08,r*.1,0,0,0,r*.56);d.addColorStop(0,dent);d.addColorStop(.6,dent);d.addColorStop(1,dent+"00");g.fillStyle=d;g.beginPath();g.arc(0,0,r*.56,0,7);g.fill();return c};
 
+  /* On a phone the cells drift to the low side, and a shake stirs them.
+     Left and right count from upright. Up and down count from how the phone is usually held,
+     which this learns slowly, or every cell would lie at the bottom. */
+  const pull={x:0,y:0},want={x:0,y:0};let stir=0,rest=null,turned=0,at=0;
+  const lean=ev=>{
+    if(ev.beta===null||ev.gamma===null)return;
+    const b=ev.beta*Math.PI/180,g=ev.gamma*Math.PI/180,dx=Math.cos(b)*Math.sin(g),dy=-Math.sin(b);
+    const a=(screen.orientation?.angle??window.orientation??0)*Math.PI/180,right=dx*Math.cos(a)-dy*Math.sin(a),down=-dy*Math.cos(a)-dx*Math.sin(a);
+    const now=ev.timeStamp,dt=Math.min((now-at)/1000,1);at=now;
+    if(rest===null){rest=down;$("push").textContent="Push it, or tilt your phone.";$("tilt").hidden=true}
+    if(turned!==a){turned=a;rest=down}
+    rest+=(down-rest)*Math.min(dt/9,1);
+    const px=v=>Math.max(-160,Math.min(160,(Math.abs(v)<.04?0:v-Math.sign(v)*.04)*260));
+    want.x=px(right);want.y=px(down-rest)};
+  const shake=ev=>{const a=ev.acceleration;if(!a||a.x===null)return;const hit=Math.hypot(a.x,a.y,a.z);if(hit>11)stir=Math.max(stir,Math.min(1,(hit-7)/18))};
+  const settle=dt=>{const k=Math.min(dt*6,1);pull.x+=(want.x-pull.x)*k;pull.y+=(want.y-pull.y)*k;stir=stir<.02?0:stir*Math.exp(-dt*3.5)};
+  const feel=()=>{addEventListener("deviceorientation",lean);addEventListener("devicemotion",shake)};
+  if(matchMedia("(pointer:coarse)").matches&&window.DeviceOrientationEvent){
+    // Most phones share their motion at once. Where none arrives, as on an iPhone, it takes a tap and a yes.
+    feel();
+    const asks=[window.DeviceOrientationEvent,window.DeviceMotionEvent].filter(x=>x?.requestPermission);
+    if(asks.length){const b=$("tilt");setTimeout(()=>b.hidden=rest!==null,1200);b.onclick=async()=>{
+      let ok=false;try{ok=(await Promise.all(asks.map(x=>x.requestPermission()))).every(x=>x==="granted")}catch(err){console.warn("No motion:",err)}
+      b.hidden=true;if(!ok){$("push").textContent="Push it. Your phone did not share its motion.";return}
+      if(paused)hold.click()}}
+  }
+
   function setup(){
     const hb=head.getBoundingClientRect(),tb=title.getBoundingClientRect();
     W=hb.width;H=Math.min(hb.height,tb.bottom-hb.top+Math.max(14,Math.min(30,tb.height*.05)));
@@ -40,7 +67,7 @@ const calm=matchMedia("(prefers-reduced-motion: reduce)");
     for(let i=0;i<150;i++)step(1/60,1,false);
     draw();
   }
-  function step(dt,beat,on){e.stream_step(cells.at,count*S,field.at,w*h*F,w,h,unit,dt,SPEED*beat*(W<700?.7:1),mouse.x,mouse.y,on?Math.max(70,W*.085):0)}
+  function step(dt,beat,on){e.stream_step(cells.at,count*S,field.at,w*h*F,w,h,unit,dt,SPEED*beat*(W<700?.7:1),mouse.x,mouse.y,on?Math.max(70,W*.085):0,pull.x,pull.y,stir)}
   function draw(){
     const c=new Float32Array(e.memory.buffer,cells.at,count*S);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
     for(let i=0;i<count;i++){const o=i*S,r=c[o+6]*1.15*dpr,sq=.8+.2*Math.sin(c[o+7]),a=c[o+4],s=Math.sin(a),k=Math.cos(a);
@@ -48,7 +75,7 @@ const calm=matchMedia("(prefers-reduced-motion: reduce)");
   }
   // Two beats close together, then a rest: about 56 a minute.
   const heart=t=>{const p=(t/1070)%1,b=(at,wide)=>Math.exp(-(((p-at)/wide)**2));return .62+1.5*b(.12,.07)+.8*b(.34,.08)};
-  function tick(t){raf=0;const dt=Math.min((t-last)/1000||0,1/30);last=t;step(dt,heart(t),mouse.on);draw();run()}
+  function tick(t){raf=0;const dt=Math.min((t-last)/1000||0,1/30);last=t;settle(dt);step(dt,heart(t),mouse.on);draw();run()}
   function run(){if(!raf&&!paused&&seen&&!document.hidden&&!$("viewer").open)raf=requestAnimationFrame(tick)}
   window.wakeStream=run;
   const label=()=>{hold.textContent=paused?"Start the stream":"Pause the stream"};

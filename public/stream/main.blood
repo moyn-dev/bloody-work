@@ -144,8 +144,9 @@ pub fn stream_scatter(mut cells: [f32], field: [f32], w: u32, h: u32, unit: f32,
 
 /// Moves every cell by `dt` seconds. `speed` is the free flow in pixels a second.
 /// The pointer at `px`, `py` pushes cells within `reach` pixels; a reach of 0 means no pointer.
+/// `pullx`, `pully` is the drift of a tilted phone in pixels a second, and `stir` its shaking, from 0 to 1.
 @export("stream_step")
-pub fn stream_step(mut cells: [f32], field: [f32], w: u32, h: u32, unit: f32, dt: f32, speed: f32, px: f32, py: f32, reach: f32) {
+pub fn stream_step(mut cells: [f32], field: [f32], w: u32, h: u32, unit: f32, dt: f32, speed: f32, px: f32, py: f32, reach: f32, pullx: f32, pully: f32, stir: f32) {
     let wide = w.to_u64()
     let high = h.to_u64()
     let count = cells.len() / STRIDE
@@ -176,8 +177,8 @@ pub fn stream_step(mut cells: [f32], field: [f32], w: u32, h: u32, unit: f32, dt
         let r = cells[c + 6]
         let gx = x / unit
         let gy = y / unit
-        let wantx = sample(field, wide, high, gx, gy, 0) * speed
-        let wanty = sample(field, wide, high, gx, gy, 1) * speed
+        let wantx = sample(field, wide, high, gx, gy, 0) * speed + pullx
+        let wanty = sample(field, wide, high, gx, gy, 1) * speed + pully
         // Cells drift a little on their own, as real ones do.
         wanty += std.f32.sin(cells[c + 7] * 0.7 + n.to_f32()) * speed * 0.06
         let vx = cells[c + 2] + (wantx - cells[c + 2]) * ease
@@ -221,6 +222,12 @@ pub fn stream_step(mut cells: [f32], field: [f32], w: u32, h: u32, unit: f32, dt
                 vy += dy / d * push * 4.0
             }
         }
+        // A shake throws every cell its own way, and the way changes a few times a second.
+        if stir > 0.0 {
+            let turn = (cells[c + 7] * 9.0).to_u32()
+            vx += (chance(n.to_u32(), turn + 11) - 0.5) * stir * 9000.0 * dt
+            vy += (chance(n.to_u32(), turn + 7011) - 0.5) * stir * 9000.0 * dt
+        }
         let limit = r * 0.5
         x += vx * dt + std.f32.clamp(movex, -limit, limit)
         y += vy * dt + std.f32.clamp(movey, -limit, limit)
@@ -234,6 +241,11 @@ pub fn stream_step(mut cells: [f32], field: [f32], w: u32, h: u32, unit: f32, dt
                 x += nx / len * (r - gap) * 0.6
                 y += ny / len * (r - gap) * 0.6
                 cells[c + 5] += (nx * vy - ny * vx) / len * 0.0006
+                let into = (vx * nx + vy * ny) / len
+                if into < 0.0 {
+                    vx -= nx / len * into
+                    vy -= ny / len * into
+                }
             }
         }
         // The bottom is a wall too. The top is open, so cells may leave the picture halfway.
@@ -245,7 +257,16 @@ pub fn stream_step(mut cells: [f32], field: [f32], w: u32, h: u32, unit: f32, dt
             vx = speed
             vy = 0.0
         }
-        if x < -big * 1.5 { x = -big * 1.5 }
+        // Tilted far enough to the left, the stream runs backwards: out on the left, in on the right.
+        if x < -big * 1.5 {
+            x = -big * 1.5
+            if wantx < 0.0 {
+                x = across + big * 1.5
+                y = chance(n.to_u32(), 10 + (cells[c + 7] * 50.0).to_u32()) * tall
+                vx = wantx
+                vy = 0.0
+            }
+        }
         cells[c] = x
         cells[c + 1] = y
         cells[c + 2] = vx
@@ -294,7 +315,7 @@ test "cells stay out of the letter and in the stream" {
     let cells = zeros(200 * STRIDE)
     stream_scatter(mut cells, field, 60, 40, 10.0, 9.0)
     let start = cells[0]
-    for _ in 0..900 { stream_step(mut cells, field, 60, 40, 10.0, 0.016, 90.0, 0.0, 0.0, 0.0) }
+    for _ in 0..900 { stream_step(mut cells, field, 60, 40, 10.0, 0.016, 90.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0) }
     assert cells[0] != start
     for n in 0..200u64 {
         let x = cells[n * STRIDE]
@@ -303,4 +324,29 @@ test "cells stay out of the letter and in the stream" {
         assert y >= 0.0 && y <= 400.0
         assert !(x > 246.0 && x < 354.0 && y > 146.0 && y < 254.0)
     }
+}
+
+test "a tilt carries the cells along, and a shake loses none" {
+    let field = zeros(2400 * FIELD)
+    stream_solve(block(), mut field, 60, 40, 400)
+    let cells = zeros(200 * STRIDE)
+    stream_scatter(mut cells, field, 60, 40, 10.0, 9.0)
+    // Tilted down: the cells gather in the lower half.
+    for _ in 0..600 { stream_step(mut cells, field, 60, 40, 10.0, 0.016, 90.0, 0.0, 0.0, 0.0, 0.0, 160.0, 0.0) }
+    let low: u32 = 0
+    for n in 0..200u64 { if cells[n * STRIDE + 1] > 200.0 { low += 1 } }
+    assert low > 140
+    // Tilted to the left: the stream runs backwards, and all of it stays in the picture.
+    for _ in 0..600 { stream_step(mut cells, field, 60, 40, 10.0, 0.016, 90.0, 0.0, 0.0, 0.0, -160.0, 0.0, 1.0) }
+    for _ in 0..60 { stream_step(mut cells, field, 60, 40, 10.0, 0.016, 90.0, 0.0, 0.0, 0.0, -160.0, 0.0, 0.0) }
+    let back: u32 = 0
+    for n in 0..200u64 {
+        let x = cells[n * STRIDE]
+        let y = cells[n * STRIDE + 1]
+        if cells[n * STRIDE + 2] < 0.0 { back += 1 }
+        assert x > -40.0 && x < 640.0
+        assert y >= 0.0 && y <= 400.0
+        assert !(x > 246.0 && x < 354.0 && y > 146.0 && y < 254.0)
+    }
+    assert back > 150
 }
