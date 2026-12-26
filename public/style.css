@@ -31,8 +31,6 @@ h1 span+span{margin-left:.26em}
 .acts{display:flex;align-items:center;gap:26px;font-weight:600}
 .big{border:0;background:var(--ink);color:var(--plasma);font-weight:700;font-size:19px;padding:17px 28px;border-radius:99px;transition:background .15s}
 .big:hover{background:var(--cell);color:#fff}
-.big.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}
-.big.line:disabled{pointer-events:none;opacity:1;color:var(--ink);box-shadow:inset 0 0 0 1.5px #2a030b55}
 .about-stream{position:relative;margin-top:26px;font-size:15px}
 .about-stream button{background:none;border:0;padding:4px 0;margin-left:.5em;text-decoration:underline;text-underline-offset:4px}
 
@@ -52,6 +50,7 @@ h2{font:400 clamp(42px,6.4vw,104px)/.95 Bagel,sans-serif;letter-spacing:-.025em;
 .piece .verb{position:absolute;left:0;bottom:0;background:var(--plasma);font-weight:700;font-size:16px;padding:9px 16px 8px 14px;border-top-right-radius:20px;transition:background .15s,color .15s,padding .15s}
 .piece:hover .verb,.piece:focus-visible .verb{background:var(--cell);color:#fff;padding-right:26px}
 .piece b{display:block;font:400 clamp(23px,2vw,33px)/1.1 Bagel,sans-serif;letter-spacing:-.01em;margin-top:14px}
+.piece .big-screen{display:block;margin-top:4px;font-weight:600;font-size:16px}
 .piece .what{display:block;margin-top:4px;line-height:1.4;max-width:36em;color:#5d3a41}
 
 /* The heavy part */
@@ -124,7 +123,7 @@ pre{margin:0;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,mon
 
 /* One piece, full size */
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--deep);color:#fff;overflow:hidden}
-dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(322px,25vw,400px)}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,25vw,400px)}
 .v-stage{position:relative;background:#000;min-height:0;overflow:hidden}
 .v-stage>*{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
 .v-stage .poster{object-fit:cover;filter:brightness(.42)}
@@ -133,10 +132,12 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(322px,25vw,4
 .v-stage .wait{display:grid;place-content:center;text-align:center;font-weight:600;font-size:21px;padding:30px}
 .v-stage.ready .wait,.v-stage.ready .poster{display:none}
 .v-side{padding:22px 28px 30px;overflow-y:auto}
-.v-bar{display:flex;gap:8px;margin-bottom:clamp(28px,8vh,90px)}
+.v-bar{display:flex;gap:6px;margin-bottom:clamp(28px,8vh,90px)}
 .v-bar button,#v-full{background:none;border:2px solid #a8505e;border-radius:99px;padding:8px 16px;font-size:16px;font-weight:600}
 .v-bar button:hover,#v-full:hover{background:#fff;border-color:#fff;color:var(--ink)}
 #v-about{display:none}
+.v-bar button{flex:none;min-height:42px;padding:8px 12px;white-space:nowrap}
+.v-bar .arrow{display:grid;place-items:center;width:42px;padding:0}
 #v-close{margin-left:auto;background:var(--plasma);border-color:var(--plasma);color:var(--ink)}
 .v-side h2{font-size:clamp(34px,3.1vw,54px);color:var(--plasma);overflow-wrap:break-word}
 .v-side h3{font-size:18px;font-weight:700;margin:28px 0 4px}
@@ -148,11 +149,26 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(322px,25vw,4
 
 @media (max-width:860px){
   body{font-size:17px}
-  .plasma{padding-top:12px}
-  h1{font-size:min(29vw,30svh);align-self:end}
+  /* The first piece should show without a scroll, so the hero takes about two thirds of a phone. */
+  .plasma{min-height:0;grid-template-rows:auto auto;padding-top:68px;padding-bottom:26px}
+  h1{font-size:min(29vw,30svh)}
+  .plasma .more{display:none}
+  /* The stream's own buttons lie on the stream. */
+  .about-stream{position:absolute;z-index:1;top:12px;right:var(--side);left:var(--side);margin:0;display:flex;flex-wrap:wrap;justify-content:end;gap:8px}
+  .about-stream button{margin:0;padding:8px 14px;min-height:40px;border-radius:99px;background:var(--plasma);font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 2px var(--ink)}
+  .about-stream #tilt{background:var(--ink);color:var(--plasma)}
+  .about-stream button:disabled{opacity:1}
+  #push{display:none}
+  #push.note{display:block;order:3;width:100%;background:var(--ink);color:#fff;padding:10px 14px}
+  .work{padding-top:14px}
+  .work-top{display:block;margin-bottom:12px}
+  .work-top h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .kinds{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--side));padding-inline:var(--side);scrollbar-width:none}
+  .kinds button{flex:none;min-height:44px}
   h1 span+span{margin-left:.06em}
-  .intro{grid-template-columns:minmax(0,1fr)}
-  .acts{flex-wrap:wrap;gap:16px 24px}
+  .intro{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:32px}
+  .acts{flex-wrap:wrap;gap:12px 20px}
+  .big{font-size:18px;padding:14px 22px}
   .tools summary,.tools .in,.foot,.find,.give{grid-template-columns:minmax(0,1fr)}
   .find{gap:6px}.find label+select,.find input{margin-bottom:10px}
   .rows li{grid-template-columns:minmax(0,1fr) auto}
@@ -169,10 +185,12 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(322px,25vw,4
   .game .v-side{display:block;position:relative;padding:0;overflow:visible}
   .game .v-bar{position:relative;z-index:2;margin:0;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--deep)}
   .game .v-bar button{padding:8px 13px;min-height:44px}
+  .game .v-bar .arrow{width:44px;padding:0}
   .game #v-about{display:block}
   .game #v-about[aria-expanded=true]{background:#fff;border-color:#fff;color:var(--ink)}
   .game .v-info{position:absolute;z-index:1;left:0;right:0;bottom:100%;max-height:calc(62dvh - 60px);overflow-y:auto;padding:24px 20px;background:var(--deep);transition:transform .35s cubic-bezier(.3,0,.2,1),visibility 0s}
   .game.tucked .v-info{transform:translateY(100%);visibility:hidden;transition:transform .35s cubic-bezier(.3,0,.2,1),visibility 0s .35s}
   .game .v-stage .wait{align-content:start;padding-top:12vh}
 }
+@media (max-width:350px){.game .v-bar{gap:4px;padding-inline:8px}.game .v-bar button{padding:8px 9px}.game .v-bar .arrow{width:40px;padding:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

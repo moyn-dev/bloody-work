@@ -28,14 +28,13 @@
   <canvas id="stream" aria-hidden="true"></canvas>
   <h1><span>Bloody</span> <span>Work</span></h1>
   <div class="intro">
-    <p>What people build in <a href="https://blood-lang.org">Blood</a>, a brand-new programming language. We tried <span data-count="all">66</span> projects by hand. The best of them are right below.</p>
+    <p>What people build in <a href="https://blood-lang.org">Blood</a>, a brand-new programming language. We tried <span data-count="all">66</span> projects by hand. <span class="more">The best of them are right below.</span></p>
     <div class="acts">
       <button type="button" class="big" data-open="aquarium">Play the aquarium</button>
-      <button type="button" class="big line" id="tilt" hidden>Tilt to steer the blood</button>
-      <a href="#all">See every project</a>
+      <a href="#all">All <span data-count="all">66</span> projects</a>
     </div>
   </div>
-  <p class="about-stream">The stream is a Blood program too. <span id="push">Push it.</span> <button type="button" id="hold" aria-pressed="false">Pause the stream</button></p>
+  <p class="about-stream"><span class="more">The stream is a Blood program too.</span> <span id="push">Push it.</span> <button type="button" id="tilt" hidden>Tilt to steer</button> <button type="button" id="hold" aria-pressed="false">Pause the stream</button></p>
 </header>
 
 <main>
@@ -124,9 +123,10 @@
   <div class="v-stage" id="v-stage"></div>
   <div class="v-side">
     <div class="v-bar">
-      <button type="button" id="v-prev">Previous</button>
-      <button type="button" id="v-next">Next</button>
+      <button type="button" id="v-prev" class="arrow" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" id="v-next" class="arrow" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" id="v-about" aria-expanded="true" aria-controls="v-info">Info</button>
+      <button type="button" id="v-share">Share</button>
       <button type="button" id="v-close">Close</button>
     </div>
     <div class="v-info" id="v-info">

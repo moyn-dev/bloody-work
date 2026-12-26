@@ -30,7 +30,7 @@ const calm=matchMedia("(prefers-reduced-motion: reduce)");
     const b=ev.beta*Math.PI/180,g=ev.gamma*Math.PI/180,dx=Math.cos(b)*Math.sin(g),dy=-Math.sin(b);
     const a=(screen.orientation?.angle??window.orientation??0)*Math.PI/180,right=dx*Math.cos(a)-dy*Math.sin(a),down=-dy*Math.cos(a)-dx*Math.sin(a);
     const now=performance.now(),dt=Math.min((now-at)/1000,1);at=now;
-    if(rest===null){rest=down;$("push").textContent="Push it, or tilt your phone.";$("tilt").textContent="Tilt is on";$("tilt").disabled=true}
+    if(rest===null){rest=down;$("push").textContent="Push it, or tilt your phone.";$("tilt").textContent="Tilt is on";$("tilt").disabled=true;setTimeout(()=>$("tilt").hidden=true,2500)}
     if(turned!==a){turned=a;rest=down}
     rest+=(down-rest)*Math.min(dt/9,1);
     const px=v=>Math.max(-160,Math.min(160,(Math.abs(v)<.04?0:v-Math.sign(v)*.04)*260));
@@ -41,13 +41,13 @@ const calm=matchMedia("(prefers-reduced-motion: reduce)");
   if(matchMedia("(pointer:coarse)").matches&&window.DeviceOrientationEvent){
     // Most phones share their motion at once. Where none arrives, as on an iPhone, it takes a tap and a yes.
     feel();
-    const b=$("tilt"),ask=async x=>!x?.requestPermission||await x.requestPermission()==="granted";
+    const b=$("tilt"),note=text=>{b.hidden=true;$("push").textContent=text;$("push").className="note"},ask=async x=>!x?.requestPermission||await x.requestPermission()==="granted";
     if(window.DeviceOrientationEvent.requestPermission){if(/^Apple/.test(navigator.vendor))b.hidden=false;else setTimeout(()=>b.hidden=rest!==null,1000)}
     b.onclick=async()=>{
       let ok=false;try{ok=await ask(window.DeviceOrientationEvent)&&await ask(window.DeviceMotionEvent)}catch(err){console.warn("No motion:",err)}
-      if(!ok){b.hidden=true;$("push").textContent="Push it. Your phone said no to motion; close this tab and open the page again to be asked once more.";return}
+      if(!ok){note("Your phone said no to motion. Close this tab and open the page again to be asked once more.");return}
       feel();if(paused)hold.click();b.textContent="Now tilt your phone";
-      setTimeout(()=>{if(rest===null){b.hidden=true;$("push").textContent="Push it. Your phone said yes to motion but sends none."}},3000)};
+      setTimeout(()=>{if(rest===null){note("Your phone said yes to motion but sends none.")}},3000)};
   }
 
   function setup(){
@@ -99,10 +99,14 @@ const calm=matchMedia("(prefers-reduced-motion: reduce)");
 const KINDS={play:["Play here","Play"],film:["Films","Watch"],still:["Pictures","Look"],away:["Play at the source","See"]};
 let kind="",shown=PIECES;
 const wall=$("wall");
+const onPhone=()=>matchMedia("(pointer:coarse)").matches&&Math.min(innerWidth,innerHeight)<620;
 function layWall(){
   const narrow=innerWidth<620,mid=innerWidth<1000;
   const goals=narrow?[1.2]:mid?[2.6,1.7]:[3.05,4,1.95+1.2,4.3];
   shown=PIECES.filter(p=>!kind||p.kind===kind);
+  // On a phone, what plays well under a thumb comes first, and what needs room comes last.
+  const small=onPhone(),rank=p=>p.lead?-1:p.big?2:p.kind==="play"?0:1;
+  if(small)shown.sort((a,b)=>rank(a)-rank(b));
   const lines=[];let line=[],sum=0;
   for(const p of shown){line.push(p);sum+=p.ar;if(sum>=goals[lines.length%goals.length]){lines.push(line);line=[];sum=0}}
   if(line.length)lines.push(line);
@@ -112,6 +116,7 @@ function layWall(){
       const img=el("img",{src:"img/"+p.img,alt:p.alt,loading:i>1?"lazy":"eager",decoding:"async"}),pic=el("span",{className:"pic"},img,el("span",{className:"verb",textContent:KINDS[p.kind][1]}));
       pic.style.aspectRatio=p.ar;
       const b=el("button",{type:"button",className:"piece"},pic,el("b",{textContent:p.name}),el("span",{className:"what",textContent:p.line}));
+      if(small&&p.big)b.append(el("span",{className:"big-screen",textContent:"Better on a big screen"}));
       b.dataset.open=p.id;b.style.flex=`${p.ar} 1 0`;row.append(b)}
     // A short last row keeps the size of the others.
     const have=l.reduce((a,p)=>a+p.ar,0),need=goals[i%goals.length];
@@ -123,15 +128,20 @@ for(const k of ["",...Object.keys(KINDS)]){
   const b=el("button",{type:"button",textContent:k?KINDS[k][0]:"Everything"});b.setAttribute("aria-pressed",k===kind);
   b.onclick=()=>{kind=k;kinds.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));layWall()};kinds.append(b)}
 layWall();
+// The aquarium takes its time to fill on a phone, so there the big button starts the leading piece.
+if(onPhone()){const p=PIECES.find(p=>p.lead),b=document.querySelector(".big[data-open]");b.dataset.open=p.id;b.textContent="Play "+p.name}
 let width=innerWidth;addEventListener("resize",()=>{if(innerWidth!==width){width=innerWidth;layWall()}});
 
-/* One piece, full size. The address keeps its name, so it can be shared. */
+/* One piece, full size. The address keeps its name, so it can be shared.
+   Opening one adds a step to the history, so going back closes it. The next and the previous one take over that step. */
 const viewer=$("viewer"),stage=$("v-stage");
 let open=null,timer;
 const tuck=on=>{viewer.classList.toggle("tucked",on);$("v-about").setAttribute("aria-expanded",!on)};
 $("v-about").onclick=()=>tuck(!viewer.classList.contains("tucked"));
+const HOME="Bloody Work: what people build in Blood",inPiece=()=>PIECES.some(p=>"/"+p.id===location.pathname);
+const titleHere=()=>{const p=PROJECTS.find(p=>"/"+addressOf(p)===location.pathname);return p?p.name+": Bloody Work":HOME};
 function show(id){
-  const p=PIECES.find(x=>x.id===id);if(!p)return;open=p;clearTimeout(timer);viewer.classList.toggle("game",p.kind==="play");tuck(false);
+  const p=PIECES.find(x=>x.id===id);if(!p)return;if(leaving){wanted=id;return}open=p;clearTimeout(timer);viewer.classList.toggle("game",p.kind==="play");tuck(false);
   stage.className="v-stage";stage.replaceChildren();
   if(p.kind==="play"){
     const f=el("iframe",{title:p.name,src:`play/${p.id}/index.html${p.start||""}`,allow:"fullscreen; autoplay; gamepad"});f.setAttribute("sandbox","allow-scripts allow-pointer-lock");
@@ -147,12 +157,34 @@ function show(id){
   $("v-full").hidden=p.kind==="away"||!document.fullscreenEnabled;
   if(!viewer.open)viewer.showModal();
   viewer.querySelector(".v-side").scrollTop=$("v-info").scrollTop=0;
-  history.replaceState(null,"","/"+id);document.title=p.name.replaceAll("\u00ad","")+": Bloody Work";
+  if(location.pathname!=="/"+id||location.hash){if(inPiece()||location.hash)history.replaceState(history.state,"","/"+id);else history.pushState({opened:true},"","/"+id)}
+  document.title=p.name.replaceAll("\u00ad","")+": Bloody Work";
 }
 function near(by){const list=shown.includes(open)?shown:PIECES;show(list[(list.indexOf(open)+by+list.length)%list.length].id)}
-$("v-prev").onclick=()=>near(-1);$("v-next").onclick=()=>near(1);$("v-close").onclick=()=>viewer.close();
+$("v-prev").onclick=()=>near(-1);$("v-next").onclick=()=>near(1);$("v-close").onclick=()=>leave();
+// A phone opens its share sheet. Elsewhere the link is copied.
+const share=$("v-share"),sheet=matchMedia("(pointer:coarse)").matches&&!!navigator.share,shareName=sheet?"Share":"Copy link";share.textContent=shareName;
+share.onclick=async()=>{
+  const url=location.origin+"/"+open.id;
+  if(sheet){try{await navigator.share({title:open.name.replaceAll("\u00ad",""),url})}catch(err){if(err.name!=="AbortError")console.warn("Not shared:",err)}return}
+  try{await navigator.clipboard.writeText(url);share.textContent="Copied"}catch{share.textContent="Not copied"}
+  setTimeout(()=>share.textContent=shareName,1800)};
 $("v-full").onclick=()=>stage.requestFullscreen();
-viewer.addEventListener("close",()=>{if(viewer.open)return;clearTimeout(timer);stage.replaceChildren();const id=open?.id;open=null;history.replaceState(null,"","/");document.title="Bloody Work: what people build in Blood";wall.querySelector(`[data-open="${id}"]`)?.focus({preventScroll:true});window.wakeStream?.()});
+/* Every way out ends here: the button, Escape and going back. It runs once for each opening, as a second step back would leave the site. */
+let leaving=false,wanted=null;
+function leave(){
+  if(viewer.open)viewer.close();
+  if(!open)return;
+  const id=open.id;open=null;clearTimeout(timer);stage.replaceChildren();
+  if(inPiece()){if(history.state?.opened){leaving=true;history.back()}else history.replaceState(null,"","/")}
+  if(!leaving)document.title=titleHere();
+  wall.querySelector(`[data-open="${id}"]`)?.focus({preventScroll:true});window.wakeStream?.()}
+viewer.addEventListener("close",()=>{if(!viewer.open)leave()});
+addEventListener("popstate",()=>{
+  leaving=false;
+  if(wanted){const id=wanted;wanted=null;show(id)}
+  else if(inPiece())show(location.pathname.slice(1));
+  else{leave();document.title=titleHere()}});
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-open]");if(b)show(b.dataset.open)});
 // Links once had the form /#name. They still open.
 const byName=id=>{if(PIECES.some(p=>p.id===id))show(id)};
