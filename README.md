@@ -18,6 +18,7 @@ Use the form on [the page](https://bloody.work/#submit), or open an issue here w
 | `public/proof/` | our logs |
 | `public/stream/` | the bloodstream behind the title, in Blood |
 | `wrangler.jsonc` | the Cloudflare setup |
+| `www/` | sends `www.bloody.work` to `bloody.work` |
 
 ## Work on it
 
@@ -34,8 +35,10 @@ Then put the result into `stream.wasm`, and as base64 into `stream.js`.
 
 `npx wrangler deploy` publishes the site.
 
-## Whose work this is
+## Licence
 
-Every piece belongs to its author and keeps its own licence. The ones in `public/play/` are MIT. The pictures show the projects as they ran on our Mac. We are not part of the Blood project.
+Our own code is under the [MIT licence](LICENSE): the page, the bloodstream and the setup.
+
+It does not cover other people's work. Every piece belongs to its author and keeps its own licence. The ones in `public/play/` are MIT, each with its licence beside it. The pictures and films in `public/img/` show the projects as they ran on our Mac. The fonts are under the SIL Open Font License, see `public/fonts/`. We are not part of the Blood project.
 
 If a piece is yours and you want it changed or gone, open an issue.
