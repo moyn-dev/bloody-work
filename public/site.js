@@ -96,14 +96,17 @@ const calm=matchMedia("(prefers-reduced-motion: reduce)");
 })();
 
 /* The wall: rows of one height, so no picture is cropped to fit. */
-const KINDS={play:["Play here","Play"],film:["Films","Watch"],still:["Pictures","Look"],away:["Play at the source","See"]};
+const VERBS={play:"Play",film:"Watch",still:"Look",away:"See"};
+// What the row above the wall offers. The last ones have no pictures, so they lead to the full list.
+const TOPICS={"":"Everything",play:"Play here",games:"Games",nature:"Nature",physics:"Physics",three:"3D and light",art:"Art and music",build:"For builders"};
+const JUMPS=["Agents","Servers"];
 let kind="",shown=PIECES;
 const wall=$("wall");
 const onPhone=()=>matchMedia("(pointer:coarse)").matches&&Math.min(innerWidth,innerHeight)<620;
 function layWall(){
   const narrow=innerWidth<620,mid=innerWidth<1000;
   const goals=narrow?[1.2]:mid?[2.6,1.7]:[3.05,4,1.95+1.2,4.3];
-  shown=PIECES.filter(p=>!kind||p.kind===kind);
+  shown=PIECES.filter(p=>!kind||p.kind===kind||p.topics.split(" ").includes(kind));
   // On a phone, what plays well under a thumb comes first, and what needs room comes last.
   const small=onPhone(),rank=p=>p.lead?-1:p.big?2:p.kind==="play"?0:1;
   if(small)shown.sort((a,b)=>rank(a)-rank(b));
@@ -113,7 +116,7 @@ function layWall(){
   wall.replaceChildren(...lines.map((l,i)=>{
     const row=el("div",{className:"line"});
     for(const p of l){
-      const img=el("img",{src:"img/"+p.img,alt:p.alt,loading:i>1?"lazy":"eager",decoding:"async"}),pic=el("span",{className:"pic"},img,el("span",{className:"verb",textContent:KINDS[p.kind][1]}));
+      const img=el("img",{src:"img/"+p.img,alt:p.alt,loading:i>1?"lazy":"eager",decoding:"async"}),pic=el("span",{className:"pic"},img,el("span",{className:"verb",textContent:VERBS[p.kind]}));
       pic.style.aspectRatio=p.ar;
       const b=el("button",{type:"button",className:"piece"},pic,el("b",{textContent:p.name}),el("span",{className:"what",textContent:p.line}));
       if(small&&p.big)b.append(el("span",{className:"big-screen",textContent:"Better on a big screen"}));
@@ -124,9 +127,13 @@ function layWall(){
     return row}));
 }
 const kinds=document.querySelector(".kinds");
-for(const k of ["",...Object.keys(KINDS)]){
-  const b=el("button",{type:"button",textContent:k?KINDS[k][0]:"Everything"});b.setAttribute("aria-pressed",k===kind);
-  b.onclick=()=>{kind=k;kinds.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));layWall()};kinds.append(b)}
+for(const [k,name] of Object.entries(TOPICS)){
+  const b=el("button",{type:"button",textContent:name});b.setAttribute("aria-pressed",k===kind);
+  b.onclick=()=>{kind=k;kinds.querySelectorAll("[aria-pressed]").forEach(x=>x.setAttribute("aria-pressed",x===b));layWall();
+    kinds.scrollTo({left:b.offsetLeft-kinds.clientWidth/2+b.offsetWidth/2,behavior:calm.matches?"auto":"smooth"})};kinds.append(b)}
+for(const g of JUMPS){
+  const b=el("button",{type:"button",className:"jump",textContent:g});b.setAttribute("aria-label",g+", in the full list");
+  b.onclick=()=>{$("q").value="";$("g").value=g;list();$("all").scrollIntoView();$("g").focus({preventScroll:true})};kinds.append(b)}
 layWall();
 // The aquarium takes its time to fill on a phone, so there the big button starts the leading piece.
 if(onPhone()){const p=PIECES.find(p=>p.lead),b=document.querySelector(".big[data-open]");b.dataset.open=p.id;b.textContent="Play "+p.name}

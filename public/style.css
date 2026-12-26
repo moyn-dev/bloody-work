@@ -38,10 +38,11 @@ h1 span+span{margin-left:.26em}
 .work{background:var(--clear);padding:clamp(56px,8vw,120px) var(--side) clamp(64px,9vw,140px)}
 .work-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px 40px;margin-bottom:clamp(28px,4vw,56px)}
 h2{font:400 clamp(42px,6.4vw,104px)/.95 Bagel,sans-serif;letter-spacing:-.025em;text-wrap:balance}
-.kinds{display:flex;flex-wrap:wrap;gap:4px 24px}
+.kinds{position:relative;display:flex;flex-wrap:wrap;gap:4px 24px}
 .kinds button{background:none;border:0;padding:8px 0 5px;font-weight:600;border-bottom:3px solid transparent}
 .kinds button:hover{border-color:var(--plasma)}
 .kinds button[aria-pressed=true]{border-color:var(--cell)}
+.kinds .jump::after{content:"";display:inline-block;width:.5em;height:.5em;margin:0 0 .18em .5em;border:solid var(--cell);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .wall{display:grid;gap:clamp(30px,3.6vw,60px)}
 .line{display:flex;gap:clamp(14px,1.7vw,28px);align-items:start}
 .piece{min-width:0;display:block;padding:0;border:0;background:none;text-align:left}
