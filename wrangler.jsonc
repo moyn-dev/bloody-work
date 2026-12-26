@@ -3,6 +3,7 @@
   "name": "bloody-work",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
+  "build": { "command": "node pages.mjs" },
   "assets": { "directory": "./public", "not_found_handling": "404-page" },
   "routes": [{ "pattern": "bloody.work", "custom_domain": true }]
 }

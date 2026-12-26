@@ -65,3 +65,6 @@ const PROJECTS=[
 {"repo": "codingstark-dev/fever-dream", "stars": 1, "group": "Games and toys", "result": "Opened", "text": "1.5 ms for each dreamed frame here. No licence.", "name": "Fever Dream", "logs": []},
 {"repo": "ChannelMinusOne/rain", "stars": 0, "group": "Games and toys", "result": "Opened", "text": "Writes about 135 characters a second here.", "name": "Blood rain", "logs": []}
 ];
+
+// The address of a project: bloody.work/NAME. A project with one piece in the gallery shares the address of that piece.
+const addressOf=p=>{const own=PIECES.filter(x=>x.repo===p.repo);return own.length===1?own[0].id:p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};

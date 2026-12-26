@@ -10,6 +10,11 @@
 <meta property="og:title" content="Bloody Work">
 <meta property="og:description" content="What people build in Blood, tried by hand. Eight pieces play right here.">
 <meta property="og:image" content="https://bloody.work/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words Bloody Work in a stream of red blood cells on yellow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bloody Work">
 <meta property="og:url" content="https://bloody.work/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d3122a'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%239c0a1d'/%3E%3C/svg%3E">
@@ -120,8 +125,10 @@
     <div class="v-bar">
       <button type="button" id="v-prev">Previous</button>
       <button type="button" id="v-next">Next</button>
+      <button type="button" id="v-about" aria-expanded="true" aria-controls="v-info">Info</button>
       <button type="button" id="v-close">Close</button>
     </div>
+    <div class="v-info" id="v-info">
     <h2 id="v-name"></h2>
     <p id="v-text" class="v-text"></p>
     <p id="v-how"></p>
@@ -129,6 +136,7 @@
     <p id="v-did"></p>
     <p id="v-links" class="v-links"></p>
     <button type="button" id="v-full">Full screen</button>
+    </div>
   </div>
 </dialog>
 

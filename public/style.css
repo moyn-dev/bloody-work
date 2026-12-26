@@ -82,6 +82,8 @@ pre{margin:0;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,mon
 .rows a.n{font-weight:700;font-size:20px;text-decoration-color:#a8505e}
 .rows a.n:hover{text-decoration-color:var(--plasma)}
 .rows small{display:block;color:var(--pale);font-size:15px;overflow-wrap:anywhere}
+.rows .copy{display:inline-block;padding:4px 0;font-size:15px;color:var(--pale)}
+.rows li.here{background:#5a1222;box-shadow:0 0 0 14px #5a1222;border-radius:2px}
 .rows .r{font-weight:600}
 .rows .r.good{color:var(--plasma)}
 .rows .logs{font-size:15px;color:var(--pale)}
@@ -132,6 +134,7 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,25vw,4
 .v-bar{display:flex;gap:8px;margin-bottom:clamp(28px,8vh,90px)}
 .v-bar button,#v-full{background:none;border:2px solid #a8505e;border-radius:99px;padding:8px 16px;font-size:16px;font-weight:600}
 .v-bar button:hover,#v-full:hover{background:#fff;border-color:#fff;color:var(--ink)}
+#v-about{display:none}
 #v-close{margin-left:auto;background:var(--plasma);border-color:var(--plasma);color:var(--ink)}
 .v-side h2{font-size:clamp(34px,3.1vw,54px);color:var(--plasma);overflow-wrap:break-word}
 .v-side h3{font-size:18px;font-weight:700;margin:28px 0 4px}
@@ -156,5 +159,18 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,25vw,4
   .v-side{display:flex;flex-direction:column;padding:12px 20px 26px}
   .v-bar{margin-bottom:20px}
   #v-full{align-self:start}
+}
+/* On a phone a game gets the whole screen. The info covers it while it loads, then slides away. */
+@media (max-width:860px),(max-height:500px){
+  dialog.game[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .game .v-stage{grid-row:1}
+  .game .v-side{display:block;position:relative;padding:0;overflow:visible}
+  .game .v-bar{position:relative;z-index:2;margin:0;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--deep)}
+  .game .v-bar button{padding:8px 13px;min-height:44px}
+  .game #v-about{display:block}
+  .game #v-about[aria-expanded=true]{background:#fff;border-color:#fff;color:var(--ink)}
+  .game .v-info{position:absolute;z-index:1;left:0;right:0;bottom:100%;max-height:calc(62dvh - 60px);overflow-y:auto;padding:24px 20px;background:var(--deep);transition:transform .35s cubic-bezier(.3,0,.2,1),visibility 0s}
+  .game.tucked .v-info{transform:translateY(100%);visibility:hidden;transition:transform .35s cubic-bezier(.3,0,.2,1),visibility 0s .35s}
+  .game .v-stage .wait{align-content:start;padding-top:12vh}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

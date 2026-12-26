@@ -96,32 +96,35 @@ let width=innerWidth;addEventListener("resize",()=>{if(innerWidth!==width){width
 /* One piece, full size. The address keeps its name, so it can be shared. */
 const viewer=$("viewer"),stage=$("v-stage");
 let open=null,timer;
+const tuck=on=>{viewer.classList.toggle("tucked",on);$("v-about").setAttribute("aria-expanded",!on)};
+$("v-about").onclick=()=>tuck(!viewer.classList.contains("tucked"));
 function show(id){
-  const p=PIECES.find(x=>x.id===id);if(!p)return;open=p;clearTimeout(timer);
+  const p=PIECES.find(x=>x.id===id);if(!p)return;open=p;clearTimeout(timer);viewer.classList.toggle("game",p.kind==="play");tuck(false);
   stage.className="v-stage";stage.replaceChildren();
   if(p.kind==="play"){
     const f=el("iframe",{title:p.name,src:`play/${p.id}/index.html`,allow:"fullscreen; autoplay; gamepad"});f.setAttribute("sandbox","allow-scripts allow-pointer-lock");
-    f.onload=()=>{timer=setTimeout(()=>{stage.classList.add("ready");f.focus()},p.slow?24000:1600)};
+    f.onload=()=>{timer=setTimeout(()=>{stage.classList.add("ready");f.focus();tuck(true)},p.slow?24000:1600)};
     stage.append(el("img",{className:"poster",src:"img/"+p.img,alt:""}),f,el("p",{className:"wait",textContent:p.slow?"Growing. The first time, this one takes about half a minute.":`Starting ${p.name}…`}));
   }else if(p.video){stage.append(el("video",{src:"img/"+p.video,poster:"img/"+p.img,controls:true,loop:true,muted:true,playsInline:true,autoplay:!calm.matches}))}
   else stage.append(el("img",{src:"img/"+p.img,alt:p.alt}));
-  $("v-name").textContent=p.name;$("v-text").textContent=p.line;$("v-how").textContent=p.how||"";$("v-how").hidden=!p.how;$("v-did").textContent=p.did;
+  $("v-name").textContent=p.name;$("v-text").textContent=p.line;$("v-how").textContent=(matchMedia("(pointer:coarse)").matches&&p.touch)||p.how||"";$("v-how").hidden=!p.how;$("v-did").textContent=p.did;
   const links=[el("a",{href:gh(p.repo),textContent:p.kind==="away"?`Get it from ${p.by} on GitHub`:p.by==="moyn-dev"?"See the code":`See the code by ${p.by}`})];
   if(p.more)links.unshift(...p.more.map(([textContent,href])=>el("a",{href,textContent})));
   if(p.kind==="play")links.push(el("a",{href:`play/${p.id}/LICENSE`,textContent:"MIT licence"}));
   $("v-links").replaceChildren(...links);
   $("v-full").hidden=p.kind==="away"||!document.fullscreenEnabled;
   if(!viewer.open)viewer.showModal();
-  viewer.querySelector(".v-side").scrollTop=0;
-  history.replaceState(null,"","#"+id);
+  viewer.querySelector(".v-side").scrollTop=$("v-info").scrollTop=0;
+  history.replaceState(null,"","/"+id);document.title=p.name.replaceAll("\u00ad","")+": Bloody Work";
 }
 function near(by){const list=shown.includes(open)?shown:PIECES;show(list[(list.indexOf(open)+by+list.length)%list.length].id)}
 $("v-prev").onclick=()=>near(-1);$("v-next").onclick=()=>near(1);$("v-close").onclick=()=>viewer.close();
 $("v-full").onclick=()=>stage.requestFullscreen();
-viewer.addEventListener("close",()=>{if(viewer.open)return;clearTimeout(timer);stage.replaceChildren();const id=open?.id;open=null;history.replaceState(null,"",location.pathname+location.search);wall.querySelector(`[data-open="${id}"]`)?.focus({preventScroll:true});window.wakeStream?.()});
+viewer.addEventListener("close",()=>{if(viewer.open)return;clearTimeout(timer);stage.replaceChildren();const id=open?.id;open=null;history.replaceState(null,"","/");document.title="Bloody Work: what people build in Blood";wall.querySelector(`[data-open="${id}"]`)?.focus({preventScroll:true});window.wakeStream?.()});
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-open]");if(b)show(b.dataset.open)});
-const byName=()=>{const id=location.hash.slice(1);if(PIECES.some(p=>p.id===id))show(id)};
-addEventListener("hashchange",byName);byName();
+// Links once had the form /#name. They still open.
+const byName=id=>{if(PIECES.some(p=>p.id===id))show(id)};
+addEventListener("hashchange",()=>byName(location.hash.slice(1)));byName(location.hash.slice(1)||location.pathname.slice(1));
 
 /* Tools */
 TOOLS.forEach((t,i)=>{
@@ -143,10 +146,14 @@ function list(){
   $("rows").replaceChildren(...hits.map(p=>{
     const t=el("div",{className:"t"},el("p",{textContent:p.text}));
     if(p.logs.length)t.append(el("p",{className:"logs"},"Our logs: ",...p.logs.map(f=>el("a",{href:"proof/"+f,textContent:f.split("--")[1].replace(/\.txt$/,"")}))));
-    return el("li",{},el("div",{},el("a",{className:"n",href:gh(p.repo),textContent:p.name}),el("small",{textContent:`by ${p.repo.split("/")[0]}${p.stars===null?"":`, ${p.stars.toLocaleString("en")} ${p.stars===1?"star":"stars"}`}`})),
+    const to=addressOf(p),copy=el("a",{className:"copy",href:"/"+to,textContent:"Copy link"});copy.setAttribute("aria-label","Copy the link to "+p.name);
+    copy.onclick=async ev=>{if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();try{await navigator.clipboard.writeText(copy.href);copy.textContent="Copied";setTimeout(()=>copy.textContent="Copy link",1800)}catch{location.href=copy.href}};
+    return el("li",{id:"at-"+to},el("div",{},el("a",{className:"n",href:gh(p.repo),textContent:p.name}),el("small",{textContent:`by ${p.repo.split("/")[0]}${p.stars===null?"":`, ${p.stars.toLocaleString("en")} ${p.stars===1?"star":"stars"}`}`}),copy),
       el("span",{className:"r"+(p.result==="Works"?" good":""),textContent:p.result}),t)}));
 }
 $("q").oninput=list;$("g").onchange=list;list();
+// An address like /temporal-mini leads to its row.
+{const row=!open&&!location.hash&&$("at-"+location.pathname.slice(1));if(row){row.classList.add("here");document.fonts.ready.then(()=>row.scrollIntoView({block:"center",behavior:"instant"}))}}
 
 /* Submit: the page fills in a GitHub issue, and the sender posts it there.
    SUBMIT_TO is the public repo that takes the issues, as "owner/name". While it is empty,

@@ -13,6 +13,8 @@ Use the form on [the page](https://bloody.work/#submit), or open an issue here w
 | Path | What it holds |
 | --- | --- |
 | `public/pieces.js` | the gallery: one entry for each piece, in order |
+| `pages.mjs` | writes a page for each entry, so `bloody.work/aquarium` has its own title and picture |
+| `public/img/share/` | the picture a shared link shows, 1200 by 630, one for each piece |
 | `public/projects.js` | every project we tried, with the result |
 | `public/play/` | the pieces that run in the page, each with its licence |
 | `public/proof/` | our logs |
@@ -22,7 +24,9 @@ Use the form on [the page](https://bloody.work/#submit), or open an issue here w
 
 ## Work on it
 
-There is no build step. Serve `public/` with any web server, for example `python3 -m http.server --directory public`.
+`npx wrangler dev` serves the site. It first runs `pages.mjs`, which writes the pages of the entries into `public/`; git leaves them out.
+
+A new piece needs a share picture: `ffmpeg -i public/img/NAME.jpg -vf "scale=1200:630:force_original_aspect_ratio=increase,crop=1200:630" -q:v 3 public/img/share/ID.jpg`.
 
 After a change to `public/stream/main.blood`, build it with Blood 0.0.20 and `wasm-ld`, in a folder of its own with `package.blood`:
 
