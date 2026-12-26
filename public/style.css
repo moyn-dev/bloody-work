@@ -50,6 +50,8 @@ h2{font:400 clamp(42px,6.4vw,104px)/.95 Bagel,sans-serif;letter-spacing:-.025em;
 .piece img{display:block;width:100%;height:100%;object-fit:cover}
 .piece .verb{position:absolute;left:0;bottom:0;background:var(--plasma);font-weight:700;font-size:16px;padding:9px 16px 8px 14px;border-top-right-radius:20px;transition:background .15s,color .15s,padding .15s}
 .piece:hover .verb,.piece:focus-visible .verb{background:var(--cell);color:#fff;padding-right:26px}
+.new{background:var(--cell);color:#fff;font-weight:700;font-size:16px;line-height:1.2}
+.piece .new{position:absolute;right:0;top:0;padding:8px 14px 9px 16px;border-bottom-left-radius:20px}
 .piece b{display:block;font:400 clamp(23px,2vw,33px)/1.1 Bagel,sans-serif;letter-spacing:-.01em;margin-top:14px}
 .piece .big-screen{display:block;margin-top:4px;font-weight:600;font-size:16px}
 .piece .what{display:block;margin-top:4px;line-height:1.4;max-width:36em;color:#5d3a41}
@@ -82,6 +84,7 @@ pre{margin:0;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,mon
 .rows{list-style:none;padding:0}
 .rows li{display:grid;grid-template-columns:minmax(0,17em) 8.5em minmax(0,1fr);gap:4px 32px;padding:17px 0;border-top:1px solid #6d1d2c}
 .rows a.n{font-weight:700;font-size:20px;text-decoration-color:#a8505e}
+.rows .new{margin-left:10px;padding:2px 9px;border-radius:9px;font-size:15px}
 .rows a.n:hover{text-decoration-color:var(--plasma)}
 .rows small{display:block;color:var(--pale);font-size:15px;overflow-wrap:anywhere}
 .rows .copy{display:inline-block;padding:4px 0;font-size:15px;color:var(--pale)}

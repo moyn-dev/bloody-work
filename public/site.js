@@ -98,7 +98,7 @@ const calm=matchMedia("(prefers-reduced-motion: reduce)");
 /* The wall: rows of one height, so no picture is cropped to fit. */
 const VERBS={play:"Play",film:"Watch",still:"Look",away:"See"};
 // What the row above the wall offers. The last ones have no pictures, so they lead to the full list.
-const TOPICS={"":"Everything",play:"Play here",games:"Games",nature:"Nature",physics:"Physics",three:"3D and light",art:"Art and music",build:"For builders"};
+const TOPICS={"":"Everything",...(PIECES.some(isNew)&&{new:"New"}),play:"Play here",games:"Games",nature:"Nature",physics:"Physics",three:"3D and light",art:"Art and music",build:"For builders"};
 const JUMPS=["Agents","Servers"];
 let kind="",shown=PIECES;
 const wall=$("wall");
@@ -106,7 +106,7 @@ const onPhone=()=>matchMedia("(pointer:coarse)").matches&&Math.min(innerWidth,in
 function layWall(){
   const narrow=innerWidth<620,mid=innerWidth<1000;
   const goals=narrow?[1.2]:mid?[2.6,1.7]:[3.05,4,1.95+1.2,4.3];
-  shown=PIECES.filter(p=>!kind||p.kind===kind||p.topics.split(" ").includes(kind));
+  shown=PIECES.filter(p=>!kind||(kind==="new"&&isNew(p))||p.kind===kind||p.topics.split(" ").includes(kind));
   // On a phone, what plays well under a thumb comes first, and what needs room comes last.
   const small=onPhone(),rank=p=>p.lead?-1:p.big?2:p.kind==="play"?0:1;
   if(small)shown.sort((a,b)=>rank(a)-rank(b));
@@ -117,7 +117,7 @@ function layWall(){
     const row=el("div",{className:"line"});
     for(const p of l){
       const img=el("img",{src:"img/"+p.img,alt:p.alt,loading:i>1?"lazy":"eager",decoding:"async"}),pic=el("span",{className:"pic"},img,el("span",{className:"verb",textContent:VERBS[p.kind]}));
-      pic.style.aspectRatio=p.ar;
+      pic.style.aspectRatio=p.ar;if(isNew(p))pic.append(el("span",{className:"new",textContent:"New"}));
       const b=el("button",{type:"button",className:"piece"},pic,el("b",{textContent:p.name}),el("span",{className:"what",textContent:p.line}));
       if(small&&p.big)b.append(el("span",{className:"big-screen",textContent:"Better on a big screen"}));
       b.dataset.open=p.id;b.style.flex=`${p.ar} 1 0`;row.append(b)}
@@ -209,17 +209,17 @@ const n=r=>PROJECTS.filter(p=>p.result===r).length;
 document.querySelectorAll("[data-count=all]").forEach(x=>x.textContent=PROJECTS.length);
 $("tally").textContent=`${n("Works")} worked, ${n("Partly")} worked in part, ${n("Does not build")} did not build, and ${n("Untried")} built but could not be tried here. ${n("Opened")} we only opened.`;
 const groups=[...new Set(PROJECTS.map(p=>p.group))];
-$("g").append(el("option",{value:"",textContent:"All kinds"}),...groups.map(g=>el("option",{value:g,textContent:g})),el("option",{value:"!",textContent:"Had trouble"}));
+$("g").append(el("option",{value:"",textContent:"All kinds"}),...(PROJECTS.some(isNew)?[el("option",{value:"new",textContent:"New"})]:[]),...groups.map(g=>el("option",{value:g,textContent:g})),el("option",{value:"!",textContent:"Had trouble"}));
 function list(){
   const q=$("q").value.trim().toLowerCase(),g=$("g").value;
-  const hits=PROJECTS.filter(p=>(!g||(g==="!"?!["Works","Opened"].includes(p.result):p.group===g))&&(!q||`${p.name} ${p.repo} ${p.text} ${p.group}`.toLowerCase().includes(q)));
+  const hits=PROJECTS.filter(p=>(!g||(g==="new"?isNew(p):g==="!"?!["Works","Opened"].includes(p.result):p.group===g))&&(!q||`${p.name} ${p.repo} ${p.text} ${p.group}`.toLowerCase().includes(q)));
   $("found").textContent=hits.length?`${hits.length} ${hits.length===1?"project":"projects"}`:"No project matches. Try a shorter word, or choose All kinds.";
   $("rows").replaceChildren(...hits.map(p=>{
     const t=el("div",{className:"t"},el("p",{textContent:p.text}));
     if(p.logs.length)t.append(el("p",{className:"logs"},"Our logs: ",...p.logs.map(f=>el("a",{href:"proof/"+f,textContent:f.split("--")[1].replace(/\.txt$/,"")}))));
     const to=addressOf(p),copy=el("a",{className:"copy",href:"/"+to,textContent:"Copy link"});copy.setAttribute("aria-label","Copy the link to "+p.name);
     copy.onclick=async ev=>{if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();try{await navigator.clipboard.writeText(copy.href);copy.textContent="Copied";setTimeout(()=>copy.textContent="Copy link",1800)}catch{location.href=copy.href}};
-    return el("li",{id:"at-"+to},el("div",{},el("a",{className:"n",href:gh(p.repo),textContent:p.name}),el("small",{textContent:`by ${p.repo.split("/")[0]}${p.stars===null?"":`, ${p.stars.toLocaleString("en")} ${p.stars===1?"star":"stars"}`}`}),copy),
+    return el("li",{id:"at-"+to},el("div",{},el("a",{className:"n",href:gh(p.repo),textContent:p.name}),...(isNew(p)?[el("span",{className:"new",textContent:"New"})]:[]),el("small",{textContent:`by ${p.repo.split("/")[0]}${p.stars===null?"":`, ${p.stars.toLocaleString("en")} ${p.stars===1?"star":"stars"}`}`}),copy),
       el("span",{className:"r"+(p.result==="Works"?" good":""),textContent:p.result}),t)}));
 }
 $("q").oninput=list;$("g").onchange=list;list();
