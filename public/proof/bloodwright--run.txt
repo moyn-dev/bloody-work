@@ -1,0 +1,19 @@
+# bloodwright, commit d661d6a, Blood 0.0.23, macOS on Apple silicon, 26 December 2026
+# Run in a sandbox that reaches only this machine.
+$ cd driver && blood check && blood test && blood build
+ok: check
+ok listed=0 picked=2 executed=2 passed=2 failed=0 skipped=0 refused=0
+ok: built bloodwright.main
+
+$ BLOODWRIGHT_BROWSER_PATH=./blood-browser ./bloodwright probe
+Chrome/151.0.0.0
+
+# The direct JavaScript client (packages/bloodwright/direct.js) with Blood Browser, on a page of ours:
+launched in 226 ms
+Chrome/151.0.0.0
+title: Before
+after typing and a click: Hello Blood | Hello Blood
+screenshot: 7137 bytes
+closed
+
+# Not tried: Chrome, which cannot start in our sandbox even by itself, the Playwright adapter and the Python one.
