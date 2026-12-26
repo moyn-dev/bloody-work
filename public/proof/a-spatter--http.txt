@@ -1,0 +1,33 @@
+$ http://127.0.0.1:9445/todos/
+{"title":"Not Found","status":404}  [404]
+$ -XPOST http://127.0.0.1:9445/users/register -d {"name":"ada","password":"correct horse battery"}
+{"name":"ada"}  [201]
+$ -XPOST http://127.0.0.1:9445/users/register -d {"name":"ada","password":"correct horse battery"}
+{"title":"Conflict","status":409}  [409]
+$ -XPOST http://127.0.0.1:9445/users/register -d {"name":"bo","password":"x"}
+{"title":"Unprocessable Content","status":422,"errors":{"password":["must be 8 to 200 characters"]}}  [422]
+$ http://127.0.0.1:9445/users/me
+{"name":"ada"}  [200]
+$ -XPOST http://127.0.0.1:9445/todos/ -d {"title":"ship it"}
+{"title":"Not Found","status":404}  [404]
+$ http://127.0.0.1:9445/todos/
+{"title":"Not Found","status":404}  [404]
+$ -XPOST http://127.0.0.1:9445/users/logout
+  [204]
+$ http://127.0.0.1:9445/users/me
+{"title":"Unauthorized","status":401}  [401]
+$ -o /dev/null http://127.0.0.1:9445/docs
+  [404]
+--- without the trailing slash
+$ http://127.0.0.1:9445/todos
+{"title":"Unauthorized","status":401}  [401]
+$ -XPOST http://127.0.0.1:9445/users/login -d {"name":"ada","password":"wrong wrong"}
+{"title":"Unauthorized","status":401}  [401]
+$ -XPOST http://127.0.0.1:9445/users/login -d {"name":"ada","password":"correct horse battery"}
+{"name":"ada"}  [200]
+$ -XPOST http://127.0.0.1:9445/todos -d {"title":"ship it"}
+{"id":1,"title":"ship it","done":false}  [201]
+$ http://127.0.0.1:9445/todos
+[{"id":1,"title":"ship it","done":false}]  [200]
+$ http://127.0.0.1:9445/todos/1
+{"id":1,"title":"ship it","done":false}  [200]

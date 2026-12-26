@@ -1,0 +1,3 @@
+# commands: see the scripts beside this file and rooms/b-*; build output:
+ok: built rivet.cli.main -> build/rivet
+rivet check/mesh/mass/clash/export/plate on bracket.riv. Own STL reader: 7360 triangles, volume 116645.12 mm3 (rivet 116645.29), every edge paired

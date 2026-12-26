@@ -1,0 +1,64 @@
+namespace app
+
+priv fn boxed(title: str) -> batatui.Block {
+    batatui.Block { title: title.clone(), kind: .Rounded, border_style: batatui.fg(.Rgb(120,44,52)), title_style: batatui.Style { fg: .Rgb(255,138,96), add: batatui.BOLD } }
+}
+priv fn gauge(name: str, ratio: f64, c: batatui.Color, r: batatui.Rect, mut b: batatui.Buffer) {
+    batatui.Gauge { ratio, unicode: true, gauge_style: batatui.Style { fg: c, bg: .Rgb(44,24,28) }, label: .Some(batatui.span(name, batatui.mods(batatui.BOLD))) }.render(r, mut b)
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let area = batatui.rect(0, 0, 104, 34)
+    let f = batatui.Terminal {}.frame(area)
+    f.buffer.paint(area, batatui.Style { fg: .Rgb(236,220,208), bg: .Rgb(20,13,15) })
+    let rows = batatui.split(area, .Vertical, [.Length(17), .Min(4)], 0)
+    let top = batatui.split(rows[0], .Horizontal, [.Percentage(56), .Min(10)], 0)
+    let low = batatui.split(rows[1], .Horizontal, [.Percentage(56), .Min(10)], 0)
+
+    let b1 = boxed(" New Blood repos a day ")
+    b1.render(top[0], mut f.buffer)
+    batatui.BarChart { bar_width: 6, bar_gap: 2, maximum: .Some(340), groups: [batatui.BarGroup { bars: [batatui.Bar { value: 1, label: "Dec 20", style: batatui.fg(.Rgb(110,20,34)), value_style: batatui.Style { fg: .Rgb(255,240,226), bg: .Rgb(110,20,34), add: batatui.BOLD } }, batatui.Bar { value: 5, label: "Dec 21", style: batatui.fg(.Rgb(130,26,38)), value_style: batatui.Style { fg: .Rgb(255,240,226), bg: .Rgb(130,26,38), add: batatui.BOLD } }, batatui.Bar { value: 47, label: "Dec 22", style: batatui.fg(.Rgb(150,32,42)), value_style: batatui.Style { fg: .Rgb(255,240,226), bg: .Rgb(150,32,42), add: batatui.BOLD } }, batatui.Bar { value: 327, label: "Dec 23", style: batatui.fg(.Rgb(170,38,46)), value_style: batatui.Style { fg: .Rgb(255,240,226), bg: .Rgb(170,38,46), add: batatui.BOLD } }, batatui.Bar { value: 236, label: "Dec 24", style: batatui.fg(.Rgb(190,44,50)), value_style: batatui.Style { fg: .Rgb(255,240,226), bg: .Rgb(190,44,50), add: batatui.BOLD } }, batatui.Bar { value: 320, label: "Dec 25", style: batatui.fg(.Rgb(210,50,54)), value_style: batatui.Style { fg: .Rgb(255,240,226), bg: .Rgb(210,50,54), add: batatui.BOLD } }, batatui.Bar { value: 259, label: "Dec 26", style: batatui.fg(.Rgb(230,56,58)), value_style: batatui.Style { fg: .Rgb(255,240,226), bg: .Rgb(230,56,58), add: batatui.BOLD } }] }] }.render(b1.inner(top[0]).inner(1, 0), mut f.buffer)
+
+    let b2 = boxed(" Orbit, drawn in braille ")
+    b2.render(top[1], mut f.buffer)
+    let inner = b2.inner(top[1])
+    let c = batatui.Canvas.new(inner, batatui.Bounds { left: -40.0, right: 40.0, bottom: -26.0, top: 26.0 }, .Braille)
+    for i in 0..5 { c.circle(batatui.point(0.0, 0.0), 5.0 + i.to_f64() * 5.0, .Rgb(90 + i.to_u8() * 30, 40, 50)) }
+    for i in 0..900 {
+        let t = i.to_f64() * 0.0349
+        let r = 24.0 * std.f64.cos(t * 2.2)
+        c.dot(batatui.point(r * std.f64.cos(t) * 1.4, r * std.f64.sin(t)), .Rgb(255, 150, 96))
+    }
+    c.finish(mut f.buffer)
+
+    let b3 = boxed(" Most starred since 21 December ")
+    b3.render(low[0], mut f.buffer)
+    let sel = batatui.Selection { selected: .Some(2) }
+    batatui.Table {
+        rows: [
+            batatui.row(["bloodshot", "2482", "MIT"]),
+            batatui.row(["blood-browser", "1780", "MIT"]),
+            batatui.row(["dormer", "442", "MIT"]),
+            batatui.row(["blood-native", "351", "MIT"]),
+            batatui.row(["firecrawl-blood", "182", "AGPL-3.0"]),
+            batatui.row(["llama.blood", "128", "MIT"]),
+            batatui.row(["microgpt-blood", "116", "MIT"]),
+            batatui.row(["BloodDB", "95", "MIT"]),
+            batatui.row(["batatui", "93", "MIT"]),
+            batatui.row(["clot", "86", "MIT"]),
+            batatui.row(["awesome-blood", "79", "Apache-2.0"])
+        ],
+        widths: [.Length(24), .Length(10), .Min(8)],
+        header: .Some(batatui.Row { cells: batatui.row(["Repo", "Stars", "Licence"]).cells, style: batatui.Style { fg: .Rgb(255,190,140), add: batatui.BOLD }, bottom: 1 }),
+        row_highlight: batatui.Style { bg: .Rgb(110,24,36), add: batatui.BOLD },
+        symbol: batatui.span("> ", batatui.fg(.Rgb(255,120,90)))
+    }.render(b3.inner(low[0]), mut f.buffer, mut sel)
+
+    let b4 = boxed(" Licences ")
+    b4.render(low[1], mut f.buffer)
+    let g = batatui.split(b4.inner(low[1]).inner(2, 1), .Vertical, [.Length(3), .Length(3), .Length(3)], 1)
+    gauge("MIT 69%", 0.6889952153110048, .Rgb(214,54,60), g[0], mut f.buffer)
+    gauge("Apache-2.0 8%", 0.08054226475279107, .Rgb(236,120,70), g[1], mut f.buffer)
+    gauge("no licence 10%", 0.1024, .Rgb(150,110,100), g[2], mut f.buffer)
+    std.sys.Stdio.write_out(f.buffer.dump())?
+}

@@ -1,0 +1,8 @@
+0%, 0 of 1063 bytes
+0%, 0 of 1063 bytes
+0%, 0 of 1063 bytes
+0%, 0 of 1063 bytes
+0%, 0 of 1063 bytes
+0%, 0 of 1063 bytes
+0%, 0 of 1063 bytes
+box: stopped after 40s

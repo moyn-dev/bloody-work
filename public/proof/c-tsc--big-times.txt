@@ -1,0 +1,5 @@
+real 20.67 real 0.70
+real 24.08 real 1.00
+real 15.66 real 1.41
+real 16.67 real 0.58
+real 16.82 real 0.38

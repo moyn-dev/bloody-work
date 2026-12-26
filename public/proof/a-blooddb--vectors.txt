@@ -1,0 +1,4 @@
+$ blooddb vector v.bdb search --id d42 --limit 5   (5,000 vectors x 256)
+{"commit":1,"dimensions":256,"scanned":5000,"skipped_dimensions":0,"hits":[{"id":"d42","rev":86,"score":1.0},{"id":"d4176","rev":8354,"score":0.27331854603515504},{"id":"d1110","rev":2222,"score":0.2440767200496291},{"id":"d4502","rev":9006,"score":0.20196542489364783},{"id":"d4587","rev":9176,"score":0.19702566144197378}]}
+python exact cosine: d42 1.0, d4176 .27331857, d1110 .24407674, d4502 .20196543, d4587 .19702566
+./build/blooddb vector v.bdb search --id d42 --limit 5       exit 0  median 131.6 ms  (54.3-295.5, n=15)

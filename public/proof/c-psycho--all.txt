@@ -1,0 +1,249 @@
+===== a2.node.txt
+5 7
+0,1,4,9
+3,3,3
+42
+9969216677189303386214405760200
+2 3 5 7 11 13 17 19 23 29 31 37
+dflt[3,4]{"p":1,"q":2}
+a\n1|b|c
+00
+01
+10
+11
+0.30000000000000004 1e+21 0.3333333333333333 0 123456789012345680000 5e-324 p 0.10000000000000000555 1.23e+3 -1 2147483648
+sync end
+[1,"no","late"]
+av1
+av2
+
+===== a2.txt
+5 7
+0,1,4,9
+3,3,3
+42
+9969216677189303386214405760200
+2 3 5 7 11 13 17 19 23 29 31 37
+dflt[3,4]{"p":1,"q":2}
+a\n1|b|c
+00
+01
+10
+11
+0.30000000000000004 1e+21 0.3333333333333333 0 123456789012345680000 5e-324 p 0.10000000000000000000 1.23e+3 -1 2147483648
+sync end
+[1,"no","late"]
+av1
+av2
+
+===== a_closures.txt
+{"ok":false,"kind":"ExecutionFailure","message":"SyntaxError: Private class members (#name) are not supported. Use a regular property instead.\n    at <program>:14:1","line":14,"col":1,"logs":["5 7","0,1,4,9","3,3,3","42","9969216677189303386214405760200","2 3 5 7 11 13 17 19 23 29 31 37"],"warnings":[],"truncated":false,"metadata":null}
+
+===== b_regexp.node.txt
+{"date":"2026-12-26","time":"09:14:02","lvl":"WARN","svc":"api","msg":"slow query (1240ms)","id":"ab-12","at":0}
+{"date":"2026-12-26","time":"09:14:07","lvl":"ERROR","svc":"worker","msg":"crash \"out of memory\"","id":"cd-34","at":60}
+{"date":"2025-02-28","time":"23:59:59","lvl":"INFO","svc":"api","msg":"ok","id":"ef-56","at":126}
+Smith, John [John Smith]; Lovelace, Ada [Ada Lovelace]
+30,4.50
+foobar Xbaz
+-a-a-a- a|b|c 4
+abba "it's"
+straße école 3 5
+true 4 false
+[[3,9],[3,5],[6,9]]
+false true true
+abx00418 abcd,
+/a\/b[/]\n/gia\/b\n3
+SyntaxError
+SyntaxError: Invalid regular expression: /[b-a]/: Range out of order in character class
+
+===== b_regexp.txt
+{"date":"2026-12-26","time":"09:14:02","lvl":"WARN","svc":"api","msg":"slow query (1240ms)","id":"ab-12","at":0}
+{"date":"2026-12-26","time":"09:14:07","lvl":"ERROR","svc":"worker","msg":"crash \"out of memory\"","id":"cd-34","at":60}
+{"date":"2025-02-28","time":"23:59:59","lvl":"INFO","svc":"api","msg":"ok","id":"ef-56","at":126}
+Smith, John [John Smith]; Lovelace, Ada [Ada Lovelace]
+30,4.50
+foobar Xbaz
+-a-a-a- a|b|c 4
+abba "it's"
+straße école 3 3
+true 4 false
+[[3,9],[3,5],[6,9]]
+false false true
+abx00418 abcd,
+/a\/b[\/]\n/gia\/b\n3
+SyntaxError
+SyntaxError: Invalid regular expression: /[b-a]/: the pattern is not valid in the PCRE engine
+
+===== c_dates.node.txt
+2026-12-26T13:05:09.042Z 1798290309042 6 {"d":"2026-12-26T13:05:09.042Z"}
+2024-02-29T00:00:00.000Z 2024-02-29T04:30:00.000Z
+2024-03-01T00:00:00.000Z Thu, 29 Feb 2024 00:00:00 GMT
+Invalid Date NaN 1000
+RangeError: Invalid time value
+1969-12-31T23:59:59.999Z +275760-09-13T00:00:00.000Z NaN -000001-01-01T00:00:00.000Z
+8 6 -120 Sat Jul 04 2026 08:30:00 GMT+0200 (Central European Summer Time)
+2000-03-02T01:00:00.000Z
+359
+2027-03-01
+
+===== c_dates.txt
+2026-12-26T13:05:09.042Z 1798290309042 6 {"d":"2026-12-26T13:05:09.042Z"}
+2024-02-29T00:00:00.000Z 2024-02-29T04:30:00.000Z
+2024-03-01T00:00:00.000Z Thu, 29 Feb 2024 00:00:00 GMT
+Invalid Date NaN 1000
+RangeError: Invalid time value.
+1969-12-31T23:59:59.999Z +275760-09-13T00:00:00.000Z NaN -000001-01-01T00:00:00.000Z
+8 6 0 2026-07-04T08:30:00.000Z
+2000-03-02T01:00:00.000Z
+359
+no Temporal
+
+===== d2.node.txt
+-5,1,10,100,2,9,, -5,1,9,10,100
+true 1933014322
+EZazäé
+{"odd":[1,3,5],"even":[2,4]}3,9,231,2,3,4
+{"1":"one","2":"two","b":1,"a":[1,null,null,null,null,0],"n":null,"d":"Jd","s":"q\"\\\n \ud800é","big":1e+300}
+{
+  "a": [
+    1,
+    null,
+    null,
+    null,
+    null,
+    0
+  ],
+  "b": 1,
+  "1": "one"
+}
+{
+--"a": 2,
+--"b": {
+----"c": [
+------2,
+------4
+----]
+--}
+}
+{"a":4,"__proto__":{"x":1},"a2":true}
+SyntaxError: Expected double-quoted property name in JSON at position 7 (line 1 column 8)
+SyntaxError: Expected ',' or ']' after array element in JSON at position 3 (line 1 column 4)
+SyntaxError: Unexpected end of JSON input
+SyntaxError: Bad control character in string literal in JSON at position 1 (line 1 column 2)
+SyntaxError: Unexpected number in JSON at position 1 (line 1 column 2)
+SyntaxError: Unexpected end of JSON input
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+TypeError: Do not know how to serialize a BigInt
+1,2,3,4 k,1;j,2 5,2
+
+===== d2.txt
+-5,1,2,9,10,100,, -5,1,9,10,100
+true 1933014322
+EZazäé
+{"odd":[1,3,5],"even":[2,4]}3,9,231,2,3,4
+{"1":"one","2":"two","b":1,"a":[1,null,null,null,null,0],"n":null,"d":"Jd","s":"q\"\\\n \ud800é","big":1e+300}
+{
+  "a": [
+    1,
+    null,
+    null,
+    null,
+    null,
+    0
+  ],
+  "b": 1,
+  "1": "one"
+}
+{
+--"a": 2,
+--"b": {
+----"c": [
+------2,
+------4
+----]
+--}
+}
+{"a":4,"__proto__":{"x":1},"a2":true}
+SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Property name must be a string literal
+SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Expected ']'
+SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Unexpected EOF
+SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Unterminated string
+SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Unable to parse JSON string
+SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Unexpected identifier "nul"
+SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Expected '}'
+TypeError: Do not know how to serialize a BigInt; convert it first, e.g. `String(n)`.
+1,2,3,4 k,1;j,2 5,2
+
+===== d_sort_json.txt
+{"ok":false,"kind":"ExecutionFailure","message":"TypeError: Object assignment result contains a circular value.\n    at <program>:14:15","line":14,"col":15,"logs":["-5,1,2,9,10,100,, -5,1,9,10,100","true 1933014322","EZazäé","{\"odd\":[1,3,5],\"even\":[2,4]}3,9,231,2,3,4","{\"1\":\"one\",\"2\":\"two\",\"b\":1,\"a\":[1,null,null,null,null,0],\"n\":null,\"d\":\"Jd\",\"s\":\"q\\\"\\\\\\n \\ud800é\",\"big\":1e+300}","{\n  \"a\": [\n    1,\n    null,\n    null,\n    null,\n    null,\n    0\n  ],\n  \"b\": 1,\n  \"1\": \"one\"\n}","{\n--\"a\": 2,\n--\"b\": {\n----\"c\": [\n------2,\n------4\n----]\n--}\n}","{\"a\":4,\"__proto__\":{\"x\":1},\"a2\":true}","SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Property name must be a string literal","SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Expected ']'","SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Unexpected EOF","SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Unterminated string","SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Unable to parse JSON string","SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Unexpected identifier \"nul\"","SyntaxError: JSON.parse received invalid JSON: JSON Parse error: Expected '}'"],"warnings":[],"truncated":false,"metadata":null}
+
+===== e_errors.node.txt
+1 TypeError: Cannot read properties of undefined (reading 'foo')
+2 TypeError: Cannot read properties of null (reading 'x')
+3 TypeError: obj.g is not a function
+4 TypeError: Cannot read properties of undefined (reading 'd')
+5 ReferenceError: missing is not defined
+6 TypeError: Assignment to constant variable.
+7 ReferenceError: Cannot access 'x' before initialization
+8 RangeError: Invalid array length
+9 RangeError: Invalid count value: -1
+10 RangeError: toFixed() digits argument must be between 0 and 100
+11 RangeError: The number 1.5 cannot be converted to a BigInt because it is not an integer
+12 TypeError: Cannot mix BigInt and other types, use explicit conversions
+13 TypeError: 5 is not iterable
+14 TypeError: Cannot destructure property 'a' of 'null' as it is null.
+15 TypeError: obj.f is not a constructor
+16 TypeError: Cannot add property z, object is not extensible
+17 TypeError: Cannot convert a Symbol value to a string
+18 ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor
+19 TypeError: Class constructor A cannot be invoked without 'new'
+20 TypeError: Cannot use 'in' operator to search for '1' in str
+21 TypeError: Right-hand side of 'instanceof' is not an object
+22 AggregateError: many
+23 URIError: URI malformed
+24 TypeError: Reduce of empty array with no initial value
+25 RangeError: Maximum call stack size exceeded
+NotFound: page not found true true TypeError [object Error]
+fin
+try
+over 2
+26 SyntaxError: Unexpected token ';'
+27 SyntaxError: Unexpected token '*'
+28 plain: obj
+string true
+
+===== e_errors.txt
+1 TypeError: Cannot read properties of undefined (reading 'foo').
+2 TypeError: Cannot read properties of null (reading 'x').
+3 TypeError: obj.g is not a function.
+4 TypeError: Cannot read properties of undefined (reading 'd').
+5 ReferenceError: Unknown identifier 'missing'.
+6 TypeError: Assignment to constant variable.
+7 ReferenceError: Cannot access 'x' before initialization.
+8 RangeError: Invalid array length
+9 RangeError: String.repeat expects a finite non-negative count.
+10 RangeError: toFixed() argument must be between 0 and 100
+11 RangeError: The number 1.5 cannot be converted to a BigInt because it is not an integer.
+12 TypeError: Cannot mix BigInt and other types, use explicit conversions.
+13 TypeError: Array destructuring requires a supported iterable value.
+14 TypeError: Cannot destructure null as it is null.
+15 TypeError: obj.f is not a constructor.
+16 TypeError: Cannot assign to read only property 'z'.
+17 TypeError: Symbol is not callable; only Symbol.asyncIterator, Symbol.iterator, Symbol.toPrimitive and Symbol.toStringTag are available.
+18 ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor
+19 TypeError: Class constructor A cannot be invoked without 'new'
+20 TypeError: The 'in' operator requires a data object on the right-hand side.
+21 TypeError: The right-hand side of 'instanceof' is not callable.
+22 AggregateError: many
+23 URIError: decodeURIComponent received malformed URI data: URI error
+24 TypeError: Array.reduce of an empty array with no initial value.
+25 RangeError: Maximum call stack size exceeded
+NotFound: page not found true true TypeError [object Error]
+fin
+try
+over 2
+26 ReferenceError: Unknown identifier 'eval'.
+27 TypeError: The Function constructor is not supported; write the function inline.
+28 plain: obj
+string true

@@ -1,0 +1,8 @@
+my/big/m107.ts(44,14): error TS2322: Type 'number' is not assignable to type 'string'.
+my/big/m157.ts(44,14): error TS2322: Type 'number' is not assignable to type 'string'.
+my/big/m207.ts(44,14): error TS2322: Type 'number' is not assignable to type 'string'.
+my/big/m257.ts(44,14): error TS2322: Type 'number' is not assignable to type 'string'.
+my/big/m307.ts(44,14): error TS2322: Type 'number' is not assignable to type 'string'.
+my/big/m357.ts(44,14): error TS2322: Type 'number' is not assignable to type 'string'.
+my/big/m57.ts(44,14): error TS2322: Type 'number' is not assignable to type 'string'.
+my/big/m7.ts(44,14): error TS2322: Type 'number' is not assignable to type 'string'.

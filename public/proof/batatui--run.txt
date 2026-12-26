@@ -1,0 +1,2 @@
+# commands: see the scripts beside this file and rooms/b-*; build output:
+ok: built app.main -> dash

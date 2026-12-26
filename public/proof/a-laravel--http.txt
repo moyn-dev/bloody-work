@@ -1,0 +1,58 @@
+$ curl -i /
+HTTP/1.1 200 OK
+Date: Sat, 26 Dec 2026 19:37:34 GMT
+Content-Type: text/html; charset=utf-8
+vary: X-Inertia
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+set-cookie: XSRF-TOKEN=...; SameSite=Lax; Path=/; Max-Age=7200
+set-cookie: laravel_session=...
+$ curl -i /api/version
+HTTP/1.1 200 OK
+Date: Sat, 26 Dec 2026 19:37:34 GMT
+Content-Type: application/json
+vary: access-control-request-method, access-control-request-headers
+access-control-allow-origin: *
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+X-Request-Id: 2c59496661636c74b506106c003559fb
+Content-Length: 19
+
+{"laravel":"0.1.0"}
+$ curl -i /nope
+HTTP/1.1 404 Not Found
+Date: Sat, 26 Dec 2026 19:37:34 GMT
+Content-Type: text/html; charset=utf-8
+vary: X-Inertia
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+set-cookie: XSRF-TOKEN=...; SameSite=Lax; Path=/; Max-Age=7200
+set-cookie: laravel_session=...
+$ curl -i /api/nope
+HTTP/1.1 404 Not Found
+Date: Sat, 26 Dec 2026 19:37:34 GMT
+Content-Type: application/json
+vary: access-control-request-method, access-control-request-headers
+access-control-allow-origin: *
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+X-Request-Id: b04dcbbe55f22b890c24e72dfdab9da7
+Content-Length: 23
+
+{"message":"Not Found"}
+cache           failed_jobs        job_batches     migrations     users
+cache_locks     job_batch_jobs     jobs            sessions
+1|Test User|test@example.com|$2y$12$
+0
+le=1">
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600|instrument-serif:400,400i">
+
+        
+        <!-- Vite manifest not found -->
+        <title data-inertia="title">Laravel</title>
+    </head>
+    <body class="antialiased">
+        <script data-page="app" type="application/json">{"component":"Welcome","props":{"errors":{},"name":"Laravel","status":null,"head":["\u003ctitle data-inertia=\"title\"\u003eLaravel\u003c\/title\u003e"],"laravelVersion":"0.1.0"},"url":"\/","version":"","sharedProps":["errors","name","status","head"]}</script><div id="app"></div>
+    </body>
+</html>

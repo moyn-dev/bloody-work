@@ -1,0 +1,2 @@
+# commands: see the scripts beside this file and rooms/b-*; build output:
+js/blood-pdf.wasm: 352079 bytes

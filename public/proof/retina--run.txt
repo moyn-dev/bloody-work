@@ -1,0 +1,3 @@
+# commands: see the scripts beside this file and rooms/b-*; build output:
+ok: check
+listed=0 picked=211 executed=195 passed=195 failed=0 skipped=0 refused=16

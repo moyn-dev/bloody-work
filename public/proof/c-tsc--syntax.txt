@@ -1,0 +1,8 @@
+my/syntax.ts(1,22): error TS1005: ':' expected.
+my/syntax.ts(1,28): error TS1005: ',' expected.
+my/syntax.ts(1,29): error TS1005: ',' expected.
+my/syntax.ts(1,33): error TS1005: ',' expected.
+my/syntax.ts(1,42): error TS1005: ',' expected.
+my/syntax.ts(1,48): error TS1005: ',' expected.
+my/syntax.ts(1,60): error TS1109: Expression expected.
+my/syntax.ts(2,1): error TS1005: ')' expected.

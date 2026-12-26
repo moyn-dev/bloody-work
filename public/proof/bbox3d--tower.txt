@@ -1,0 +1,102 @@
+/// `bbox3d-shot STEPS FILE`: a heavy ball goes through a round tower of bricks. After STEPS steps the world is drawn to FILE (PPM):
+/// each pixel is four rays into the physics world, and each hit one more towards the sun.
+namespace bbox3d_shot
+
+const WIDTH: u64 = 1280
+const HEIGHT: u64 = 720
+
+pub fn main() -> u8 needs { std.sys.Clock, std.sys.Env, std.sys.Fs, std.sys.Stdio } {
+    let args = std.os.args()
+    if args.len() != 2 { return 2 }
+    let steps = try { std.num.parse_u64(args[0])? } catch { std.Malformed { .. } | std.Overflow { .. } => 0 }
+    try { shot(steps, args[1])?; 0 } catch {
+        _ => { std.sys.Stdio.eprintln("it failed"); 1 }
+    }
+}
+
+priv fn shot(steps: u64, path: str) needs { std.sys.Clock, std.sys.Fs, std.sys.Stdio } fails { bbox3d.WorldError, std.sys.IoError } {
+    let world = bbox3d.World.new(bbox3d.WorldDef {})?
+    let ground = world.create_body(bbox3d.BodyDef { position: bbox3d.Pos.new(0.0, -1.0, 0.0) })?
+    let _ = world.create_hull(ground, bbox3d.ShapeDef { user_data: 1 }, bbox3d.Hull.from_box(200.0, 1.0, 200.0))?
+    let bricks: u64 = 0
+    for ring in 0..18u64 {
+        for i in 0..20u64 {
+            let turn = (i.to_f32() + (ring % 2).to_f32() * 0.5) * 6.2831853 / 20.0
+            let q = bbox3d.Quat.from_axis_angle(bbox3d.Vec3.new(0.0, 1.0, 0.0), turn)
+            let at = q.rotate(bbox3d.Vec3.new(0.0, 0.0, 3.4))
+            let body = world.create_body(bbox3d.BodyDef { body_type: .Dynamic, rotation: q, position: bbox3d.Pos.new(at.x, 0.25 + ring.to_f32() * 0.5, at.z) })?
+            let _ = world.create_hull(body, bbox3d.ShapeDef { user_data: 2 + (i * 7 + ring * 3) % 4, density: 400.0 }, bbox3d.Hull.from_box(0.5, 0.25, 0.25))?
+            bricks += 1
+        }
+    }
+    for _ in 0..60 { world.step(1.0 / 60.0, 4)? }
+    let ball = world.create_body(bbox3d.BodyDef { body_type: .Dynamic, position: bbox3d.Pos.new(-14.0, 4.0, 3.0), linear_velocity: bbox3d.Vec3.new(34.0, 3.0, -4.0) })?
+    let _ = world.create_sphere(ball, bbox3d.ShapeDef { user_data: 9, density: 3000.0 }, bbox3d.Sphere { center: bbox3d.Vec3 {}, radius: 1.1 })?
+    let start = std.sys.Clock.now()
+    for _ in 0..steps { world.step(1.0 / 60.0, 4)? }
+    let stepped = std.sys.Clock.now()
+    let p = world.body_position(ball)?
+    let out = std.bytes.Bytes.new()
+    out.push_str("P6\n$WIDTH $HEIGHT\n255\n")
+    let eye = bbox3d.Vec3.new(-9.0, 5.2, 17.0)
+    let ahead = bbox3d.Vec3.new(0.6, 3.2, 0.0).sub(eye).normalize()
+    let right = ahead.cross(bbox3d.Vec3.new(0.0, 1.0, 0.0)).normalize()
+    let up = right.cross(ahead)
+    for y in 0..HEIGHT {
+        for x in 0..WIDTH {
+            let sum = bbox3d.Vec3 {}
+            for s in 0..4u64 {
+                let u = (x.to_f32() + 0.25 + (s % 2).to_f32() * 0.5 - WIDTH.to_f32() * 0.5) / HEIGHT.to_f32() * 0.95
+                let v = (HEIGHT.to_f32() * 0.5 - y.to_f32() - 0.25 - (s / 2).to_f32() * 0.5) / HEIGHT.to_f32() * 0.95
+                let way = ahead.add(right.scale(u * 0.86)).add(up.scale(v * 0.86)).normalize()
+                sum = sum.add(light(world, eye, way)?)
+            }
+            for c in [sum.x, sum.y, sum.z] { out.push_byte(level(c * 0.25)) }
+        }
+    }
+    let file = std.sys.Fs.open(path, .Truncate)?
+    defer close(move file)
+    std.sys.Fs.write_all(file, out.view_of())?
+    let drawn = std.sys.Clock.now()
+    std.sys.Stdio.eprintln("bricks $bricks, steps $steps in ${stepped - start} ns, drawn in ${drawn - stepped} ns, ball at ${p.x} ${p.y} ${p.z}")
+}
+
+priv fn level(c: f32) -> u8 {
+    let c = if c < 0.0 { 0.0 } else if c > 1.0 { 1.0 } else { c }
+    (c.sqrt() * 255.0).to_u8()
+}
+
+priv fn paint(kind: u64) -> bbox3d.Vec3 {
+    match kind {
+        1 => bbox3d.Vec3.new(0.30, 0.29, 0.28)
+        2 => bbox3d.Vec3.new(0.72, 0.62, 0.50)
+        3 => bbox3d.Vec3.new(0.62, 0.50, 0.38)
+        4 => bbox3d.Vec3.new(0.80, 0.72, 0.60)
+        5 => bbox3d.Vec3.new(0.52, 0.42, 0.34)
+        _ => bbox3d.Vec3.new(0.70, 0.02, 0.04)
+    }
+}
+
+priv fn light(world: bbox3d.World, eye: bbox3d.Vec3, way: bbox3d.Vec3) -> bbox3d.Vec3 fails { bbox3d.WorldError } {
+    let sky = bbox3d.Vec3.new(0.60, 0.68, 0.78).scale(1.0 - 0.5 * (if way.y > 0.0 { way.y } else { 0.0 }))
+    let found = world.cast_ray_closest(bbox3d.Pos.new(eye.x, eye.y, eye.z), way.scale(150.0), bbox3d.QueryFilter {})?
+    let hit = match found { .Some(h) => h, .None => return sky }
+    let sun = bbox3d.Vec3.new(-0.55, 0.75, 0.45).normalize()
+    let n = hit.normal
+    let from = bbox3d.Pos.new(hit.point.x + n.x * 0.01, hit.point.y + n.y * 0.01, hit.point.z + n.z * 0.01)
+    let facing = n.dot(sun)
+    let direct: f32 = 0.0
+    if facing > 0.0 {
+        if world.cast_ray_closest(from, sun.scale(60.0), bbox3d.QueryFilter {})? is .None { direct = facing }
+    }
+    let color = paint(world.shape_user_data(hit.shape)?)
+    let around = 0.20 + 0.14 * n.y
+    let lit = bbox3d.Vec3.new(color.x * (direct * 1.15 + around), color.y * (direct * 1.08 + around), color.z * (direct * 0.95 + around * 1.2))
+    let far = hit.fraction * hit.fraction * 2.2
+    let far = if far > 1.0 { 1.0 } else { far }
+    lit.scale(1.0 - far).add(sky.scale(far))
+}
+
+priv fn close(move file: std.os.Fd) needs { std.sys.Fs, std.sys.Stdio } {
+    try { std.sys.Fs.close(move file)? } catch { std.sys.IoError { .. } => std.sys.Stdio.eprintln("bbox3d-parity: cannot close the file") }
+}

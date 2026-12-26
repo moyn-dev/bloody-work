@@ -1,0 +1,3 @@
+sandbox initialization failed: Operation not permitted
+casket: unsupported: Darwin sandbox policy (stage 51)
+exit 125

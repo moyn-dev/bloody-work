@@ -1,0 +1,60 @@
+Static checks and a trust score for Blood projects
+
+Usage: blood-scanner <COMMAND>
+
+Commands:
+  scan          Scan a Blood project directory
+  verify        Check the manifest and lock file against the Blood rules, without a score
+  action        Run as the GitHub Action, with the inputs in environment variables
+  agent-report  Turn saved HOL Guard results into a job summary section
+  lint          List findings one per line, explain rules, or make safe fixes
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+$ scan shopx (planted: two fake keys, a script-injection workflow on pull_request_target, unused dep)
+Blood scan: 52/100 (F)
+Gate: Needs review. Confidence: high. Checked 6 of 6 files.
+  - 4 high severity finding(s). The score cannot be above 69.
+
+  Security behaviour: 27 of 49 points, weight 30
+  Package conformance: 11 of 21 points, weight 20
+  Source and dependency provenance: 3 of 9 points, weight 15
+  Authority and native boundary: 18 of 18 points, weight 15
+  Maintenance reliability: not applicable
+  Transparency: 0 of 10 points, weight 10
+
+Powers:
+  package shopx: Stdio
+  shopx > toml: none (none)
+
+Findings: 13
+  [high] PRIVILEGED_UNTRUSTED_CHECKOUT .github/workflows/ci.yml:7
+      `ref` comes from the pull request.
+  [high] WORKFLOW_SCRIPT_INJECTION .github/workflows/ci.yml:8
+      The script contains `github.event.pull_request.title` directly.
+  [high] HARDCODED_SECRET src/keys.blood:3
+      Looks like a GitHub token. The value is not shown.
+  [high] HARDCODED_SECRET src/keys.blood:4
+      Looks like an AWS access key. The value is not shown.
+  [medium] GITHUB_ACTION_UNPINNED .github/workflows/ci.yml:6
+      `actions/checkout@v4` can change after review.
+  [medium] BLOOD_STORE_NOT_IGNORED .gitignore
+      No `.gitignore` entry for `.blood/`.
+  [medium] LOCKFILE_MISSING package.blood
+      The package has dependencies from outside and no `package.lock`.
+  [medium] TESTS_MISSING package.blood
+      No `test` block in any Blood file.
+  [medium] TOOLCHAIN_UNPINNED package.blood
+      No `toolchain` is set.
+  [low] LICENSE_MISSING LICENSE
+      No licence file in the project folder.
+  [low] README_MISSING README.md
+      No README in the project folder.
+  [low] SECURITY_MD_MISSING SECURITY.md
+      No SECURITY.md in the project, `.github` or `docs` folder.
+  [low] VERSION_MISSING package.blood
+      No `version` is set.
+
+blood-scanner 0.6.1, rules 2.5.0. A static check of the files, not a security audit.
+exit 0

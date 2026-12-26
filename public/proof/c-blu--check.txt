@@ -1,0 +1,5 @@
+my/bad.luau:3:34 error type-mismatch Value of type '"b"' cannot be used where 'number' is required
+my/bad.luau:4:44 error type-mismatch Value of type 'number' cannot be used where 'string' is required
+my/bad.luau:5:3 error type-mismatch Value of type '"s"' cannot be used where 'number' is required
+my/bad.luau:6:7 error type-mismatch Type 'P' is missing property 'nmae'
+my/bad.luau:8:7 error type-mismatch Value of type 'nil | number' cannot be used where 'number' is required; guard the optional value before use

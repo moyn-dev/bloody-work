@@ -1,0 +1,7 @@
+# commands: see the scripts beside this file and rooms/b-*; build output:
+ld: warning: building for macOS-15.0, but linking with dylib '/opt/homebrew/opt/brotli/lib/libbrotlienc.1.dylib' which was built for newer version 27.0
+ok: built blxl.main -> blxl.bin
+cc needed -I/-L for Homebrew brotli. blxl v libjxl 0.12.0, 1200x675 photo-like PNG (562447 B):
+blxl cjxl -d 0 -> 390165 B, djxl reads it, 0 pixels differ (libjxl e7: 382373 B)
+blxl cjxl -d 1 -> 46750 B, 44.34 dB after djxl (libjxl d1 e7: 57920 B, 46.70 dB)
+libjxl lossless -> blxl djxl: 0 pixels differ. libjxl d1 -> blxl djxl v djxl: 98.18 dB

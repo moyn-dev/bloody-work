@@ -1,0 +1,24 @@
+$ refund start small 4200
+pay 4200 cents, key ["34338e5321b543c366064f49f488dc5e","small","2","pay/0"]
+paid
+  exit 0
+$ refund start big 90000
+waiting for manager
+  exit 0
+$ refund list
+big: 90000 cents, waits for manager, saved 2026-12-26T19:29:48.633568Z
+  exit 0
+$ refund approve big
+pay 90000 cents, key ["99445148be9390211a158c15a57bf2b9","big","5","pay/0"]
+paid
+  exit 0
+$ refund approve big
+paid
+  exit 0
+$ refund list
+  exit 0
+--- ten approvals of one refund at the same moment
+waiting for manager
+   1 paid
+   7 pay 70000 cents, key ["4dd5536d289f110fe4705154cf72a6dd","race","5","pay/0"]
+   9 This refund already exists.

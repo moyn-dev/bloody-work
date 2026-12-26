@@ -1,0 +1,11 @@
+place 7: 201
+{"status":"Waiting","result":"","charges":1,"charge_ran":1,"pack_ran":0}
+bruno approves: {"errors":[{"message":"not allowed"}]} 403
+ana approves, ten times at once:
+  10 204
+kill -9 w1 while packing
+
+finished 9s after the kill
+{"status":"Completed","result":"\"approved by ana, sent by post\"","charges":1,"charge_ran":1,"pack_ran":2}
+API restarted, order still there:
+{"status":"Completed","result":"\"approved by ana, sent by post\"","charges":1,"charge_ran":1,"pack_ran":2}

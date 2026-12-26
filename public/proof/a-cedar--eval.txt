@@ -1,0 +1,43 @@
+expected by hand: allow deny allow deny allow deny
+Decision: ALLOW
+Determining policies: policy#0 (@id="members-read"), policy#1 (@id="owner-writes")
+Trace:
+  [SATISFIED] policy#0 (@id="members-read") permit
+  [SATISFIED] policy#1 (@id="owner-writes") permit
+  [NOT APPLICABLE] policy#2 (@id="no-secrets-outside") forbid (condition not satisfied)
+r0 exit 0
+Decision: DENY
+Determining policies: none
+Trace:
+  [NOT APPLICABLE] policy#0 (@id="members-read") permit (scope not matched)
+  [NOT APPLICABLE] policy#1 (@id="owner-writes") permit (condition not satisfied)
+  [NOT APPLICABLE] policy#2 (@id="no-secrets-outside") forbid (condition not satisfied)
+r1 exit 3
+Decision: ALLOW
+Determining policies: policy#1 (@id="owner-writes")
+Trace:
+  [NOT APPLICABLE] policy#0 (@id="members-read") permit (scope not matched)
+  [SATISFIED] policy#1 (@id="owner-writes") permit
+  [NOT APPLICABLE] policy#2 (@id="no-secrets-outside") forbid (condition not satisfied)
+r2 exit 0
+Decision: DENY
+Determining policies: policy#2 (@id="no-secrets-outside")
+Trace:
+  [SATISFIED] policy#0 (@id="members-read") permit
+  [SATISFIED] policy#1 (@id="owner-writes") permit
+  [SATISFIED] policy#2 (@id="no-secrets-outside") forbid
+r3 exit 3
+Decision: ALLOW
+Determining policies: policy#0 (@id="members-read"), policy#1 (@id="owner-writes")
+Trace:
+  [SATISFIED] policy#0 (@id="members-read") permit
+  [SATISFIED] policy#1 (@id="owner-writes") permit
+  [NOT APPLICABLE] policy#2 (@id="no-secrets-outside") forbid (condition not satisfied)
+r4 exit 0
+Decision: DENY
+Determining policies: none
+Trace:
+  [NOT APPLICABLE] policy#0 (@id="members-read") permit (scope not matched)
+  [NOT APPLICABLE] policy#1 (@id="owner-writes") permit (scope not matched)
+  [NOT APPLICABLE] policy#2 (@id="no-secrets-outside") forbid (condition not satisfied)
+r5 exit 3

@@ -1,0 +1,12 @@
+7
+1Ada36 2Bo30 3Cy30 
+ 3.14|ab   |00042|ff|"a\"b"	2026	12	26
+<hello> <world>	x-x-x	6	5
+false	boom
+t.lua:8: attempt to index a nil value (local 't')
+t.lua:8: attempt to perform arithmetic on a table value
+7	hey!
+closed
+10	11
+2026-12-26 13:05:09	3	-4	2	3.5	9007199254740992.0	1e+15	1	6	4611686018427387904	true	inf
+3,2,1,0.30000000000000004	100	100.0	2	1	0	0

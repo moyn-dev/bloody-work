@@ -1,0 +1,6 @@
+Package {
+    name: "stream"
+    version: "0.1.0"
+    entry: "stream.root"
+    ffi: Ffi { symbols: ["stream_*"] }
+}

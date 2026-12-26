@@ -1,0 +1,56 @@
+$ app about
+Environment
+Application Name  Laravel
+Laravel Version   0.1.0
+Environment       local
+Debug Mode        ENABLED
+URL               http://127.0.0.1:9420
+Locale            en
+
+Drivers
+Broadcasting  discard
+Cache         database
+Database      sqlite
+Mail          log
+Queue         database
+Session       database
+$ app migrate --help
+Run the pending migrations.
+
+Usage: app migrate [OPTIONS]
+
+Options:
+      --force            Run without asking for confirmation in production.
+      --seed             Run the default seeder after migrating.
+      --seeder <SEEDER>  Run this seeder after migrating, instead of the default.
+  -q, --quiet            Show errors only
+  -v, --verbose          Increase output detail (-v, -vv, -vvv)
+  -n, --no-interaction   Use prompt defaults without asking questions
+  -h, --help             Print help
+$ app migrate
+Migrating `0001_01_01_000000_create_users_table`...
+Migrating `0001_01_01_000001_create_sessions_table`...
+Migrating `0001_01_01_000002_create_cache_table`...
+Migrating `0001_01_01_000003_create_jobs_table`...
+4 migrations ran.
+$ app migrate:status
+Migration                                Batch  Status
+0001_01_01_000000_create_users_table     1      ran
+0001_01_01_000001_create_sessions_table  1      ran
+0001_01_01_000002_create_cache_table     1      ran
+0001_01_01_000003_create_jobs_table      1      ran
+$ app db:seed
+database  496.5ms
+Database seeded.
+$ app route:list
+Method    URI                 Handler
+GET|HEAD  /                   welcome.show
+POST      /broadcasting/auth  broadcasting.auth
+GET|HEAD  /api/version        version.show
+GET|HEAD  /{fallback}         missing
+ANY       /api/{fallback}     not found
+$ app inspire
+Simplicity is the ultimate sophistication. - Leonardo da Vinci
+$ app schedule:list
+Task     Schedule   Timezone  Next run (UTC)
+inspire  0 * * * *  UTC       2026-12-26 20:00:00

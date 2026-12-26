@@ -1,0 +1,23 @@
+start
+  phase: "Tools" | last step: review "Approval" | tool calls 0
+ten approvals at once
+   1 {ID,"conversation_i
+   2 blood failure: agent.Error
+   7 blood failure: agent.StoreError
+reply
+  phase: "Tools" | last step: later {"Waiting": {"0": {"Until": {"0": 1798315383056}}}} | tool calls 3
+record, killed right after the effect
+recorded record-123
+start again, three times: does it repeat the effect?
+  phase: "Tools" | last step: record {"Unknown": {"0": "dispatched without a recorded outcome"}} | tool calls 4
+  phase: "Tools" | last step: record {"Unknown": {"0": "dispatched without a recorded outcome"}} | tool calls 4
+  phase: "Tools" | last step: record {"Unknown": {"0": "dispatched without a recorded outcome"}} | tool calls 4
+a person confirms it happened
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+IndexError: list index out of range
+    refuses_another_format(sys.argv[1], Path(root) / "older.sqlite")
+  File "/sandbox/d-dracula/src/tests/recovery.py", line 54, in refuses_another_format
+    assert "another version of Dracula wrote this database" in result.stdout + result.stderr, result
+AssertionError: CompletedProcess(args=['build/workflow', PosixPath('/sandbox/d-dracula/tmp/tmp3y4czcyk/older.sqlite')], returncode=1, stdout='', stderr='blood failure: agent.StoreError\n')
+after confirming: {'Settled': {'0': {'Completed': {'0': 'Recorded record-123'}}}} tool calls 4

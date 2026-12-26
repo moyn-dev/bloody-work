@@ -1,0 +1,16 @@
+./bandage big/nicosuave_iceblood                             exit 1  median 139.6 ms  (84.8-228.8, n=5)
+no findings in 268 files
+0.0% duplicated
+../../bandage                                                exit 1  median 115.9 ms  (85.9-131.9, n=5)
+  pkg/arrow/ipc/message.blood:526-537    12 repeated lines (98 tokens) in 2 places
+    pkg/arrow/ipc/message.blood:542-553
+  pkg/arrow/ipc/message.blood:706-715    10 repeated lines (107 tokens) in 2 places
+    pkg/arrow/ipc/message.blood:725-734
+  pkg/arrow/ipc/message.blood:1295-1300  6 repeated lines (146 tokens) in 2 places
+    pkg/arrow/ipc/message.blood:1304-1309
+  and 148 more; --top 0 shows all
+  fix: Extract a function and call it, or suppress with a reason if the copies should drift apart.
+
+23 errors, 393 warnings in 1656 files
+0.9% duplicated
+1054 functions over the complexity limit; `bandage complexity` lists them

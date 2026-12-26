@@ -1,0 +1,10 @@
+manual           lib.py:1 gcd  cannot draft at line 2: while_statement
+manual           lib.py:6 collatz  cannot draft at line 8: while_statement
+automatic        lib.py:13 bucket  draft available, requires native comparison
+manual           lib.ts:1 tier  cannot draft at line 4: for_statement
+manual           lib.ts:7 slug  cannot draft at line 7: regex
+outside_contract lib.ts:8 mean  unsupported scalar annotation: number[]
+outside_contract lib.ts:9 load  outside the scalar contract: async, external state
+automatic        lib.ts:10 fee  draft available, requires native comparison
+automatic        lib.ts:15 label  draft available, requires native comparison
+4 manual, 3 automatic, 2 outside_contract

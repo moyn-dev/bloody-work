@@ -1,0 +1,2 @@
+# commands: see the scripts beside this file and rooms/b-*; build output:
+basalt: unmodified build on macOS, headless --shot style stills 1920x1080 ultra ssaa 2: 2.6, 3.0, 5.6 s; bench 1280x720 high: 28.03 FPS, mean 35.67 ms, median 24.22, p95 97.39 (load ~50)

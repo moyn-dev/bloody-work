@@ -1,0 +1,52 @@
+$ blooddb init clients.bdb
+{"latest_rev":0}
+$ blooddb put clients.bdb acme {"tier":"gold","owner":"Mia","seats":12}
+{"id":"acme","rev":1,"op":"put"}
+$ blooddb put clients.bdb zeta {"tier":"free","owner":"Tom","seats":2}
+{"id":"zeta","rev":2,"op":"put"}
+$ blooddb snapshot clients.bdb create before-agent
+{"name":"before-agent","commit":2,"rev":2,"branch":"main"}
+$ blooddb branch clients.bdb create agent
+{"name":"agent","commit":2,"rev":2,"branch":"main"}
+$ blooddb put clients.bdb acme {"tier":"gold","owner":"Mia","seats":40} --branch agent
+{"id":"acme","rev":3,"op":"put"}
+$ blooddb delete clients.bdb zeta --branch agent
+{"id":"zeta","rev":4,"op":"delete"}
+$ blooddb put clients.bdb acme {"tier":"gold","owner":"Ben","seats":12}
+{"id":"acme","rev":5,"op":"put"}
+$ blooddb get clients.bdb acme
+{"id":"acme","rev":5,"doc":{"tier":"gold","owner":"Ben","seats":12}}
+$ blooddb get clients.bdb acme --branch agent
+{"id":"acme","rev":3,"doc":{"tier":"gold","owner":"Mia","seats":40}}
+$ blooddb diff clients.bdb main agent --values
+{"from":7,"to":6,"changes":[{"id":"acme","change":"modified","before":{"rev":5,"doc":{"tier":"gold","owner":"Ben","seats":12}},"after":{"rev":3,"doc":{"tier":"gold","owner":"Mia","seats":40}}},{"id":"zeta","change":"removed","before":{"rev":2,"doc":{"tier":"free","owner":"Tom","seats":2}},"after":null}],"count":2}
+$ blooddb merge clients.bdb agent --dry-run
+{"dry_run":true,"base":2,"ours":7,"theirs":6,"changes":1,"resolved":0,"conflicts":[{"id":"acme","base":{"rev":1,"type":"json"},"ours":{"rev":5,"type":"json"},"theirs":{"rev":3,"type":"json"}}]}
+$ blooddb merge clients.bdb agent
+{"error":{"code":"ERR_CONFLICT","message":"Resolve the listed keys before merging","base":2,"ours":7,"theirs":6,"changes":1,"resolved":0,"conflicts":[{"id":"acme","base":{"rev":1,"type":"json"},"ours":{"rev":5,"type":"json"},"theirs":{"rev":3,"type":"json"}}]}}
+(exit 5)
+$ blooddb merge clients.bdb agent --json-fields
+{"commit":8,"up_to_date":false,"base":2,"ours":7,"theirs":6,"changes":2,"resolved":1,"conflicts":[]}
+$ blooddb get clients.bdb acme
+{"id":"acme","rev":6,"doc":{"owner":"Ben","seats":40,"tier":"gold"}}
+$ blooddb get clients.bdb zeta
+{"error":{"code":"ERR_NOT_FOUND","message":"No live document at this revision"}}
+(exit 3)
+$ blooddb get clients.bdb zeta --snapshot before-agent
+{"id":"zeta","rev":2,"doc":{"tier":"free","owner":"Tom","seats":2}}
+$ blooddb history clients.bdb acme
+{"id":"acme","revisions":[{"rev":1,"op":"put","doc":{"tier":"gold","owner":"Mia","seats":12}},{"rev":5,"op":"put","doc":{"tier":"gold","owner":"Ben","seats":12}},{"rev":6,"op":"put","doc":{"owner":"Ben","seats":40,"tier":"gold"}}]}
+$ blooddb put clients.bdb acme {"seats":1} --if-head 1
+{"error":{"code":"ERR_HEAD_CHANGED","message":"The selected branch has advanced","actual":8}}
+(exit 5)
+$ blooddb branch clients.bdb create rogue
+{"name":"rogue","commit":8,"rev":7,"branch":"main"}
+$ blooddb put clients.bdb acme {"tier":"none"} --branch rogue
+{"id":"acme","rev":8,"op":"put"}
+$ blooddb put clients.bdb acme {"tier":"silver"}
+{"id":"acme","rev":9,"op":"put"}
+$ blooddb merge clients.bdb rogue
+{"error":{"code":"ERR_CONFLICT","message":"Resolve the listed keys before merging","base":8,"ours":11,"theirs":10,"changes":0,"resolved":0,"conflicts":[{"id":"acme","base":{"rev":6,"type":"json"},"ours":{"rev":9,"type":"json"},"theirs":{"rev":8,"type":"json"}}]}}
+(exit 5)
+$ blooddb verify clients.bdb
+{"ok":true,"format":2,"latest_rev":9,"transactions":11,"pages":6,"bytes":42503}

@@ -1,0 +1,19 @@
+GET /health: ok, 0 viewers
+GET /v1/me: {"email":"ada@example.com","agents":[{"name":"Order desk","about":"Finds orders and pays customers back"}]}
+GET /v1/models: {"object":"list","data":[{"id":"order-desk","object":"model","created":0,"owned_by":"agents"}]}
+page:  200 2271 bytes
+new session: {"id":"11685f32f73d2db9b7a34b9f5cca2735"}
+MCP tools: {"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"ask_order_desk","title":"Ask Order desk","description":"Asks the agent Order desk. Finds orders and pays customers back. It can't see your conversation, so give it all it needs to know. To go on with an earlier answer, send its conversation again.","inputSchema":{"type":"object","properties":{"question":{"type":"string","description":"What to ask, with the context it needs."},"conversation":{"type":"string","description":"The conversation from an earlier answer, to go on with it."}},"required":["question"],"additionalProperties":false},"outputSchema":{"type":"object","properties":{"answer":{"type":"string"},"conversation":{"type":"string"}}
+a question with the model unreachable:
+id: 1
+event: message
+data: {"role":"user","parts":[{"Text":{"text":"Refund A17"}}]}
+
+id: 2
+event: run.started
+data: {}
+
+id: 3
+event: run.finished
+data: {"status":"failed","error":"The connection to the model failed: POST http://127.0.0.1:11434/v1/chat/completions: transport: 127.0.0.1:11434: Permission denied"}
+

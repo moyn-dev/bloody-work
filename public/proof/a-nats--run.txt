@@ -1,0 +1,11 @@
+INFO {'version': '2.16.0', 'jetstream': True, 'max_payload': 1048576}
+wildcards [('orders.de.new', b'hello'), ('orders.de.new', b'hello')]
+queue group: 1000 jobs split [499, 501] sum 1000
+no responders: b'NATS/1.0 503\r\nNats-Subject: nobody.there\r\n\r\n'
+200000 msgs of 16 B delivered in 0.30 s (python client is the limit)
+create None EV
+connection gone: EOFError
+last confirmed seq 3431
+state after restart {'messages': 3431, 'first_seq': 1, 'last_seq': 3431}
+confirmed before kill 3431 lost 0
+msg 3431 b'm3430'

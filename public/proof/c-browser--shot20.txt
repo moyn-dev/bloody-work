@@ -1,0 +1,5 @@
+real 0.83
+real 0.48
+real 0.69
+real 0.76
+real 0.70

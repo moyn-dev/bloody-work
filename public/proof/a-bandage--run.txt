@@ -1,0 +1,65 @@
+Dead code, architecture, duplication and complexity for Blood
+
+Usage: bandage [OPTIONS] [PATH]
+       bandage <COMMAND>
+
+Commands:
+  dead-code           Unused definitions, fields, files and dependencies
+  architecture, arch  Cycles, layers and boundaries
+  duplication, dupes  Repeated code
+  complexity          Functions that are hard to follow
+  audit               Only what this change made worse, compared with a git base
+  watch               Report once, then after each save what it changed, until stopped
+  trace               Why a definition is live, test-only or dead
+  explain             What a rule means and how to fix it, or a list of all rules
+  init                Write a commented bandage.toml at the project root
+
+Arguments:
+  [PATH]  Project, or a part of one to report on (default: the current directory)
+
+Options:
+  -f, --format <FORMAT>       human, json, compact, sarif or github [default: human] [possible
+                              values: human, json, compact, sarif, github]
+      --config <FILE>         Use FILE instead of bandage.toml at the project root
+      --fail-on <LEVEL>       Exit 1 on a finding this bad: error, warn or never [default: error]
+                              [possible values: error, warn, never]
+      --top <N>               Findings to print for each rule in human output; 0 for all [default:
+                              20]
+      --color <WHEN>          auto, always or never [default: auto] [possible values: never, always,
+                              auto]
+      --baseline <FILE>       Hide the findings recorded in FILE
+      --save-baseline <FILE>  Record all current findings in FILE and exit 0
+      --min-tokens <N>        Smallest clone, in tokens (default 50)
+      --min-lines <N>         Smallest clone, in lines (default 5)
+      --threshold <PERCENT>   Exit 1 when more than this share of lines is repeated
+  -h, --help                  Print help
+  -V, --version               Print version
+$ bandage (planted: never_called, Unused, unused dep toml, a cycle cart<->price)
+error unused-function (1)  A function or method nothing reaches.
+  src/cart.blood:7  shopx.cart.never_called
+  fix: Delete it.
+
+error unused-type (1)  A struct, enum, trait or type alias nothing reaches.
+  src/price.blood:5  shopx.price.Unused
+  fix: Delete the type with its methods and impls.
+
+error unused-dependency (1)  A `deps` or `test_deps` entry whose namespaces are never used.
+  package.blood:5  nothing in `shopx` uses it
+  fix: Remove the `Dep`, or list it in `ignore_dependencies` if it is kept on purpose.
+
+warn namespace-cycle (1)  Namespaces of one package that use each other in a loop.
+  src/cart.blood:3  shopx.cart -> shopx.price -> shopx.cart
+    src/cart.blood:3  shopx.cart uses shopx.price.each
+    src/price.blood:3  shopx.price uses shopx.cart.rounding
+  fix: Move the shared part into its own namespace, or merge the namespaces.
+
+3 errors, 1 warning in 4 files
+0.0% duplicated
+exit 1
+function shopx.price.each  src/price.blood:3
+  live: production code reaches it
+  root shopx.main  src/main.blood:3
+    -> shopx.cart.total  src/cart.blood:3
+    -> shopx.price.each  src/price.blood:3
+  used by 1
+    shopx.cart.total  src/cart.blood:3

@@ -1,0 +1,15 @@
+$ crash-test kill sqlite 5
+sqlite run 2: ok after 29 kills, spread over 48 of 48 effects, 12 repeated with known keys, 1 payments in doubt and none repeated
+sqlite run 3: ok after 31 kills, spread over 48 of 48 effects, 13 repeated with known keys, 1 payments in doubt and none repeated
+sqlite run 4: ok after 30 kills, spread over 48 of 48 effects, 8 repeated with known keys, 1 payments in doubt and none repeated
+sqlite run 5: ok after 33 kills, spread over 48 of 48 effects, 10 repeated with known keys, 1 payments in doubt and none repeated
+$ crash-test race sqlite 5
+sqlite race 2: ok with 3 processes, 23 lost races, 9 kills
+sqlite race 3: ok with 3 processes, 31 lost races, 9 kills
+sqlite race 4: ok with 3 processes, 34 lost races, 9 kills
+sqlite race 5: ok with 3 processes, 30 lost races, 9 kills
+$ crash-test kill file 5
+file run 2: ok after 29 kills, spread over 45 of 48 effects, 14 repeated with known keys, 2 payments in doubt and none repeated
+file run 3: ok after 31 kills, spread over 48 of 48 effects, 13 repeated with known keys, 1 payments in doubt and none repeated
+file run 4: ok after 31 kills, spread over 45 of 48 effects, 20 repeated with known keys, 0 payments in doubt and none repeated
+file run 5: ok after 30 kills, spread over 48 of 48 effects, 18 repeated with known keys, 1 payments in doubt and none repeated

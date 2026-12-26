@@ -1,0 +1,9 @@
+zsh: command not found: redis-cli -p 9401
+zsh: command not found: redis-cli -p 9401
+zsh: command not found: redis-cli -p 9401
+zsh: command not found: redis-cli -p 9401
+zsh: command not found: redis-cli -p 9401
+zsh: command not found: redis-cli -p 9401
+zsh: command not found: redis-cli -p 9401
+zsh: command not found: redis-cli -p 9401
+zsh: command not found: redis-cli -p 9401

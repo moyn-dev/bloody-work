@@ -1,0 +1,42 @@
+$ uq '.services.web.image' t.yaml
+nginx:1.25
+$ uq '.services[].image' t.yaml
+nginx:1.25
+postgres:17
+app:3
+$ uq '.services.worker.env.A' t.yaml
+1
+$ uq '[.services[] | select(has("ports")) | .ports[]]' t.yaml
+- 80
+- 443
+$ uq -i '.services.web.image = "nginx:1.27"' t.yaml ; diff
+4c4
+<     image: "nginx:1.25"   # pinned on purpose
+---
+>     image: "nginx:1.27"   # pinned on purpose
+$ uq -o toml . t.yaml
+[services.web]
+image = "nginx:1.27"  # pinned on purpose
+ports = [80, 443]
+
+[services.db]
+image = "postgres:17"
+
+[services.db.env]
+A = "1"
+
+[services.worker]
+image = "app:3"
+
+[services.worker.env]
+A = "1"
+$ -o json
+{"services":{"web":{"image":"nginx:1.27","ports":[80,443]},"db":{"image":"postgres:17","env":{"A":"1"}},"worker":{"image":"app:3","env":{"A":"1"}}}}
+exit 0
+--- yq, same edit
+mise ERROR No version is set for shim: yq. Run `mise use -g yq@4.54.3` to set a default, or `mise x yq@4.54.3 -- yq` to run it once.
+mise ERROR Version: 2026.12.3 macos-arm64 (2026-12-04)
+mise ERROR Run with --verbose or MISE_VERBOSE=1 for more information
+mise ERROR No version is set for shim: yq. Run `mise use -g yq@4.54.3` to set a default, or `mise x yq@4.54.3 -- yq` to run it once.
+mise ERROR Version: 2026.12.3 macos-arm64 (2026-12-04)
+mise ERROR Run with --verbose or MISE_VERBOSE=1 for more information

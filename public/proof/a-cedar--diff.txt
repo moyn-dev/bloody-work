@@ -1,0 +1,25 @@
+$ cedar-cli diff p.cedar p2.cedar (I switched off the forbid rule)
+Policy Diff Report (EQUIVALENT)
+Total checked: 50
+Unchanged allow: 12
+Unchanged deny: 38
+Newly allowed (regressions): 0
+Newly denied (revocations): 0
+
+exit 0
+
+$ diff q1.cedar q2.cedar (forbid without context removed)
+Policy Diff Report (MORE PERMISSIVE / REGRESSION)
+Total checked: 25
+Unchanged allow: 8
+Unchanged deny: 15
+Newly allowed (regressions): 2
+Newly denied (revocations): 0
+
+Regressions (Deny -> Allow):
+  - principal=Team::"studio", action=Action::"read", resource=Doc::"keys"
+    old: Deny [#1] -> new: Allow [#0]
+  - principal=User::"ada", action=Action::"read", resource=Doc::"keys"
+    old: Deny [#1] -> new: Allow [#0]
+
+exit 4

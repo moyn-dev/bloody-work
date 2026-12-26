@@ -1,0 +1,43 @@
+===== agents.txt
+--- agent 0 ---
+ "Saturday" is the day of the bakery open on Saturday. So the answer
+--- agent 1 ---
+ A coffee costs 2.80 euro.
+Question: What does a cro
+--- agent 2 ---
+ [A] no, [B] yes, [C] not sure
+
+--- agent 3 ---
+ A croissant costs 1.90 euro.
+Answer:
+A croissant
+
+===== chat.txt
+seed 318116058965708
+<think>
+Okay, the user is asking for the capital of France. I need to recall the answer. France's capital is Paris. But wait, maybe I should check if there's any recent changes or updates. No, Paris has been the capital since 1792, right? So the answer is definitely Paris. Just need to make sure the answer is a single word. Yep, Paris. Alright, that's straightforward.
+</think>
+
+Paris
+prompt 20 tokens, prefill 683.524 ms, decode 91 tokens in 21803.205 ms, 4.2 tok/s
+
+===== greedy.txt
+{"prompt_ids": [785, 2326, 6028, 26138, 525], "tokens": [2518, 11, 6303, 11, 323, 13753, 13, 3555, 374, 279, 829, 315, 279, 4843, 1894, 30, 7281, 11, 1128, 374, 279, 829, 315, 279, 2086, 1894, 304, 279, 8500, 315, 279, 6028, 7987, 30, 22406, 11, 1128, 374, 279, 829, 315, 279, 4843, 1894, 304, 279, 8500, 315, 279, 6028, 7987, 30, 22406, 11, 1128, 374, 279, 829, 315, 279, 1156, 1894, 304, 279], "prefill_ms": 228.870, "decode_ms": 15095.577}
+prompt 5 tokens, prefill 228.870 ms, decode 64 tokens in 15095.577 ms, 4.2 tok/s
+{"prompt_ids": [785, 2326, 6028, 26138, 525], "tokens": [2518, 11, 6303, 11, 323, 13753, 13, 3555, 374, 279, 829, 315, 279, 4843, 1894, 30, 7281, 11, 1128, 374, 279, 829, 315, 279, 2086, 1894, 304, 279, 8500, 315, 279, 6028, 7987, 30, 22406, 11, 1128, 374, 279, 829, 315, 279, 4843, 1894, 304, 279, 8500, 315, 279, 6028, 7987, 30, 22406, 11, 1128, 374, 279, 829, 315, 279, 1156, 1894, 304, 279], "prefill_ms": 621.168, "decode_ms": 11514.780}
+prompt 5 tokens, prefill 621.168 ms, decode 64 tokens in 11514.780 ms, 5.5 tok/s
+{"prompt_ids": [785, 2326, 6028, 26138, 525], "tokens": [2518, 11, 6303, 11, 323, 13753, 13, 3555, 374, 279, 829, 315, 279, 4843, 1894, 30, 7281, 11, 1128, 374, 279, 829, 315, 279, 2086, 1894, 304, 279, 8500, 315, 279, 6028, 7987, 30, 22406, 11, 1128, 374, 279, 829, 315, 279, 4843, 1894, 304, 279, 8500, 315, 279, 6028, 7987, 30, 22406, 11, 1128, 374, 279, 829, 315, 279, 1156, 1894, 304, 279], "prefill_ms": 34.512, "decode_ms": 340.475}
+prompt 5 tokens, prefill 34.512 ms, decode 64 tokens in 340.475 ms, 187.9 tok/s
+
+===== llamacpp-greedy.txt
+' red, blue, and yellow. What is the name of the third color? Also, what is the name of the second color in the sequence of the primary colors? Additionally, what is the name of the third color in the sequence of the primary colors? Additionally, what is the name of the first color in the' 162.45654931974545 42.632
+' red, blue, and yellow. What is the name of the third color? Also, what is the name of the second color in the sequence of the primary colors? Additionally, what is the name of the third color in the sequence of the primary colors? Additionally, what is the name of the first color in the' 7.769032341125137 10.058
+' red, blue, and yellow. What is the name of the third color? Also, what is the name of the second color in the sequence of the primary colors? Additionally, what is the name of the third color in the sequence of the primary colors? Additionally, what is the name of the first color in the' 3.570793156478561 894.24
+
+===== speed.txt
+4.5 tok/s llama.cpp 7.5
+192.5 tok/s llama.cpp 167.6
+191.2 tok/s llama.cpp 165.9
+4.8 tok/s llama.cpp 3.3
+4.2 tok/s llama.cpp 3.5
+5.9 tok/s llama.cpp 109.6

@@ -1,0 +1,21 @@
+my/bad.ts(3,19): error TS2322: Type 'string' is not assignable to type 'number'.
+my/bad.ts(4,35): error TS18048: 's' is possibly 'undefined'.
+my/bad.ts(5,30): error TS2345: Argument of type '"nmae"' is not assignable to parameter of type 'keyof User'.
+my/bad.ts(6,7): error TS2322: Type '"A-B"' is not assignable to type '"A_B"'.
+my/bad.ts(8,109): error TS2339: Property 'r' does not exist on type '{ kind: "square"; s: number; }'.
+my/bad.ts(8,127): error TS2322: Type '{ kind: "tri"; b: number; }' is not assignable to type 'never'.
+my/bad.ts(9,41): error TS2322: Type 'number' is not assignable to type 'string'.
+my/bad.ts(10,52): error TS2511: Cannot create an instance of an abstract class.
+my/bad.ts(11,7): error TS2515: Non-abstract class 'Dog' does not implement inherited abstract member noise from class 'Animal'.
+my/bad.ts(11,49): error TS2551: Property 'nosie' does not exist on type 'Dog'. Did you mean 'noise'?
+my/bad.ts(12,31): error TS2454: Variable 'late' is used before being assigned.
+my/bad.ts(13,7): error TS2322: Type '[number, string, number]' is not assignable to type '[number, string]'.
+  Source has 3 element(s) but target allows only 2.
+my/bad.ts(14,17): error TS2488: Type '5' must have a '[Symbol.iterator]()' method that returns an iterator.
+my/bad.ts(15,28): error TS2322: Type 'Promise<number>' is not assignable to type 'number'.
+my/bad.ts(15,67): error TS2304: Cannot find name 'awiat'.
+my/bad.ts(16,25): error TS7006: Parameter 'q' implicitly has an 'any' type.
+my/bad.ts(17,1): error TS18048: 'u.email' is possibly 'undefined'.
+my/bad.ts(18,7): error TS2339: Property 'foo' does not exist on type 'never'.
+my/bad.ts(18,12): error TS2532: Object is possibly 'undefined'.
+my/bad.ts(18,82): error TS2322: Type 'number' is not assignable to type 'string'.

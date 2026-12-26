@@ -1,0 +1,61 @@
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+    n=$((n+1)); $b put $d k$n "{\"n\":$n}" > out.$$ 2> /dev/null && echo $n >> ack;
+done )
+acknowledged      157, missing after 30 kills:        0

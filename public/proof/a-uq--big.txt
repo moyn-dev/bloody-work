@@ -1,0 +1,29 @@
+20:31  up 5 days,  7:30, 3 users, load averages: 160.61 111.34 60.92
+9899
+9899
+9899
+roundtrip equal True
+-rw-r--r--  1 user  wheel  17388800 Dec 26 20:31 rooms/a-uq/src/big.yaml
+json>yaml>json equal True
+./uq .[99999].name big.json                                  exit 0  median 182.8 ms  (127.2-233.4, n=7)
+./uq [.[] | select(.score > 900) | .id] | length big.json    exit 0  median 306.4 ms  (288.3-424.7, n=7)
+./jq .[99999].name big.json                                  exit 0  median 1106.9 ms  (949.9-1176.4, n=7)
+./jq [.[] | select(.score > 900) | .id] | length big.json    exit 0  median 809.6 ms  (750.8-959.2, n=7)
+./uq .[99999].name big.yaml                                  exit 0  median 619.9 ms  (425.8-671.8, n=7)
+./yq .[99999].name big.yaml                                  exit 0  median 4248.6 ms  (2429.3-4509.7, n=5)
+user99999 é
+        0.53 real         0.23 user         0.01 sys
+           101580800  maximum resident set size
+--- again, quieter
+20:41  up 5 days,  7:39, 3 users, load averages: 30.01 57.40 58.33
+./uq .[99999].name big.json                                  exit 0  median 97.3 ms  (74.5-124.3, n=9)
+./jq .[99999].name big.json                                  exit 0  median 310.6 ms  (261.6-412.5, n=9)
+./uq .[99999].name big.yaml                                  exit 0  median 317.2 ms  (197.0-433.4, n=5)
+./yq .[99999].name big.yaml                                  exit 0  median 2123.7 ms  (1894.6-2467.0, n=5)
+./uq .[99999].name big.json                                  exit 0  median 114.4 ms  (97.5-202.9, n=9)
+./jq .[99999].name big.json                                  exit 0  median 342.0 ms  (292.8-405.0, n=9)
+./uq .[99999].name big.yaml                                  exit 0  median 289.5 ms  (229.6-435.5, n=5)
+./yq .[99999].name big.yaml                                  exit 0  median 2181.7 ms  (1889.7-2383.6, n=5)
+./uq -o json . big.yaml                                      exit 0  median 495.4 ms  (315.5-667.9, n=9)
+./yq -o json . big.yaml                                      exit 0  median 5064.6 ms  (4268.5-5851.9, n=5)
+20:42  up 5 days,  7:40, 3 users, load averages: 39.95 53.63 56.76

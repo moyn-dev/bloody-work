@@ -1,0 +1,16 @@
+Creates web apps with spatter, and runs them while you work on them
+
+Usage: spatter <COMMAND>
+
+Commands:
+  new        Create an app: a small todo API with a database and tests
+  dev        Run the app in this folder in development mode, and restart it whenever you save a file
+  templates  Turn the files in templates/ into views.blood. 'spatter dev' does this by itself
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+Created my-shop. Fetching its packages...
+pkg: cannot inspect "/tmp/blood-locks-501" (errno 1)
+spatter: the app is there, but its packages could not be fetched. To try again, run 'blood pkg lock' in my-shop
+exit 1

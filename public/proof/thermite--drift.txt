@@ -1,0 +1,70 @@
+converged: 2 applied, 0 failed
+usage: thermite <command> [--stage <name>] [--json] [--dir <stack>]
+       thermite --help | --version
+
+  init [--ts]             set the directory up as a project: an entry file that runs as it is, thermite.lock,
+                          local state and the stage dev. In a directory under a project it adds a stack. --ts
+                          writes thermite.ts, whose types are erased before it runs
+  reference               print the reference for writing a program: what a program can say, on one page
+  lock [--update]         pin every plugin the project uses, and fetch the ones that are not here; on the first
+                          run, make the project ID and name. A source that is fetched keeps its pin, so every
+                          machine gets the same code: --update resolves it again, as when a branch moved
+  stage new <name>        make a stage of the stack, with nothing in it. A command for a stage the stack
+                          doesn't have refuses it
+  stage ls                the stack's stages (stage list is the same)
+  stage rm <name> [--force]
+                          remove a stage and thermite's records of it. A stage that holds resources is refused:
+                          --force forgets them and leaves them in the cloud, and deletes nothing there
+  plan                    evaluate the program for a stage and print the plan
+  apply [--plan <id>] [--yes]
+                          apply a plan: the one --plan names, or one made on the spot. At a terminal it shows
+                          the plan it made and asks first; --yes (-y) doesn't ask, and nothing asks with --json,
+                          without a terminal or in CI
+  destroy [--yes]         delete what a stage's state holds, from state alone. It asks first as apply does
+  refresh [--check] [--write]
+                          read every resource in state and report what differs. --check makes the exit code
+                          say what was found: 0 clean, 1 a read failed, 2 drift, 3 not checked because a deploy was
+                          interrupted. --write records the result in state, and only there
+  status                  the stack's state and the commands that are legal next
+  schema [<name>]         the pinned plugins and what they have; with a plugin's or a type's name, its schema.
+                          What a program says with them is in thermite reference
+  abort                   ask the run that holds the stack's lock to stop dispatching
+usage: thermite <command> [--stage <name>] [--json] [--dir <stack>]
+       thermite --help | --version
+
+  init [--ts]             set the directory up as a project: an entry file that runs as it is, thermite.lock,
+                          local state and the stage dev. In a directory under a project it adds a stack. --ts
+                          writes thermite.ts, whose types are erased before it runs
+  reference               print the reference for writing a program: what a program can say, on one page
+  lock [--update]         pin every plugin the project uses, and fetch the ones that are not here; on the first
+                          run, make the project ID and name. A source that is fetched keeps its pin, so every
+                          machine gets the same code: --update resolves it again, as when a branch moved
+  stage new <name>        make a stage of the stack, with nothing in it. A command for a stage the stack
+                          doesn't have refuses it
+  stage ls                the stack's stages (stage list is the same)
+  stage rm <name> [--force]
+                          remove a stage and thermite's records of it. A stage that holds resources is refused:
+                          --force forgets them and leaves them in the cloud, and deletes nothing there
+  plan                    evaluate the program for a stage and print the plan
+  apply [--plan <id>] [--yes]
+                          apply a plan: the one --plan names, or one made on the spot. At a terminal it shows
+                          the plan it made and asks first; --yes (-y) doesn't ask, and nothing asks with --json,
+$ thermite refresh --stage dev --write
+  changed  file.File:greeting
+             content: "hello, 9a08f96d\n" in state, "hand\n" live
+2 checked, 1 drifted, recorded in state
+$ thermite plan --stage dev --refresh
+unknown flag --refresh
+usage: thermite <command> [--stage <name>] [--json] [--dir <stack>]
+       thermite --help | --version
+
+  init [--ts]             set the directory up as a project: an entry file that runs as it is, thermite.lock,
+                          local state and the stage dev. In a directory under a project it adds a stack. --ts
+                          writes thermite.ts, whose types are erased before it runs
+  reference               print the reference for writing a program: what a program can say, on one page
+plan sha256:1980b30e90d8fafd608e367f17396e269dec42244fe5940e8233ad773aeebc38 for stage dev
+  update           file.File:greeting  [local]  thermite.js:14
+summary: {"create":0,"update":1,"replace":0,"delete":0,"cuts":0}
+done: file.File:greeting
+converged: 1 applied, 0 failed
+hello, 9a08f96d

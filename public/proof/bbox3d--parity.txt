@@ -1,0 +1,1103 @@
+Box3D 0.2.0, 4 wide
+Box3D 0.2.0, scalar
+box, seed 2: DIFFERENT
+input 78971, `box` number 0 of it, field `bounded`:
+  Box3D    0x00000000  0
+  bbox3d   0x00000001  1
+  In Box3D's `box`:
+    a.lower.x                0xff7fffff  -3.40282347e+38
+    a.lower.y                0xccb2f093  -93815960
+    a.lower.z                0xff98d34d  nan
+    a.upper.x                0x3f137a2a  0.576082826
+    a.upper.y                0x137a04ce  3.15568051e-27
+    a.upper.z                0x446b3935  940.89386
+    b.lower.x                0x3bb7a200  0.0056040287
+    b.lower.y                0xc1200000  -10
+    b.lower.z                0xbde91240  -0.11380434
+    b.upper.x                0x41300000  11
+    b.upper.y                0x3ec6e48c  0.388462424
+    b.upper.z                0x80000000  -0
+    contains                 0x00000000  0
+    overlaps                 0x00000001  1
+    area                     0xffd8d34d  nan
+    perimeter                0xffd8d34d  nan
+    center.x                 0xfeffffff  -1.70141173e+38
+    center.y                 0xcc32f093  -46907980
+    center.z                 0xffd8d34d  nan
+    extents.x                0x7effffff  1.70141173e+38
+    extents.y                0x4c32f093  46907980
+    extents.z                0xffd8d34d  nan
+    union.lower.x            0xff7fffff  -3.40282347e+38
+    union.lower.y            0xccb2f093  -93815960
+    union.lower.z            0xbde91240  -0.11380434
+    union.upper.x            0x41300000  11
+    union.upper.y            0x3ec6e48c  0.388462424
+    union.upper.z            0x446b3935  940.89386
+    inflate.lower.x          0xff7fffff  -3.40282347e+38
+    inflate.lower.y          0xccb2f093  -93815960
+    inflate.lower.z          0xffd8d34d  nan
+    inflate.upper.x          0x3f46dfc2  0.776851773
+    inflate.upper.y          0x3e4d9660  0.200768948
+    inflate.upper.z          0x446b460e  941.094604
+    enlarge                  0x00000001  1
+    enlarged.lower.x         0xff7fffff  -3.40282347e+38
+    enlarged.lower.y         0xccb2f093  -93815960
+    enlarged.lower.z         0xff98d34d  nan
+    enlarged.upper.x         0x41300000  11
+    enlarged.upper.y         0x3ec6e48c  0.388462424
+    enlarged.upper.z         0x446b3935  940.89386
+    transform.lower.x        0xffd8d34d  nan
+    transform.lower.y        0xffd8d34d  nan
+    transform.lower.z        0xffd8d34d  nan
+    transform.upper.x        0xffd8d34d  nan
+    transform.upper.y        0xffd8d34d  nan
+    transform.upper.z        0xffd8d34d  nan
+    offset.lower.x           0xff7fffff  -3.40282347e+38
+    offset.lower.y           0xccb2f049  -93815368
+    offset.lower.z           0xffd8d34d  nan
+    offset.upper.x           0xbe1fd068  -0.156068444
+    offset.upper.y           0x4413c297  591.040466
+    offset.upper.z           0x446b3935  940.89386
+    add point.lower.x        0xff7fffff  -3.40282347e+38
+    add point.lower.y        0xccb2f093  -93815960
+    add point.lower.z        0x00000000  0
+    add point.upper.x        0x3f137a2a  0.576082826
+    add point.upper.y        0x4413c297  591.040466
+    add point.upper.z        0x446b3935  940.89386
+    of points.lower.x        0xbf6ed3dc  -0.932920218
+    of points.lower.y        0xbe4d9660  -0.200768948
+    of points.lower.z        0xbe4d9660  -0.200768948
+    of points.upper.x        0x404cd966  3.20076895
+    of points.upper.y        0x4413cf70  591.241211
+    of points.upper.z        0x3f1449f8  0.579253674
+    closest.x                0xbf3b6e44  -0.73215127
+    closest.y                0x137a04ce  3.15568051e-27
+    closest.z                0x00000000  0
+    farthest.x               0xff7fffff  -3.40282347e+38
+    farthest.y               0xccb2f093  -93815960
+    farthest.z               0x446b3935  940.89386
+    valid                    0x00000000  0
+    bounded                  0x00000000  0
+    sane                     0x00000000  0
+    ray                      0x00000000  0
+    ray.enter                0xbf800000  -1
+    ray.leave                0xbf800000  -1
+box, seed 3: DIFFERENT
+input 4962, `box` number 0 of it, field `bounded`:
+  Box3D    0x00000000  0
+  bbox3d   0x00000001  1
+  In Box3D's `box`:
+    a.lower.x                0xff8e24dd  nan
+    a.lower.y                0xff414606  -2.56904586e+38
+    a.lower.z                0x3f0f0ef6  0.558822036
+    a.upper.x                0xff8e24dd  nan
+    a.upper.y                0xbf0f9296  -0.560830474
+    a.upper.z                0x3f800000  1
+    b.lower.x                0xc40d0628  -564.096191
+    b.lower.y                0xbf2b3fee  -0.66894424
+    b.lower.z                0x03919dc8  8.55855884e-37
+    b.upper.x                0x3e4eae70  0.201837301
+    b.upper.y                0x87cb564e  -3.05947705e-34
+    b.upper.z                0x43a3d57c  327.667847
+    contains                 0x00000000  0
+    overlaps                 0x00000001  1
+    area                     0xffce24dd  nan
+    perimeter                0xffce24dd  nan
+    center.x                 0xffce24dd  nan
+    center.y                 0xfec14606  -1.28452293e+38
+    center.z                 0x3f47877b  0.779411018
+    extents.x                0xffce24dd  nan
+    extents.y                0x7ec14606  1.28452293e+38
+    extents.z                0x3e61e214  0.220588982
+    union.lower.x            0xc40d0628  -564.096191
+    union.lower.y            0xff414606  -2.56904586e+38
+    union.lower.z            0x03919dc8  8.55855884e-37
+    union.upper.x            0x3e4eae70  0.201837301
+    union.upper.y            0x87cb564e  -3.05947705e-34
+    union.upper.z            0x43a3d57c  327.667847
+    inflate.lower.x          0xffce24dd  nan
+    inflate.lower.y          0xff414606  -2.56904586e+38
+    inflate.lower.z          0x3de109f0  0.109882236
+    inflate.upper.x          0xffce24dd  nan
+    inflate.upper.y          0xbde526f0  -0.111890674
+    inflate.upper.z          0x3fb976dc  1.4489398
+    enlarge                  0x00000001  1
+    enlarged.lower.x         0xff8e24dd  nan
+    enlarged.lower.y         0xff414606  -2.56904586e+38
+    enlarged.lower.z         0x03919dc8  8.55855884e-37
+    enlarged.upper.x         0xff8e24dd  nan
+    enlarged.upper.y         0x87cb564e  -3.05947705e-34
+    enlarged.upper.z         0x43a3d57c  327.667847
+    transform.lower.x        0xffce24dd  nan
+    transform.lower.y        0xffce24dd  nan
+    transform.lower.z        0x7fc00000  nan
+    transform.upper.x        0xffce24dd  nan
+    transform.upper.y        0xffce24dd  nan
+    transform.upper.z        0x7fc00000  nan
+    offset.lower.x           0xffce24dd  nan
+    offset.lower.y           0xff414606  -2.56904586e+38
+    offset.lower.z           0x3f0f0ef6  0.558822036
+    offset.upper.x           0xffce24dd  nan
+    offset.upper.y           0xbfad7ab7  -1.35530746
+    offset.upper.z           0x3f800000  1
+    add point.lower.x        0x3f18f638  0.597507
+    add point.lower.y        0xff414606  -2.56904586e+38
+    add point.lower.z        0xa61cb655  -5.43704784e-16
+    add point.upper.x        0x3f18f638  0.597507
+    add point.upper.y        0xbf0f9296  -0.560830474
+    add point.upper.z        0x3f800000  1
+    of points.lower.x        0xbf236414  -0.638245821
+    of points.lower.y        0xbfa8b0ea  -1.31789899
+    of points.lower.z        0x7fc00000  nan
+    of points.upper.x        0x43678a43  231.540085
+    of points.upper.y        0x442cf8e2  691.888794
+    of points.upper.z        0x7fc00000  nan
+    closest.x                0x3f18f638  0.597507
+    closest.y                0xbf4b62d8  -0.794476986
+    closest.z                0x3f0f0ef6  0.558822036
+    farthest.x               0xff8e24dd  nan
+    farthest.y               0xff414606  -2.56904586e+38
+    farthest.z               0x3f800000  1
+    valid                    0x00000000  0
+    bounded                  0x00000000  0
+    sane                     0x00000000  0
+    ray                      0x00000001  1
+    ray.enter                0x3de4e4bd  0.111764409
+    ray.leave                0x3e4ccccd  0.200000003
+box, seed 5: DIFFERENT
+input 2154, `box` number 0 of it, field `bounded`:
+  Box3D    0x00000000  0
+  bbox3d   0x00000001  1
+  In Box3D's `box`:
+    a.lower.x                0xbf445ada  -0.767011285
+    a.lower.y                0xffa0f23a  nan
+    a.lower.z                0x3d5f33a0  0.0544925928
+    a.upper.x                0x5c2ac29c  1.92258885e+17
+    a.upper.y                0xffa0f23a  nan
+    a.upper.z                0x40c00000  6
+    b.lower.x                0x44171691  604.3526
+    b.lower.y                0xbf5cdd0e  -0.862748027
+    b.lower.z                0xc0c00000  -6
+    b.upper.x                0xf431c2f2  -5.63348697e+31
+    b.upper.y                0xbf2d774c  -0.677601576
+    b.upper.z                0x4463376d  908.866028
+    contains                 0x00000000  0
+    overlaps                 0x00000000  0
+    area                     0xffe0f23a  nan
+    perimeter                0xffe0f23a  nan
+    center.x                 0x5baac29c  9.61294426e+16
+    center.y                 0xffe0f23a  nan
+    center.z                 0x4041be67  3.02724624
+    extents.x                0x5baac29c  9.61294426e+16
+    extents.y                0xffe0f23a  nan
+    extents.z                0x403e4199  2.97275376
+    union.lower.x            0xbf445ada  -0.767011285
+    union.lower.y            0xbf5cdd0e  -0.862748027
+    union.lower.z            0xc0c00000  -6
+    union.upper.x            0x5c2ac29c  1.92258885e+17
+    union.upper.y            0xbf2d774c  -0.677601576
+    union.upper.z            0x4463376d  908.866028
+    inflate.lower.x          0x40a774a5  5.23298883
+    inflate.lower.y          0xffe0f23a  nan
+    inflate.lower.z          0x40c1be67  6.05449247
+    inflate.upper.x          0x5c2ac29c  1.92258885e+17
+    inflate.upper.y          0xffe0f23a  nan
+    inflate.upper.z          0x00000000  0
+    enlarge                  0x00000001  1
+    enlarged.lower.x         0xbf445ada  -0.767011285
+    enlarged.lower.y         0xffa0f23a  nan
+    enlarged.lower.z         0xc0c00000  -6
+    enlarged.upper.x         0x5c2ac29c  1.92258885e+17
+    enlarged.upper.y         0xffa0f23a  nan
+    enlarged.upper.z         0x4463376d  908.866028
+    transform.lower.x        0xffe0f23a  nan
+    transform.lower.y        0xffe0f23a  nan
+    transform.lower.z        0xffe0f23a  nan
+    transform.upper.x        0xffe0f23a  nan
+    transform.upper.y        0xffe0f23a  nan
+    transform.upper.z        0xffe0f23a  nan
+    offset.lower.x           0xbf7920da  -0.973157525
+    offset.lower.y           0xffe0f23a  nan
+    offset.lower.z           0x432023ab  160.139328
+    offset.upper.x           0x5c2ac29c  1.92258885e+17
+    offset.upper.y           0xffe0f23a  nan
+    offset.upper.z           0x432615b8  166.084839
+    add point.lower.x        0xbf445ada  -0.767011285
+    add point.lower.y        0x442ab9d3  682.903503
+    add point.lower.z        0x3d5f33a0  0.0544925928
+    add point.upper.x        0x5c2ac29c  1.92258885e+17
+    add point.upper.y        0x442ab9d3  682.903503
+    add point.upper.z        0x432015b8  160.084839
+    of points.lower.x        0x40ac46c3  5.38363791
+    of points.lower.y        0xc3fe80b8  -509.005615
+    of points.lower.z        0x40c00000  6
+    of points.upper.x        0xc0800000  -4
+    of points.upper.y        0x442939d3  676.903503
+    of points.upper.z        0x431a15b8  154.084839
+    closest.x                0xbe531800  -0.20614624
+    closest.y                0x442ab9d3  682.903503
+    closest.z                0x40c00000  6
+    farthest.x               0x5c2ac29c  1.92258885e+17
+    farthest.y               0xffa0f23a  nan
+    farthest.z               0x3d5f33a0  0.0544925928
+    valid                    0x00000000  0
+    bounded                  0x00000000  0
+    sane                     0x00000000  0
+    ray                      0x00000001  1
+    ray.enter                0x3f7667b5  0.962519944
+    ray.leave                0x3f7fe9b2  0.999659657
+box, seed 4: DIFFERENT
+input 56853, `box` number 0 of it, field `bounded`:
+  Box3D    0x00000000  0
+  bbox3d   0x00000001  1
+  In Box3D's `box`:
+    a.lower.x                0x7fa0ab1c  nan
+    a.lower.y                0xf4d877c0  -1.37202751e+32
+    a.lower.z                0x3f76c9de  0.964017749
+    a.upper.x                0x7fa0ab1c  nan
+    a.upper.y                0x3e6401d0  0.222663164
+    a.upper.z                0x44458589  790.086487
+    b.lower.x                0x00000000  0
+    b.lower.y                0xbe7780e0  -0.241702557
+    b.lower.z                0x41200000  10
+    b.upper.x                0x864051f1  -3.61713875e-35
+    b.upper.y                0xbf800000  -1
+    b.upper.z                0x442b74e8  685.82666
+    contains                 0x00000001  1
+    overlaps                 0x00000001  1
+    area                     0x7fe0ab1c  nan
+    perimeter                0x7fe0ab1c  nan
+    center.x                 0x7fe0ab1c  nan
+    center.y                 0xf45877c0  -6.86013757e+31
+    center.z                 0x43c5c33b  395.525238
+    extents.x                0x7fe0ab1c  nan
+    extents.y                0x745877c0  6.86013757e+31
+    extents.z                0x43c547d7  394.561249
+    union.lower.x            0x00000000  0
+    union.lower.y            0xf4d877c0  -1.37202751e+32
+    union.lower.z            0x3f76c9de  0.964017749
+    union.upper.x            0x864051f1  -3.61713875e-35
+    union.upper.y            0x3e6401d0  0.222663164
+    union.upper.z            0x44458589  790.086487
+    inflate.lower.x          0x7fe0ab1c  nan
+    inflate.lower.y          0xf4d877c0  -1.37202751e+32
+    inflate.lower.z          0x3f3c081c  0.734498739
+    inflate.upper.x          0x7fe0ab1c  nan
+    inflate.upper.y          0x3ee7846c  0.452182174
+    inflate.upper.z          0x44459439  790.315979
+    enlarge                  0x00000000  0
+    enlarged.lower.x         0x7fa0ab1c  nan
+    enlarged.lower.y         0xf4d877c0  -1.37202751e+32
+    enlarged.lower.z         0x3f76c9de  0.964017749
+    enlarged.upper.x         0x7fa0ab1c  nan
+    enlarged.upper.y         0x3e6401d0  0.222663164
+    enlarged.upper.z         0x44458589  790.086487
+    transform.lower.x        0x7fe0ab1c  nan
+    transform.lower.y        0x7fe0ab1c  nan
+    transform.lower.z        0x7fe0ab1c  nan
+    transform.upper.x        0x7fe0ab1c  nan
+    transform.upper.y        0x7fe0ab1c  nan
+    transform.upper.z        0x7fe0ab1c  nan
+    offset.lower.x           0x7fe0ab1c  nan
+    offset.lower.y           0xf4d877c0  -1.37202751e+32
+    offset.lower.z           0x3f774412  0.965882421
+    offset.upper.x           0x7fe0ab1c  nan
+    offset.upper.y           0x3f7310a0  0.949472427
+    offset.upper.z           0x444585a8  790.088379
+    add point.lower.x        0x3f000000  0.5
+    add point.lower.y        0xf4d877c0  -1.37202751e+32
+    add point.lower.z        0x3af46859  0.00186468207
+    add point.upper.x        0x3f000000  0.5
+    add point.upper.y        0x3f3a102c  0.726809263
+    add point.upper.z        0x44458589  790.086487
+    of points.lower.x        0xd4ddde83  -7.6233672e+12
+    of points.lower.y        0xc421e404  -647.562744
+    of points.lower.z        0xbe6cefd9  -0.231383696
+    of points.upper.x        0x3f3ac1c2  0.72951901
+    of points.upper.y        0x3f74d1ee  0.956328273
+    of points.upper.z        0x3fe670bc  1.80031538
+    closest.x                0x3f000000  0.5
+    closest.y                0x3e6401d0  0.222663164
+    closest.z                0x3f76c9de  0.964017749
+    farthest.x               0x7fa0ab1c  nan
+    farthest.y               0xf4d877c0  -1.37202751e+32
+    farthest.z               0x44458589  790.086487
+    valid                    0x00000000  0
+    bounded                  0x00000000  0
+    sane                     0x00000000  0
+    ray                      0x00000000  0
+    ray.enter                0xbf800000  -1
+    ray.leave                0xbf800000  -1
+box, seed 6: DIFFERENT
+input 12136, `box` number 0 of it, field `bounded`:
+  Box3D    0x00000000  0
+  bbox3d   0x00000001  1
+  In Box3D's `box`:
+    a.lower.x                0xff7fffff  -3.40282347e+38
+    a.lower.y                0x7fa70d0c  nan
+    a.lower.z                0xbf729a12  -0.947663426
+    a.upper.x                0x41700000  15
+    a.upper.y                0x7fa70d0c  nan
+    a.upper.z                0x41100000  9
+    b.lower.x                0xffc00000  nan
+    b.lower.y                0x43b2a52f  357.290497
+    b.lower.z                0xc3f80e9c  -496.114136
+    b.upper.x                0xffc00000  nan
+    b.upper.y                0x759607fa  3.80374176e+32
+    b.upper.z                0xbf08127c  -0.531532049
+    contains                 0x00000000  0
+    overlaps                 0x00000001  1
+    area                     0x7fe70d0c  nan
+    perimeter                0x7fe70d0c  nan
+    center.x                 0xfeffffff  -1.70141173e+38
+    center.y                 0x7fe70d0c  nan
+    center.z                 0x4080d65f  4.02616835
+    extents.x                0x7effffff  1.70141173e+38
+    extents.y                0x7fe70d0c  nan
+    extents.z                0x409f29a1  4.97383165
+    union.lower.x            0xffc00000  nan
+    union.lower.y            0x43b2a52f  357.290497
+    union.lower.z            0xc3f80e9c  -496.114136
+    union.upper.x            0xffc00000  nan
+    union.upper.y            0x759607fa  3.80374176e+32
+    union.upper.z            0x41100000  9
+    inflate.lower.x          0xff7fffff  -3.40282347e+38
+    inflate.lower.y          0x7fe70d0c  nan
+    inflate.lower.z          0xbe6aa2d0  -0.229136705
+    inflate.upper.x          0x416480ea  14.2814732
+    inflate.upper.y          0x7fe70d0c  nan
+    inflate.upper.z          0x410480ea  8.28147316
+    enlarge                  0x00000001  1
+    enlarged.lower.x         0xff7fffff  -3.40282347e+38
+    enlarged.lower.y         0x7fa70d0c  nan
+    enlarged.lower.z         0xc3f80e9c  -496.114136
+    enlarged.upper.x         0x41700000  15
+    enlarged.upper.y         0x7fa70d0c  nan
+    enlarged.upper.z         0x41100000  9
+    transform.lower.x        0x7fe70d0c  nan
+    transform.lower.y        0x7fe70d0c  nan
+    transform.lower.z        0x7fe70d0c  nan
+    transform.upper.x        0x7fe70d0c  nan
+    transform.upper.y        0x7fe70d0c  nan
+    transform.upper.z        0x7fe70d0c  nan
+    offset.lower.x           0xff7fffff  -3.40282347e+38
+    offset.lower.y           0x7fe70d0c  nan
+    offset.lower.z           0x45b994d0  5938.60156
+    offset.upper.x           0x44247423  657.814636
+    offset.upper.y           0x7fe70d0c  nan
+    offset.upper.z           0x45b9e465  5948.54932
+    add point.lower.x        0xff7fffff  -3.40282347e+38
+    add point.lower.y        0x05ebe380  2.21828641e-35
+    add point.lower.z        0xbf729a12  -0.947663426
+    add point.upper.x        0x4420b423  642.814636
+    add point.upper.y        0x05ebe380  2.21828641e-35
+    add point.upper.z        0x45b99c65  5939.54932
+    of points.lower.x        0xc10480ea  -8.28147316
+    of points.lower.y        0xe228b377  -7.77996202e+20
+    of points.lower.z        0xc14480ea  -12.2814732
+    of points.upper.x        0x44208627  642.09613
+    of points.upper.y        0x3e2b8650  0.167504549
+    of points.upper.z        0x45b996a5  5938.83057
+
+matching lines, of 3161:
+random, seed 2: 100000 inputs, 200000 records, 2400000 values: the same
+scalar, seed 3: 100000 inputs, 200000 records, 3500000 values: the same (1205 are NaN on both sides with other bits)
+scalar, seed 5: 100000 inputs, 200000 records, 3500000 values: the same (1135 are NaN on both sides with other bits)
+scalar, seed 2: 100000 inputs, 200000 records, 3500000 values: the same (1189 are NaN on both sides with other bits)
+scalar, seed 6: 100000 inputs, 200000 records, 3500000 values: the same (1276 are NaN on both sides with other bits)
+scalar, seed 4: 100000 inputs, 200000 records, 3500000 values: the same (1266 are NaN on both sides with other bits)
+scalar, seed 7: 100000 inputs, 200000 records, 3500000 values: the same (1219 are NaN on both sides with other bits)
+scalar, seed 8: 100000 inputs, 200000 records, 3500000 values: the same (1155 are NaN on both sides with other bits)
+scalar, seed 9: 100000 inputs, 200000 records, 3500000 values: the same (1335 are NaN on both sides with other bits)
+scalar, seed 10: 100000 inputs, 200000 records, 3500000 values: the same (1201 are NaN on both sides with other bits)
+random, Box3D's own builds, avx2 and scalar: 100000 inputs, 200000 records, 2400000 values: the same
+random, seed 1: 100000 inputs, 200000 records, 2400000 values: the same
+vector, seed 2: 100000 inputs, 100000 records, 7900000 values: the same (1619 are NaN on both sides with other bits)
+vector, seed 3: 100000 inputs, 100000 records, 7900000 values: the same (1864 are NaN on both sides with other bits)
+vector, seed 5: 100000 inputs, 100000 records, 7900000 values: the same (1669 are NaN on both sides with other bits)
+scalar, Box3D's own builds, avx2 and scalar: 100000 inputs, 200000 records, 3500000 values: the same
+scalar, seed 1: 100000 inputs, 200000 records, 3500000 values: the same (1163 are NaN on both sides with other bits)
+vector, seed 6: 100000 inputs, 100000 records, 7900000 values: the same (1703 are NaN on both sides with other bits)
+vector, seed 4: 100000 inputs, 100000 records, 7900000 values: the same (1836 are NaN on both sides with other bits)
+vector, seed 8: 100000 inputs, 100000 records, 7900000 values: the same (1610 are NaN on both sides with other bits)
+vector, seed 7: 100000 inputs, 100000 records, 7900000 values: the same (1685 are NaN on both sides with other bits)
+vector, seed 9: 100000 inputs, 100000 records, 7900000 values: the same (1651 are NaN on both sides with other bits)
+vector, seed 10: 100000 inputs, 100000 records, 7900000 values: the same (1744 are NaN on both sides with other bits)
+rotation, seed 2: 100000 inputs, 200000 records, 14400000 values: the same (5888 are NaN on both sides with other bits)
+rotation, seed 3: 100000 inputs, 200000 records, 14400000 values: the same (6559 are NaN on both sides with other bits)
+vector, Box3D's own builds, avx2 and scalar: 100000 inputs, 100000 records, 7900000 values: the same
+vector, seed 1: 100000 inputs, 100000 records, 7900000 values: the same (1885 are NaN on both sides with other bits)
+rotation, seed 4: 100000 inputs, 200000 records, 14400000 values: the same (6826 are NaN on both sides with other bits)
+rotation, seed 5: 100000 inputs, 200000 records, 14400000 values: the same (6301 are NaN on both sides with other bits)
+rotation, seed 7: 100000 inputs, 200000 records, 14400000 values: the same (6448 are NaN on both sides with other bits)
+rotation, seed 6: 100000 inputs, 200000 records, 14400000 values: the same (6016 are NaN on both sides with other bits)
+rotation, seed 8: 100000 inputs, 200000 records, 14400000 values: the same (6376 are NaN on both sides with other bits)
+rotation, seed 9: 100000 inputs, 200000 records, 14400000 values: the same (5952 are NaN on both sides with other bits)
+rotation, seed 10: 100000 inputs, 200000 records, 14400000 values: the same (6518 are NaN on both sides with other bits)
+matrix, seed 2: 100000 inputs, 200000 records, 12000000 values: the same (2432 are NaN on both sides with other bits)
+matrix, seed 3: 100000 inputs, 200000 records, 12000000 values: the same (2451 are NaN on both sides with other bits)
+matrix, seed 5: 100000 inputs, 200000 records, 12000000 values: the same (2219 are NaN on both sides with other bits)
+matrix, seed 4: 100000 inputs, 200000 records, 12000000 values: the same (2527 are NaN on both sides with other bits)
+matrix, seed 6: 100000 inputs, 200000 records, 12000000 values: the same (2172 are NaN on both sides with other bits)
+matrix, seed 7: 100000 inputs, 200000 records, 12000000 values: the same (2450 are NaN on both sides with other bits)
+matrix, seed 8: 100000 inputs, 200000 records, 12000000 values: the same (2300 are NaN on both sides with other bits)
+matrix, seed 9: 100000 inputs, 200000 records, 12000000 values: the same (2477 are NaN on both sides with other bits)
+matrix, seed 10: 100000 inputs, 200000 records, 12000000 values: the same (2344 are NaN on both sides with other bits)
+segment, seed 2: 100000 inputs, 300000 records, 3700000 values: the same (5461 are NaN on both sides with other bits)
+segment, seed 3: 100000 inputs, 300000 records, 3700000 values: the same (5353 are NaN on both sides with other bits)
+segment, seed 4: 100000 inputs, 300000 records, 3700000 values: the same (5166 are NaN on both sides with other bits)
+segment, seed 5: 100000 inputs, 300000 records, 3700000 values: the same (5611 are NaN on both sides with other bits)
+segment, seed 6: 100000 inputs, 300000 records, 3700000 values: the same (5668 are NaN on both sides with other bits)
+segment, seed 8: 100000 inputs, 300000 records, 3700000 values: the same (5198 are NaN on both sides with other bits)
+segment, seed 7: 100000 inputs, 300000 records, 3700000 values: the same (5395 are NaN on both sides with other bits)
+segment, seed 10: 100000 inputs, 300000 records, 3700000 values: the same (5420 are NaN on both sides with other bits)
+segment, seed 9: 100000 inputs, 300000 records, 3700000 values: the same (5529 are NaN on both sides with other bits)
+rotation, Box3D's own builds, avx2 and scalar: 100000 inputs, 200000 records, 14400000 values: the same
+rotation, seed 1: 100000 inputs, 200000 records, 14400000 values: the same (6217 are NaN on both sides with other bits)
+segment, Box3D's own builds, avx2 and scalar: 100000 inputs, 300000 records, 3700000 values: the same
+segment, seed 1: 100000 inputs, 300000 records, 3700000 values: the same (5567 are NaN on both sides with other bits)
+box, Box3D's own builds, avx2 and scalar: 100000 inputs, 100000 records, 7700000 values: the same
+box, seed 1: 100000 inputs, 100000 records, 7700000 values: the same (1327 are NaN on both sides with other bits)
+matrix, Box3D's own builds, avx2 and scalar: 100000 inputs, 200000 records, 12000000 values: the same
+matrix, seed 1: 100000 inputs, 200000 records, 12000000 values: the same (2066 are NaN on both sides with other bits)
+shape, seed 3: 50000 inputs, 800000 records, 8000000 values: the same
+shape, seed 2: 50000 inputs, 800000 records, 8000000 values: the same
+shape, seed 4: 50000 inputs, 800000 records, 8000000 values: the same
+hull, seed 3: 50000 inputs, 297858 records, 5914657 values: the same
+hull, seed 2: 50000 inputs, 297820 records, 5914030 values: the same
+spheres, seed 2: 50000 inputs, 1031686 records, 7008430 values: the same
+hull, seed 4: 50000 inputs, 297800 records, 5913700 values: the same
+capsule-sphere, seed 2: 50000 inputs, 1011613 records, 6908065 values: the same
+capsules, seed 2: 50000 inputs, 999168 records, 6845840 values: the same
+hull, Box3D's own builds, avx2 and scalar: 50000 inputs, 297848 records, 5914492 values: the same
+hull, seed 1: 50000 inputs, 297848 records, 5914492 values: the same
+shape, Box3D's own builds, avx2 and scalar: 50000 inputs, 800000 records, 8000000 values: the same
+shape, seed 1: 50000 inputs, 800000 records, 8000000 values: the same
+spheres, Box3D's own builds, avx2 and scalar: 50000 inputs, 1030562 records, 7002810 values: the same
+spheres, seed 1: 50000 inputs, 1030562 records, 7002810 values: the same
+hull-sphere, seed 2: 50000 inputs, 1023842 records, 6969210 values: the same
+hull-sphere, seed 3: 50000 inputs, 1023316 records, 6966580 values: the same
+capsule-sphere, Box3D's own builds, avx2 and scalar: 50000 inputs, 1011339 records, 6906695 values: the same
+capsule-sphere, seed 1: 50000 inputs, 1011339 records, 6906695 values: the same
+capsules, Box3D's own builds, avx2 and scalar: 50000 inputs, 999328 records, 6846640 values: the same
+capsules, seed 1: 50000 inputs, 999328 records, 6846640 values: the same
+hull-capsule, seed 2: 50000 inputs, 1044582 records, 7072910 values: the same
+hull-capsule, seed 3: 50000 inputs, 1044605 records, 7073025 values: the same
+hulls, seed 3: 25000 inputs, 959753 records, 5948765 values: the same
+hulls, seed 2: 25000 inputs, 961568 records, 5957840 values: the same
+hull-sphere, Box3D's own builds, avx2 and scalar: 50000 inputs, 1023767 records, 6968835 values: the same
+hull-sphere, seed 1: 50000 inputs, 1023767 records, 6968835 values: the same
+hulls, seed 4: 25000 inputs, 961783 records, 5958915 values: the same
+hulls, seed 6: 25000 inputs, 962180 records, 5960900 values: the same
+hulls, seed 5: 25000 inputs, 959015 records, 5945075 values: the same
+hulls, seed 8: 25000 inputs, 959110 records, 5945550 values: the same
+hulls, seed 7: 25000 inputs, 960480 records, 5952400 values: the same
+tree, seed 2: 5000 inputs, 987743 records, 7754275 values: the same
+hull-capsule, Box3D's own builds, avx2 and scalar: 50000 inputs, 1044424 records, 7072120 values: the same
+hull-capsule, seed 1: 50000 inputs, 1044424 records, 7072120 values: the same
+hulls, Box3D's own builds, avx2 and scalar: 25000 inputs, 962752 records, 5963760 values: the same
+hulls, seed 1: 25000 inputs, 962752 records, 5963760 values: the same
+tree, seed 3: 5000 inputs, 975652 records, 7655156 values: the same
+tree, seed 4: 5000 inputs, 982651 records, 7711818 values: the same
+bodies, seed 2: 20000 inputs, 159971 records, 7279768 values: the same
+bodies, seed 3: 20000 inputs, 160073 records, 7280584 values: the same
+tree, Box3D's own builds, avx2 and scalar: 5000 inputs, 986937 records, 7744705 values: the same
+tree, seed 1: 5000 inputs, 986937 records, 7744705 values: the same
+bodies, seed 4: 20000 inputs, 160086 records, 7280688 values: the same
+bodies, Box3D's own builds, avx2 and scalar: 20000 inputs, 159791 records, 7278328 values: the same
+bodies, seed 1: 20000 inputs, 159791 records, 7278328 values: the same
+planes, seed 2: 100000 inputs, 599291 records, 3795746 values: the same
+planes, seed 3: 100000 inputs, 599405 records, 3796430 values: the same
+planes, Box3D's own builds, avx2 and scalar: 100000 inputs, 599652 records, 3797912 values: the same
+planes, seed 1: 100000 inputs, 599652 records, 3797912 values: the same
+planes, seed 4: 100000 inputs, 601399 records, 3808394 values: the same
+body-query, seed 2: 50000 inputs, 329036 records, 2898432 values: the same
+body-query, Box3D's own builds, avx2 and scalar: 50000 inputs, 329484 records, 2903808 values: the same
+body-query, seed 1: 50000 inputs, 329484 records, 2903808 values: the same
+body-query, seed 3: 50000 inputs, 329359 records, 2902308 values: the same
+body-query, seed 4: 50000 inputs, 329363 records, 2902356 values: the same
+sensors, seed 2: 20000 inputs, 3157247 records, 18699096 values: the same
+sensors, seed 3: 20000 inputs, 3160027 records, 18699668 values: the same
+sensors, seed 4: 20000 inputs, 3145164 records, 18640852 values: the same
+mover, seed 2: 20000 inputs, 764442 records, 3930794 values: the same
+mover, seed 3: 20000 inputs, 758889 records, 3897198 values: the same
+mover, Box3D's own builds, avx2 and scalar: 20000 inputs, 762376 records, 3914852 values: the same
+mover, seed 1: 20000 inputs, 762376 records, 3914852 values: the same
+mover, seed 4: 20000 inputs, 759528 records, 3903066 values: the same
+joint-filter, Box3D's own builds, avx2 and scalar: 5000 inputs, 100000 records, 2030000 values: the same
+joint-filter, seed 1: 5000 inputs, 100000 records, 2030000 values: the same
+sensors, Box3D's own builds, avx2 and scalar: 20000 inputs, 3153204 records, 18674156 values: the same
+sensors, seed 1: 20000 inputs, 3153204 records, 18674156 values: the same
+joint-parallel, Box3D's own builds, avx2 and scalar: 20000 inputs, 519400 records, 8469904 values: the same
+joint-parallel, seed 1: 20000 inputs, 519400 records, 8469904 values: the same
+joint-parallel, seed 2: 20000 inputs, 519360 records, 8469248 values: the same
+joint-parallel, seed 3: 20000 inputs, 519335 records, 8468817 values: the same
+joint-parallel, seed 4: 20000 inputs, 519384 records, 8469648 values: the same
+draw, Box3D's own builds, avx2 and scalar: 10000 inputs, 1364634 records, 8808658 values: the same
+joint-distance, seed 2: 20000 inputs, 512864 records, 9662199 values: the same (1 are NaN on both sides with other bits)
+joint-distance, seed 3: 20000 inputs, 512820 records, 9661235 values: the same
+joint-motor, seed 2: 20000 inputs, 516839 records, 9738677 values: the same
+joint-distance, seed 4: 20000 inputs, 512665 records, 9658245 values: the same (6 are NaN on both sides with other bits)
+joint-distance, Box3D's own builds, avx2 and scalar: 20000 inputs, 512309 records, 9651385 values: the same (11 are NaN on both sides with o
+joint-distance, seed 1: 20000 inputs, 512309 records, 9651385 values: the same (16 are NaN on both sides with other bits)
+joint-motor, seed 3: 20000 inputs, 517050 records, 9742792 values: the same
+joint-motor, seed 4: 20000 inputs, 517291 records, 9747490 values: the same
+joint-prismatic, seed 2: 20000 inputs, 519289 records, 9666599 values: the same
+impact, seed 2: 100000 inputs, 200000 records, 2200000 values: the same
+joint-motor, Box3D's own builds, avx2 and scalar: 20000 inputs, 516919 records, 9740238 values: the same
+joint-motor, seed 1: 20000 inputs, 516919 records, 9740238 values: the same
+joint-prismatic, seed 3: 20000 inputs, 519275 records, 9666317 values: the same
+joint-prismatic, seed 4: 20000 inputs, 519123 records, 9663371 values: the same
+joint-revolute, seed 2: 20000 inputs, 518533 records, 9652235 values: the same
+joint-revolute, seed 3: 20000 inputs, 518599 records, 9653441 values: the same
+joint-prismatic, Box3D's own builds, avx2 and scalar: 20000 inputs, 519280 records, 9666374 values: the same
+joint-prismatic, seed 1: 20000 inputs, 519280 records, 9666374 values: the same
+joint-revolute, seed 4: 20000 inputs, 518550 records, 9652562 values: the same
+joint-spherical, seed 2: 20000 inputs, 518574 records, 10730024 values: the same
+joint-spherical, seed 3: 20000 inputs, 518728 records, 10733387 values: the same
+joint-revolute, Box3D's own builds, avx2 and scalar: 20000 inputs, 518897 records, 9659135 values: the same
+joint-revolute, seed 1: 20000 inputs, 518897 records, 9659135 values: the same
+joint-spherical, seed 4: 20000 inputs, 518799 records, 10734884 values: the same
+joint-weld, seed 2: 20000 inputs, 512897 records, 8478767 values: the same
+joint-weld, seed 3: 20000 inputs, 512913 records, 8479061 values: the same
+joint-spherical, Box3D's own builds, avx2 and scalar: 20000 inputs, 518621 records, 10731053 values: the same
+joint-spherical, seed 1: 20000 inputs, 518621 records, 10731053 values: the same
+joint-weld, seed 4: 20000 inputs, 513104 records, 8482331 values: the same
+joint-weld, Box3D's own builds, avx2 and scalar: 20000 inputs, 512868 records, 8478269 values: the same
+joint-weld, seed 1: 20000 inputs, 512868 records, 8478269 values: the same
+joint-wheel, seed 2: 20000 inputs, 517523 records, 10588493 values: the same
+joint-wheel, seed 3: 20000 inputs, 517778 records, 10593878 values: the same (24 are NaN on both sides with other bits)
+joint-wheel, seed 4: 20000 inputs, 517440 records, 10586676 values: the same (20 are NaN on both sides with other bits)
+joint-mover, seed 2: 20000 inputs, 519965 records, 8599403 values: the same
+joint-mover, seed 4: 20000 inputs, 519991 records, 8599847 values: the same
+joint-mover, seed 3: 20000 inputs, 519946 records, 8599082 values: the same
+joint-pogo, seed 2: 20000 inputs, 511987 records, 9290637 values: the same
+joint-wheel, Box3D's own builds, avx2 and scalar: 20000 inputs, 517406 records, 10586010 values: the same
+joint-wheel, seed 1: 20000 inputs, 517406 records, 10586010 values: the same
+joint-pogo, seed 3: 20000 inputs, 511469 records, 9280851 values: the same
+joint-mover, Box3D's own builds, avx2 and scalar: 20000 inputs, 519966 records, 8599418 values: the same
+joint-mover, seed 1: 20000 inputs, 519966 records, 8599418 values: the same
+joint-pogo, seed 4: 20000 inputs, 511295 records, 9277681 values: the same
+impact, Box3D's own builds, avx2 and scalar: 100000 inputs, 200000 records, 2200000 values: the same
+impact, seed 1: 100000 inputs, 200000 records, 2200000 values: the same
+joint-motion-lock, seed 2: 20000 inputs, 519529 records, 8592017 values: the same
+joint-pogo, Box3D's own builds, avx2 and scalar: 20000 inputs, 511299 records, 9277741 values: the same
+joint-pogo, seed 1: 20000 inputs, 511299 records, 9277741 values: the same
+joint-motion-lock, seed 3: 20000 inputs, 519642 records, 8593937 values: the same
+joint-motion-lock, seed 4: 20000 inputs, 519440 records, 8590511 values: the same
+joint-tire, seed 2: 20000 inputs, 518392 records, 9649436 values: the same
+joint-tire, seed 3: 20000 inputs, 518460 records, 9650780 values: the same
+joint-motion-lock, Box3D's own builds, avx2 and scalar: 20000 inputs, 519480 records, 8591165 values: the same
+joint-motion-lock, seed 1: 20000 inputs, 519480 records, 8591165 values: the same
+joint-tire, seed 4: 20000 inputs, 518471 records, 9650999 values: the same
+mesh, seed 2: 20000 inputs, 1910457 records, 14398780 values: the same
+mesh, seed 3: 20000 inputs, 1905658 records, 14346441 values: the same
+joint-tire, Box3D's own builds, avx2 and scalar: 20000 inputs, 518333 records, 9648281 values: the same
+joint-tire, seed 1: 20000 inputs, 518333 records, 9648281 values: the same
+mesh, seed 4: 20000 inputs, 1925187 records, 14469942 values: the same
+mesh, seed 5: 20000 inputs, 1927653 records, 14503192 values: the same
+mesh, seed 6: 20000 inputs, 1908041 records, 14354503 values: the same
+triangles, seed 2: 100000 inputs, 2708586 records, 17260602 values: the same
+triangles, seed 3: 100000 inputs, 2704816 records, 17241488 values: the same
+triangles, seed 4: 100000 inputs, 2709713 records, 17266033 values: the same
+triangles, seed 5: 100000 inputs, 2714476 records, 17293568 values: the same
+triangles, seed 6: 100000 inputs, 2718772 records, 17317868 values: the same
+mesh, Box3D's own builds, avx2 and scalar: 20000 inputs, 1918195 records, 14440467 values: the same
+mesh, seed 1: 20000 inputs, 1918195 records, 14440467 values: the same
+surface, seed 2: 20000 inputs, 615212 records, 8675852 values: the same
+surface, seed 3: 20000 inputs, 611294 records, 8614339 values: the same
+surface, seed 5: 20000 inputs, 615381 records, 8674186 values: the same
+surface, seed 4: 20000 inputs, 617176 records, 8700256 values: the same
+surface, seed 6: 20000 inputs, 614267 records, 8658352 values: the same
+surface, Box3D's own builds, avx2 and scalar: 20000 inputs, 616470 records, 8689445 values: the same
+surface, seed 1: 20000 inputs, 616470 records, 8689445 values: the same
+triangles, Box3D's own builds, avx2 and scalar: 100000 inputs, 2707194 records, 17254782 values: the same
+triangles, seed 1: 100000 inputs, 2707194 records, 17254782 values: the same
+mesh-bodies, seed 2: 4000 inputs, 1316487 records, 17549965 values: the same
+mesh-bodies, seed 3: 4000 inputs, 1317585 records, 17595634 values: the same
+mesh-bodies, seed 4: 4000 inputs, 1309151 records, 17459203 values: the same
+mesh-bodies, seed 5: 4000 inputs, 1303368 records, 17381407 values: the same
+mesh-bodies, seed 6: 4000 inputs, 1302000 records, 17362627 values: the same
+height-field, seed 2: 20000 inputs, 4792329 records, 16448399 values: the same
+height-field, seed 3: 20000 inputs, 4797159 records, 16477485 values: the same
+height-field, seed 4: 20000 inputs, 4776628 records, 16361530 values: the same
+compound, seed 2: 10000 inputs, 615086 records, 4611296 values: the same
+height-field, seed 5: 20000 inputs, 4795427 records, 16427095 values: the same
+compound, seed 3: 10000 inputs, 621713 records, 4661519 values: the same
+height-field, seed 6: 20000 inputs, 4807696 records, 16469796 values: the same
+compound, Box3D's own builds, avx2 and scalar: 10000 inputs, 615586 records, 4615531 values: the same
+compound, seed 1: 10000 inputs, 615586 records, 4615531 values: the same
+compound, seed 4: 10000 inputs, 620734 records, 4652719 values: the same
+compound, seed 5: 10000 inputs, 610001 records, 4578113 values: the same
+compound, seed 6: 10000 inputs, 611625 records, 4589043 values: the same
+mesh-bodies, Box3D's own builds, avx2 and scalar: 4000 inputs, 1341765 records, 17929541 values: the same
+mesh-bodies, seed 1: 4000 inputs, 1341765 records, 17929541 values: the same
+falling-box, Box3D's own builds, avx2 and scalar: 201 inputs, 1071 records, 12919 values: the same
+falling-box, seed 1: 201 inputs, 1071 records, 12919 values: the same
+height-field, Box3D's own builds, avx2 and scalar: 20000 inputs, 4760855 records, 16362531 values: the same
+height-field, seed 1: 20000 inputs, 4760855 records, 16362531 values: the same
+falling-box, seed 2: 201 inputs, 1070 records, 12867 values: the same
+falling-box, seed 3: 201 inputs, 918 records, 11921 values: the same
+falling-box, seed 4: 201 inputs, 1023 records, 12656 values: the same
+falling-box, seed 5: 201 inputs, 1001 records, 12432 values: the same
+stacks, Box3D's own builds, avx2 and scalar: 301 inputs, 18291 records, 262114 values: the same
+stacks, seed 1: 301 inputs, 18291 records, 262114 values: the same
+stacks, seed 2: 301 inputs, 18291 records, 262114 values: the same
+terrain-bodies, seed 2: 4000 inputs, 1482644 records, 18592422 values: the same
+terrain-bodies, seed 3: 4000 inputs, 1466579 records, 18404068 values: the same
+terrain-bodies, seed 4: 4000 inputs, 1467891 records, 18397392 values: the same
+stacks, seed 3: 301 inputs, 18331 records, 262514 values: the same
+pyramids, Box3D's own builds, avx2 and scalar: 201 inputs, 39865 records, 628334 values: the same
+pyramids, seed 1: 201 inputs, 39865 records, 628334 values: the same
+terrain-bodies, seed 5: 4000 inputs, 1470409 records, 18454521 values: the same
+terrain-bodies, seed 6: 4000 inputs, 1467191 records, 18409036 values: the same
+pile, seed 3: 301 inputs, 97091 records, 1286329 values: the same
+pile, seed 2: 301 inputs, 96630 records, 1278575 values: the same
+pile, Box3D's own builds, avx2 and scalar: 301 inputs, 96548 records, 1276782 values: the same
+pile, seed 1: 301 inputs, 96548 records, 1276782 values: the same
+bounces, seed 2: 301 inputs, 24903 records, 333240 values: the same
+bounces, Box3D's own builds, avx2 and scalar: 301 inputs, 24768 records, 334044 values: the same
+bounces, seed 1: 301 inputs, 24768 records, 334044 values: the same
+pile, seed 4: 301 inputs, 95286 records, 1265980 values: the same
+bounces, seed 3: 301 inputs, 24298 records, 328752 values: the same
+fast, Box3D's own builds, avx2 and scalar: 121 inputs, 12537 records, 165932 values: the same
+fast, seed 1: 121 inputs, 12537 records, 165932 values: the same
+pile, seed 5: 301 inputs, 96779 records, 1282012 values: the same
+fast, seed 2: 121 inputs, 12738 records, 167418 values: the same
+fast, seed 3: 121 inputs, 12256 records, 163383 values: the same
+fast, seed 4: 121 inputs, 12565 records, 167084 values: the same
+fast, seed 5: 121 inputs, 12577 records, 167193 values: the same
+sensor-world, seed 6: 32 inputs, 2271 records, 27378 values: the same
+sensor-world, seed 3: 20 inputs, 2377 records, 25563 values: the same
+sensor-world, seed 4: 155 inputs, 11094 records, 118846 values: the same
+sensor-world, Box3D's own builds, avx2 and scalar: 50 inputs, 2482 records, 26585 values: the same
+sensor-world, seed 1: 50 inputs, 2482 records, 26585 values: the same
+sensor-world, seed 7: 66 inputs, 11839 records, 123651 values: the same
+sensor-world, seed 2: 301 inputs, 29418 records, 316761 values: the same
+sensor-world, seed 8: 50 inputs, 3407 records, 36764 values: the same
+sensor-world, seed 11: 2 inputs, 175 records, 1986 values: the same
+sensor-world, seed 10: 301 inputs, 9653 records, 120246 values: the same
+sensor-world, seed 5: 301 inputs, 39000 records, 439724 values: the same
+sensor-world, seed 12: 165 inputs, 5443 records, 58912 values: the same
+sensor-world, seed 14: 301 inputs, 3464 records, 42884 values: the same
+sensor-world, seed 9: 301 inputs, 39178 records, 450631 values: the same
+sensor-world, seed 13: 301 inputs, 12991 records, 144595 values: the same
+sensor-world, seed 17: 25 inputs, 3974 records, 42538 values: the same
+sensor-world, seed 16: 156 inputs, 15701 records, 184207 values: the same
+sensor-world, seed 18: 51 inputs, 2114 records, 23120 values: the same
+sensor-world, seed 15: 301 inputs, 38156 records, 417430 values: the same
+sensor-world, seed 19: 301 inputs, 21407 records, 266641 values: the same
+sensor-world, seed 21: 273 inputs, 19018 records, 210052 values: the same
+sensor-world, seed 23: 68 inputs, 6096 records, 61684 values: the same
+sensor-world, seed 24: 301 inputs, 9817 records, 113184 values: the same
+sensor-world, seed 22: 159 inputs, 18578 records, 200431 values: the same
+sensor-world, seed 20: 301 inputs, 41446 records, 464689 values: the same
+sensor-world, seed 25: 301 inputs, 18128 records, 216514 values: the same
+sensor-world, seed 26: 301 inputs, 3922 records, 50683 values: the same
+sensor-world, seed 27: 301 inputs, 9976 records, 113812 values: the same
+sensor-world, seed 30: 2 inputs, 205 records, 2180 values: the same
+sensor-world, seed 31: 301 inputs, 6663 records, 84556 values: the same
+sensor-world, seed 32: 301 inputs, 13177 records, 157183 values: the same
+terrain-bodies, Box3D's own builds, avx2 and scalar: 4000 inputs, 1468257 records, 18411621 values: the same
+terrain-bodies, seed 1: 4000 inputs, 1468257 records, 18411621 values: the same
+sensor-world, seed 29: 301 inputs, 35629 records, 420178 values: the same
+sensor-world, seed 34: 93 inputs, 10840 records, 118345 values: the same
+sensor-world, seed 33: 66 inputs, 11464 records, 119011 values: the same
+sensor-world, seed 28: 301 inputs, 46788 records, 515033 values: the same
+sensor-world, seed 35: 70 inputs, 9219 records, 93255 values: the same
+sensor-world, seed 40: 18 inputs, 2020 records, 23243 values: the same
+sensor-world, seed 39: 9 inputs, 253 records, 2695 values: the same
+sensor-world, seed 38: 301 inputs, 14562 records, 155137 values: the same
+sensor-world, seed 37: 301 inputs, 9274 records, 107927 values: the same
+sensor-world, seed 36: 301 inputs, 24529 records, 281069 values: the same
+random-world, seed 2: 301 inputs, 14503 records, 179742 values: the same
+random-world, Box3D's own builds, avx2 and scalar: 139 inputs, 18022 records, 229256 values: the same
+random-world, seed 1: 139 inputs, 18022 records, 229256 values: the same
+random-world, seed 6: 2 inputs, 177 records, 2063 values: the same
+random-world, seed 3: 301 inputs, 19705 records, 242508 values: the same
+random-world, seed 4: 301 inputs, 6901 records, 87462 values: the same
+random-world, seed 5: 105 inputs, 8330 records, 105084 values: the same
+random-world, seed 8: 301 inputs, 9350 records, 112133 values: the same
+random-world, seed 9: 55 inputs, 2756 records, 32325 values: the same
+random-world, seed 7: 17 inputs, 1972 records, 24421 values: the same
+random-world, seed 13: 301 inputs, 5633 records, 70715 values: the same
+random-world, seed 11: 42 inputs, 1876 records, 22743 values: the same
+random-world, seed 12: 301 inputs, 14916 records, 190030 values: the same
+random-world, seed 14: 301 inputs, 19714 records, 246230 values: the same
+random-world, seed 16: 301 inputs, 6079 records, 72881 values: the same
+random-world, seed 10: 301 inputs, 36315 records, 463571 values: the same
+random-world, seed 15: 301 inputs, 18977 records, 231831 values: the same
+random-world, seed 20: 56 inputs, 1772 records, 20844 values: the same
+random-world, seed 17: 301 inputs, 31638 records, 395131 values: the same
+random-world, seed 19: 228 inputs, 22447 records, 288100 values: the same
+random-world, seed 21: 22 inputs, 2701 records, 34367 values: the same
+random-world, seed 23: 90 inputs, 1408 records, 16471 values: the same
+random-world, seed 18: 301 inputs, 32583 records, 426810 values: the same
+random-world, seed 22: 301 inputs, 8671 records, 113053 values: the same
+random-world, seed 24: 94 inputs, 3778 records, 44548 values: the same
+random-world, seed 27: 19 inputs, 1914 records, 24390 values: the same
+random-world, seed 28: 54 inputs, 5222 records, 69528 values: the same
+random-world, seed 31: 15 inputs, 1081 records, 13822 values: the same
+random-world, seed 25: 301 inputs, 17625 records, 219557 values: the same
+random-world, seed 29: 301 inputs, 13743 records, 172606 values: the same
+random-world, seed 26: 180 inputs, 22871 records, 286211 values: the same
+random-world, seed 30: 301 inputs, 23232 records, 303666 values: the same
+random-world, seed 32: 301 inputs, 15033 records, 192584 values: the same
+random-world, seed 33: 11 inputs, 1416 records, 15972 values: the same
+random-world, seed 34: 301 inputs, 10977 records, 136283 values: the same
+random-world, seed 35: 301 inputs, 3776 records, 47791 values: the same
+random-world, seed 39: 24 inputs, 2885 records, 36426 values: the same
+random-world, seed 40: 44 inputs, 3386 records, 41132 values: the same
+random-world, seed 38: 156 inputs, 20645 records, 264857 values: the same
+random-world, seed 37: 301 inputs, 24418 records, 321405 values: the same
+random-world, seed 36: 277 inputs, 30979 records, 392927 values: the same
+overflow, Box3D's own builds, avx2 and scalar: 201 inputs, 10878 records, 133368 values: the same
+overflow, seed 1: 201 inputs, 10878 records, 133368 values: the same
+query-spawn, Box3D's own builds, avx2 and scalar: 244 inputs, 20501 records, 279195 values: the same
+query-spawn, seed 1: 244 inputs, 20501 records, 279195 values: the same
+wide-pyramid, Box3D's own builds, avx2 and scalar: 301 inputs, 22453 records, 337878 values: the same
+wide-pyramid, seed 1: 301 inputs, 22453 records, 337878 values: the same
+contraptions, Box3D's own builds, avx2 and scalar: 83 inputs, 6428 records, 78006 values: the same
+contraptions, seed 1: 83 inputs, 6428 records, 78006 values: the same
+contraptions, seed 2: 39 inputs, 2913 records, 35412 values: the same
+contraptions, seed 3: 78 inputs, 6502 records, 76509 values: the same
+contraptions, seed 5: 3 inputs, 179 records, 2188 values: the same
+contraptions, seed 4: 201 inputs, 15464 records, 187416 values: the same
+contraptions, seed 8: 2 inputs, 100 records, 1259 values: the same
+contraptions, seed 6: 98 inputs, 7357 records, 87849 values: the same
+contraptions, seed 7: 201 inputs, 15437 records, 184466 values: the same
+contraptions, seed 11: 5 inputs, 347 records, 4106 values: the same
+contraptions, seed 9: 95 inputs, 7483 records, 89608 values: the same
+contraptions, seed 10: 201 inputs, 15547 records, 188406 values: the same
+contraptions, seed 12: 201 inputs, 14640 records, 179768 values: the same
+contraptions, seed 13: 201 inputs, 15192 records, 182872 values: the same
+contraptions, seed 14: 2 inputs, 97 records, 1233 values: the same
+contraptions, seed 15: 30 inputs, 2370 records, 28257 values: the same
+contraptions, seed 16: 2 inputs, 103 records, 1275 values: the same
+contraptions, seed 18: 141 inputs, 10588 records, 129404 values: the same
+contraptions, seed 20: 2 inputs, 105 records, 1279 values: the same
+contraptions, seed 19: 69 inputs, 5264 records, 62564 values: the same
+contraptions, seed 17: 201 inputs, 16005 records, 190498 values: the same
+contraptions, seed 21: 201 inputs, 15035 records, 182558 values: the same
+contraptions, seed 22: 201 inputs, 15312 records, 183112 values: the same
+contraptions, seed 23: 111 inputs, 8425 records, 101948 values: the same
+contraptions, seed 24: 201 inputs, 15539 records, 185566 values: the same
+contraptions, seed 28: 148 inputs, 10949 records, 134053 values: the same
+contraptions, seed 26: 201 inputs, 15591 records, 187670 values: the same
+contraptions, seed 25: 201 inputs, 15080 records, 184648 values: the same
+contraptions, seed 27: 201 inputs, 15914 records, 190316 values: the same
+contraptions, seed 30: 5 inputs, 337 records, 4086 values: the same
+contraptions, seed 29: 184 inputs, 13851 records, 169083 values: the same
+contraptions, seed 32: 25 inputs, 1879 records, 23030 values: the same
+contraptions, seed 31: 201 inputs, 15506 records, 189500 values: the same
+contraptions, seed 33: 19 inputs, 1417 records, 17180 values: the same
+contraptions, seed 36: 24 inputs, 1725 records, 21241 values: the same
+contraptions, seed 35: 31 inputs, 2272 records, 27362 values: the same
+contraptions, seed 34: 201 inputs, 14483 records, 179454 values: the same
+contraptions, seed 37: 2 inputs, 101 records, 1261 values: the same
+contraptions, seed 38: 161 inputs, 12038 records, 146124 values: the same
+contraptions, seed 40: 3 inputs, 181 records, 2232 values: the same
+contraptions, seed 39: 201 inputs, 15699 records, 187886 values: the same
+joint-fan, seed 4: 2 inputs, 191 records, 2261 values: the same
+joint-fan, seed 2: 62 inputs, 9014 records, 102407 values: the same
+joint-fan, seed 3: 201 inputs, 29583 records, 334670 values: the same
+joint-fan, Box3D's own builds, avx2 and scalar: 201 inputs, 29534 records, 334572 values: the same
+joint-fan, seed 1: 201 inputs, 29534 records, 334572 values: the same
+wagon-slope, Box3D's own builds, avx2 and scalar: 601 inputs, 9608 records, 123380 values: the same
+wagon-slope, seed 1: 601 inputs, 9608 records, 123380 values: the same
+wagon-flat, Box3D's own builds, avx2 and scalar: 601 inputs, 9599 records, 123346 values: the same
+wagon-flat, seed 1: 601 inputs, 9599 records, 123346 values: the same
+hinges, Box3D's own builds, avx2 and scalar: 250 inputs, 49636 records, 646244 values: the same
+hinges, seed 1: 250 inputs, 49636 records, 646244 values: the same
+wagon-swipe, Box3D's own builds, avx2 and scalar: 901 inputs, 22454 records, 227400 values: the same
+wagon-swipe, seed 1: 901 inputs, 22454 records, 227400 values: the same
+wagon-glance, Box3D's own builds, avx2 and scalar: 1501 inputs, 33542 records, 364432 values: the same
+wagon-glance, seed 1: 1501 inputs, 33542 records, 364432 values: the same
+wagon-head-on, Box3D's own builds, avx2 and scalar: 1501 inputs, 32266 records, 359832 values: the same
+wagon-head-on, seed 1: 1501 inputs, 32266 records, 359832 values: the same
+wagon-crash, Box3D's own builds, avx2 and scalar: 1201 inputs, 24791 records, 283850 values: the same
+wagon-crash, seed 1: 1201 inputs, 24791 records, 283850 values: the same
+wagon-hill, Box3D's own builds, avx2 and scalar: 601 inputs, 14349 records, 141278 values: the same
+wagon-hill, seed 1: 601 inputs, 14349 records, 141278 values: the same
+wagon-ledge, Box3D's own builds, avx2 and scalar: 361 inputs, 8718 records, 89148 values: the same
+wagon-ledge, seed 1: 361 inputs, 8718 records, 89148 values: the same
+wagon-curb, Box3D's own builds, avx2 and scalar: 481 inputs, 14072 records, 155688 values: the same
+wagon-curb, seed 1: 481 inputs, 14072 records, 155688 values: the same
+shower, Box3D's own builds, avx2 and scalar: 301 inputs, 61554 records, 818736 values: the same
+shower, seed 1: 301 inputs, 61554 records, 818736 values: the same
+joint-grid, Box3D's own builds, avx2 and scalar: 301 inputs, 113200 records, 1438700 values: the same
+joint-grid, seed 1: 301 inputs, 113200 records, 1438700 values: the same
+large-pyramid, Box3D's own builds, avx2 and scalar: 201 inputs, 86211 records, 1147354 values: the same
+large-pyramid, seed 1: 201 inputs, 86211 records, 1147354 values: the same
+many-pyramids, Box3D's own builds, avx2 and scalar: 101 inputs, 100496 records, 1348644 values: the same
+many-pyramids, seed 1: 101 inputs, 100496 records, 1348644 values: the same
+ragdoll-rain, Box3D's own builds, avx2 and scalar: 401 inputs, 116135 records, 1470362 values: the same
+ragdoll-rain, seed 1: 401 inputs, 116135 records, 1470362 values: the same
+washer, Box3D's own builds, avx2 and scalar: 201 inputs, 207218 records, 2786804 values: the same
+washer, seed 1: 201 inputs, 207218 records, 2786804 values: the same
+sleep, Box3D's own builds, avx2 and scalar: 301 inputs, 217734 records, 2920440 values: the same
+sleep, seed 1: 301 inputs, 217734 records, 2920440 values: the same
+junkyard, Box3D's own builds, avx2 and scalar: 201 inputs, 355318 records, 4790544 values: the same
+junkyard, seed 1: 201 inputs, 355318 records, 4790544 values: the same
+mesh-drop, Box3D's own builds, avx2 and scalar: 171 inputs, 157291 records, 2193018 values: the same
+mesh-drop, seed 1: 171 inputs, 157291 records, 2193018 values: the same
+convex-pile, Box3D's own builds, avx2 and scalar: 151 inputs, 193775 records, 2608042 values: the same
+convex-pile, seed 1: 151 inputs, 193775 records, 2608042 values: the same
+large-world, Box3D's own builds, avx2 and scalar: 301 inputs, 313550 records, 5315080 values: the same
+large-world, seed 1: 301 inputs, 313550 records, 5315080 values: the same
+mesh-world, seed 2: 301 inputs, 16206 records, 192846 values: the same
+mesh-world, seed 3: 15 inputs, 4739 records, 60556 values: the same
+box-spinner, Box3D's own builds, avx2 and scalar: 301 inputs, 186088 records, 2465300 values: the same
+box-spinner, seed 1: 301 inputs, 186088 records, 2465300 values: the same
+mesh-world, Box3D's own builds, avx2 and scalar: 301 inputs, 78449 records, 1016533 values: the same
+mesh-world, seed 1: 301 inputs, 78449 records, 1016533 values: the same
+mesh-world, seed 4: 301 inputs, 73574 records, 976548 values: the same
+mesh-world, seed 6: 301 inputs, 40321 records, 494791 values: the same
+mesh-world, seed 5: 159 inputs, 37260 records, 490183 values: the same
+mesh-world, seed 8: 35 inputs, 3927 records, 45246 values: the same
+rain, Box3D's own builds, avx2 and scalar: 401 inputs, 285952 records, 3578512 values: the same
+rain, seed 1: 401 inputs, 285952 records, 3578512 values: the same
+mesh-world, seed 7: 162 inputs, 41180 records, 538762 values: the same
+mesh-world, seed 10: 301 inputs, 19726 records, 246254 values: the same
+mesh-world, seed 9: 219 inputs, 78511 records, 1000762 values: the same
+mesh-world, seed 12: 301 inputs, 24593 records, 310739 values: the same
+mesh-world, seed 11: 301 inputs, 77602 records, 997124 values: the same
+mesh-world, seed 14: 301 inputs, 61528 records, 778118 values: the same
+mesh-world, seed 16: 2 inputs, 128 records, 1542 values: the same
+mesh-world, seed 15: 301 inputs, 21816 records, 277906 values: the same
+mesh-world, seed 13: 301 inputs, 104807 records, 1345194 values: the same
+mesh-world, seed 20: 51 inputs, 3892 records, 45900 values: the same
+mesh-world, seed 21: 301 inputs, 28227 records, 348828 values: the same
+mesh-world, seed 19: 301 inputs, 36472 records, 448469 values: the same
+mesh-world, seed 22: 6 inputs, 535 records, 6653 values: the same
+mesh-world, seed 17: 301 inputs, 111228 records, 1412779 values: the same
+mesh-world, seed 18: 301 inputs, 73112 records, 894239 values: the same
+mesh-world, seed 24: 34 inputs, 724 records, 7603 values: the same
+mesh-world, seed 23: 301 inputs, 48204 records, 633245 values: the same
+trees, Box3D's own builds, avx2 and scalar: 201 inputs, 20002 records, 262671 values: the same
+trees, seed 1: 201 inputs, 20002 records, 262671 values: the same
+mesh-world, seed 26: 170 inputs, 38299 records, 485742 values: the same
+mesh-world, seed 27: 242 inputs, 51959 records, 654971 values: the same
+mesh-world, seed 25: 301 inputs, 79611 records, 1020284 values: the same
+mesh-world, seed 28: 301 inputs, 26826 records, 332240 values: the same
+mesh-world, seed 30: 41 inputs, 8322 records, 102975 values: the same
+mesh-world, seed 31: 197 inputs, 11645 records, 134884 values: the same
+mesh-world, seed 29: 255 inputs, 33211 records, 411601 values: the same
+mesh-world, seed 33: 198 inputs, 12502 records, 150220 values: the same
+spinner, Box3D's own builds, avx2 and scalar: 301 inputs, 347084 records, 4539893 values: the same
+spinner, seed 1: 301 inputs, 347084 records, 4539893 values: the same
+mesh-world, seed 32: 301 inputs, 30950 records, 412008 values: the same
+mesh-world, seed 34: 301 inputs, 11246 records, 136566 values: the same
+mesh-world, seed 36: 301 inputs, 7839 records, 98098 values: the same
+mesh-world, seed 38: 186 inputs, 13517 records, 164694 values: the same
+mesh-world, seed 35: 301 inputs, 24708 records, 290705 values: the same
+mesh-world, seed 40: 51 inputs, 14427 records, 181200 values: the same
+mesh-world, seed 37: 301 inputs, 94439 records, 1244379 values: the same
+mesh-world, seed 39: 301 inputs, 52099 records, 676073 values: the same
+mesh-drops, seed 2: 301 inputs, 151904 records, 2168763 values: the same
+mesh-drops, seed 3: 301 inputs, 170964 records, 2472588 values: the same
+mesh-drops, seed 4: 301 inputs, 139039 records, 1949411 values: the same
+ragdolls, Box3D's own builds, avx2 and scalar: 308 inputs, 155393 records, 1957283 values: the same
+ragdolls, seed 1: 308 inputs, 155393 records, 1957283 values: the same
+mesh-drops, Box3D's own builds, avx2 and scalar: 301 inputs, 170526 records, 2483662 values: the same
+mesh-drops, seed 1: 301 inputs, 170526 records, 2483662 values: the same
+mesh-fall, Box3D's own builds, avx2 and scalar: 223 inputs, 201900 records, 2887309 values: the same
+mesh-fall, seed 1: 223 inputs, 201900 records, 2887309 values: the same
+mesh-mix, seed 2: 181 inputs, 152649 records, 2073313 values: the same
+mesh-mix, seed 3: 181 inputs, 139477 records, 1879769 values: the same
+mesh-mix, Box3D's own builds, avx2 and scalar: 181 inputs, 150892 records, 2052609 values: the same
+mesh-mix, seed 1: 181 inputs, 150892 records, 2052609 values: the same
+mesh-mix, seed 4: 181 inputs, 146147 records, 1979837 values: the same
+ghosts, Box3D's own builds, avx2 and scalar: 241 inputs, 3108 records, 35624 values: the same
+ghosts, seed 1: 241 inputs, 3108 records, 35624 values: the same
+ghosts, seed 4: 241 inputs, 2427 records, 24668 values: the same
+ghosts, seed 2: 241 inputs, 3122 records, 35788 values: the same
+ghosts, seed 3: 241 inputs, 2896 records, 32172 values: the same
+ghosts, seed 5: 241 inputs, 3122 records, 35788 values: the same
+ghosts, seed 7: 241 inputs, 3127 records, 35863 values: the same
+ghosts, seed 6: 241 inputs, 3151 records, 36222 values: the same
+ghosts, seed 8: 241 inputs, 3112 records, 35603 values: the same
+ghosts, seed 9: 241 inputs, 2435 records, 24791 values: the same
+ghosts, seed 12: 241 inputs, 2810 records, 32131 values: the same
+ghosts, seed 11: 241 inputs, 2852 records, 32698 values: the same
+ghosts, seed 10: 241 inputs, 3147 records, 36163 values: the same
+ghosts, seed 13: 241 inputs, 2591 records, 28557 values: the same
+ghosts, seed 15: 241 inputs, 2787 records, 31883 values: the same
+ghosts, seed 16: 241 inputs, 3186 records, 36907 values: the same
+ghosts, seed 14: 241 inputs, 2250 records, 23211 values: the same
+ghosts, seed 17: 241 inputs, 3066 records, 35132 values: the same
+ghosts, seed 18: 241 inputs, 2915 records, 32556 values: the same
+ghosts, seed 19: 241 inputs, 2394 records, 24380 values: the same
+ghosts, seed 20: 241 inputs, 3199 records, 37080 values: the same
+ghosts, seed 21: 241 inputs, 3275 records, 39091 values: the same
+ghosts, seed 22: 241 inputs, 2756 records, 31712 values: the same
+ghosts, seed 24: 241 inputs, 2167 records, 22443 values: the same
+mesh-drops, seed 8: 301 inputs, 154710 records, 2196887 values: the same
+ghosts, seed 23: 241 inputs, 2946 records, 33972 values: the same
+ghosts, seed 25: 241 inputs, 3349 records, 40205 values: the same
+ghosts, seed 26: 241 inputs, 2642 records, 30428 values: the same
+ghosts, seed 29: 241 inputs, 2135 records, 22006 values: the same
+ghosts, seed 27: 241 inputs, 2574 records, 28880 values: the same
+ghosts, seed 28: 241 inputs, 2577 records, 29188 values: the same
+ghosts, seed 30: 241 inputs, 2621 records, 30182 values: the same
+mesh-drops, seed 5: 301 inputs, 341698 records, 5034893 values: the same
+ghosts, seed 34: 241 inputs, 2200 records, 22966 values: the same
+ghosts, seed 31: 241 inputs, 4432 records, 55438 values: the same
+ghosts, seed 33: 241 inputs, 3010 records, 34666 values: the same
+ghosts, seed 32: 241 inputs, 3468 records, 41364 values: the same
+ghosts, seed 36: 241 inputs, 2802 records, 31608 values: the same
+mesh-drops, seed 7: 301 inputs, 339712 records, 5001692 values: the same
+ghosts, seed 35: 241 inputs, 4287 records, 53263 values: the same
+ghosts, seed 37: 241 inputs, 3232 records, 37788 values: the same
+ghosts, seed 38: 241 inputs, 2982 records, 34058 values: the same
+ghosts, seed 39: 241 inputs, 2293 records, 23604 values: the same
+ghosts, seed 40: 241 inputs, 2852 records, 32378 values: the same
+ghosts, seed 41: 241 inputs, 4102 records, 50488 values: the same
+ghosts, seed 43: 241 inputs, 2511 records, 28882 values: the same
+ghosts, seed 42: 241 inputs, 3050 records, 36521 values: the same
+ghosts, seed 44: 241 inputs, 2427 records, 26218 values: the same
+ghosts, seed 45: 241 inputs, 4152 records, 51238 values: the same
+ghosts, seed 46: 241 inputs, 3122 records, 35788 values: the same
+ghosts, seed 47: 241 inputs, 3122 records, 35788 values: the same
+ghosts, seed 49: 241 inputs, 2421 records, 24572 values: the same
+ghosts, seed 48: 241 inputs, 2902 records, 32268 values: the same
+ghosts, seed 50: 241 inputs, 3108 records, 35624 values: the same
+ghosts, seed 54: 241 inputs, 2432 records, 24743 values: the same
+ghosts, seed 52: 241 inputs, 3132 records, 35938 values: the same
+ghosts, seed 51: 241 inputs, 3156 records, 36297 values: the same
+ghosts, seed 53: 241 inputs, 3115 records, 35651 values: the same
+ghosts, seed 56: 241 inputs, 2863 records, 32844 values: the same
+ghosts, seed 55: 241 inputs, 3147 records, 36163 values: the same
+ghosts, seed 57: 241 inputs, 2805 records, 32091 values: the same
+mesh-drops, seed 6: 301 inputs, 267902 records, 3864040 values: the same
+ghosts, seed 59: 241 inputs, 2236 records, 23017 values: the same
+ghosts, seed 58: 241 inputs, 2586 records, 28512 values: the same
+ghosts, seed 60: 241 inputs, 2839 records, 32555 values: the same
+ghosts, seed 61: 241 inputs, 3175 records, 36721 values: the same
+ghosts, seed 62: 241 inputs, 3090 records, 35466 values: the same
+ghosts, seed 63: 241 inputs, 2913 records, 32524 values: the same
+ghosts, seed 64: 241 inputs, 2400 records, 24466 values: the same
+ghosts, seed 65: 241 inputs, 3190 records, 36946 values: the same
+ghosts, seed 66: 241 inputs, 3358 records, 40359 values: the same
+ghosts, seed 67: 241 inputs, 2790 records, 32136 values: the same
+ghosts, seed 68: 241 inputs, 2953 records, 34104 values: the same
+ghosts, seed 69: 241 inputs, 2180 records, 22576 values: the same
+ghosts, seed 71: 241 inputs, 2509 records, 28150 values: the same
+ghosts, seed 72: 241 inputs, 2631 records, 30077 values: the same
+ghosts, seed 70: 241 inputs, 3370 records, 40491 values: the same
+ghosts, seed 73: 241 inputs, 2596 records, 28842 values: the same
+ghosts, seed 74: 241 inputs, 2059 records, 21360 values: the same
+ghosts, seed 75: 241 inputs, 2773 records, 31979 values: the same
+ghosts, seed 76: 241 inputs, 4471 records, 56022 values: the same
+ghosts, seed 77: 241 inputs, 2656 records, 30707 values: the same
+ghosts, seed 78: 241 inputs, 2769 records, 31275 values: the same
+ghosts, seed 82: 241 inputs, 3448 records, 40954 values: the same
+ghosts, seed 81: 241 inputs, 3094 records, 35480 values: the same
+ghosts, seed 79: 241 inputs, 2110 records, 22171 values: the same
+ghosts, seed 83: 241 inputs, 2982 records, 34058 values: the same
+ghosts, seed 84: 241 inputs, 2293 records, 23604 values: the same
+ghosts, seed 80: 241 inputs, 4347 records, 54163 values: the same
+ghosts, seed 85: 241 inputs, 2699 records, 30220 values: the same
+ghosts, seed 86: 241 inputs, 4192 records, 51838 values: the same
+ghosts, seed 87: 241 inputs, 3141 records, 36767 values: the same
+ghosts, seed 88: 241 inputs, 3465 records, 42221 values: the same
+ghosts, seed 89: 241 inputs, 2379 records, 25600 values: the same
+ghosts, seed 90: 241 inputs, 3689 records, 45420 values: the same
+wave-pile, Box3D's own builds, avx2 and scalar: 302 inputs, 92465 records, 1221908 values: the same
+wave-pile, seed 1: 302 inputs, 92465 records, 1221908 values: the same
+village, Box3D's own builds, avx2 and scalar: 301 inputs, 85600 records, 1104754 values: the same
+village, seed 1: 301 inputs, 85600 records, 1104754 values: the same
+terrain-world, Box3D's own builds, avx2 and scalar: 162 inputs, 23800 records, 290705 values: the same
+terrain-world, seed 1: 162 inputs, 23800 records, 290705 values: the same
+trees-on-field, Box3D's own builds, avx2 and scalar: 201 inputs, 20444 records, 268855 values: the same
+trees-on-field, seed 1: 201 inputs, 20444 records, 268855 values: the same
+terrain-world, seed 2: 8 inputs, 1386 records, 17308 values: the same
+terrain-world, seed 3: 32 inputs, 5470 records, 66267 values: the same
+terrain-tiles, seed 4: 241 inputs, 337371 records, 4482339 values: the same
+terrain-tiles, seed 2: 241 inputs, 352902 records, 4685425 values: the same
+terrain-tiles, seed 3: 241 inputs, 337666 records, 4454006 values: the same
+terrain-world, seed 4: 301 inputs, 74790 records, 892351 values: the same
+terrain-world, seed 5: 301 inputs, 33957 records, 413421 values: the same
+terrain-world, seed 8: 301 inputs, 40410 records, 531208 values: the same
+terrain-world, seed 7: 301 inputs, 47208 records, 575896 values: the same
+terrain-world, seed 6: 190 inputs, 21167 records, 270348 values: the same
+terrain-world, seed 9: 29 inputs, 3283 records, 41220 values: the same
+terrain-world, seed 12: 2 inputs, 350 records, 4516 values: the same
+terrain-world, seed 10: 301 inputs, 47405 records, 599388 values: the same
+terrain-world, seed 14: 164 inputs, 5337 records, 66426 values: the same
+terrain-tiles, Box3D's own builds, avx2 and scalar: 241 inputs, 334087 records, 4444580 values: the same
+terrain-tiles, seed 1: 241 inputs, 334087 records, 4444580 values: the same
+terrain-world, seed 13: 30 inputs, 5088 records, 62673 values: the same
+terrain-world, seed 15: 166 inputs, 11459 records, 143016 values: the same
+terrain-world, seed 16: 301 inputs, 63939 records, 842679 values: the same
+terrain-world, seed 11: 301 inputs, 98848 records, 1293736 values: the same
+terrain-world, seed 19: 301 inputs, 18272 records, 213446 values: the same
+terrain-world, seed 21: 105 inputs, 7027 records, 87899 values: the same
+terrain-world, seed 17: 301 inputs, 66904 records, 778195 values: the same
+terrain-world, seed 18: 209 inputs, 61107 records, 798208 values: the same
+terrain-world, seed 20: 203 inputs, 32621 records, 414179 values: the same
+terrain-world, seed 22: 301 inputs, 35249 records, 411144 values: the same
+terrain-world, seed 24: 301 inputs, 24278 records, 307332 values: the same
+terrain-world, seed 25: 27 inputs, 2869 records, 36091 values: the same
+terrain-world, seed 26: 301 inputs, 6589 records, 72970 values: the same
+terrain-world, seed 23: 301 inputs, 92383 records, 1176308 values: the same
+terrain-world, seed 28: 301 inputs, 30035 records, 380528 values: the same
+terrain-world, seed 27: 72 inputs, 8672 records, 108262 values: the same
+terrain-world, seed 31: 301 inputs, 37190 records, 465579 values: the same
+terrain-world, seed 32: 301 inputs, 33485 records, 417338 values: the same
+terrain-world, seed 30: 301 inputs, 98292 records, 1289337 values: the same
+terrain-world, seed 29: 301 inputs, 45896 records, 570019 values: the same
+terrain-world, seed 33: 301 inputs, 63815 records, 787107 values: the same
+terrain-world, seed 35: 42 inputs, 4228 records, 52561 values: the same
+terrain-world, seed 34: 301 inputs, 32632 records, 401434 values: the same
+terrain-world, seed 37: 287 inputs, 19269 records, 246683 values: the same
+terrain-world, seed 40: 301 inputs, 11053 records, 134153 values: the same
+terrain-world, seed 39: 301 inputs, 18858 records, 233607 values: the same
+terrain-world, seed 36: 301 inputs, 80121 records, 1030757 values: the same
+field-ghosts, seed 2: 241 inputs, 3363 records, 39882 values: the same
+field-ghosts, seed 3: 241 inputs, 3125 records, 36074 values: the same
+terrain-world, seed 38: 301 inputs, 73855 records, 915510 values: the same
+field-ghosts, Box3D's own builds, avx2 and scalar: 241 inputs, 3349 records, 39718 values: the same
+field-ghosts, seed 1: 241 inputs, 3349 records, 39718 values: the same
+field-ghosts, seed 4: 241 inputs, 2670 records, 28794 values: the same
+field-ghosts, seed 5: 241 inputs, 3363 records, 39882 values: the same
+field-ghosts, seed 6: 241 inputs, 3392 records, 40316 values: the same
+field-ghosts, seed 8: 241 inputs, 3366 records, 39905 values: the same
+field-ghosts, seed 7: 241 inputs, 3368 records, 39957 values: the same
+field-ghosts, seed 9: 241 inputs, 2680 records, 28949 values: the same
+field-ghosts, seed 11: 241 inputs, 3093 records, 36792 values: the same
+field-ghosts, seed 10: 241 inputs, 3388 records, 40257 values: the same
+field-ghosts, seed 12: 241 inputs, 3053 records, 36257 values: the same
+field-ghosts, seed 13: 241 inputs, 2820 records, 32459 values: the same
+field-ghosts, seed 14: 241 inputs, 2486 records, 27225 values: the same
+field-ghosts, seed 15: 241 inputs, 3038 records, 36107 values: the same
+field-ghosts, seed 16: 241 inputs, 3427 records, 41001 values: the same
+field-ghosts, seed 17: 241 inputs, 3307 records, 39226 values: the same
+field-ghosts, seed 18: 241 inputs, 3173 records, 36922 values: the same
+field-ghosts, seed 19: 241 inputs, 2633 records, 28442 values: the same
+field-ghosts, seed 20: 241 inputs, 3443 records, 41217 values: the same
+field-ghosts, seed 21: 241 inputs, 3499 records, 42933 values: the same
+field-ghosts, seed 22: 241 inputs, 2999 records, 35833 values: the same
+field-ghosts, seed 23: 241 inputs, 3095 records, 36629 values: the same
+field-ghosts, seed 24: 241 inputs, 2422 records, 26666 values: the same
+field-ghosts, seed 26: 241 inputs, 2878 records, 34447 values: the same
+field-ghosts, seed 25: 241 inputs, 3597 records, 44366 values: the same
+field-ghosts, seed 27: 241 inputs, 2827 records, 33166 values: the same
+field-ghosts, seed 28: 241 inputs, 2818 records, 33282 values: the same
+field-ghosts, seed 30: 241 inputs, 2862 records, 34276 values: the same
+field-ghosts, seed 29: 241 inputs, 2376 records, 26100 values: the same
+field-ghosts, seed 34: 241 inputs, 2482 records, 27781 values: the same
+field-ghosts, seed 32: 241 inputs, 3675 records, 44979 values: the same
+field-ghosts, seed 31: 241 inputs, 4673 records, 59532 values: the same
+field-ghosts, seed 33: 241 inputs, 3275 records, 39199 values: the same
+field-ghosts, seed 36: 241 inputs, 3067 records, 35656 values: the same
+field-ghosts, seed 37: 241 inputs, 3373 records, 40442 values: the same
+field-ghosts, seed 35: 241 inputs, 4508 records, 57057 values: the same
+field-ghosts, seed 38: 241 inputs, 3277 records, 38926 values: the same
+field-ghosts, seed 39: 241 inputs, 2564 records, 27868 values: the same
+field-ghosts, seed 40: 241 inputs, 3183 records, 37582 values: the same
+field-ghosts, seed 43: 241 inputs, 3124 records, 37923 values: the same
+field-ghosts, seed 44: 241 inputs, 2593 records, 29307 values: the same
+field-ghosts, seed 42: 241 inputs, 3374 records, 41173 values: the same
+field-ghosts, seed 41: 241 inputs, 4393 records, 55332 values: the same
+field-ghosts, seed 45: 241 inputs, 4393 records, 55332 values: the same

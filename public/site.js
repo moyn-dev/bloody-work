@@ -1,0 +1,184 @@
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const gh=repo=>"https://github.com/"+repo;
+const calm=matchMedia("(prefers-reduced-motion: reduce)");
+
+/* The stream: Blood moves the cells, this only draws them. */
+(async()=>{
+  const canvas=$("stream"),ctx=canvas.getContext("2d"),head=document.querySelector(".plasma"),title=head.querySelector("h1"),hold=$("hold");
+  const F=3,S=8,SPEED=74;
+  let e;
+  try{
+    const bytes=Uint8Array.from(atob(STREAM_WASM),c=>c.charCodeAt(0));
+    e=(await WebAssembly.instantiate(bytes,{})).instance.exports;e.__wasm_call_ctors?.();
+  }catch(err){console.error("The stream could not start:",err);hold.parentElement.hidden=true;return}
+  await document.fonts.load("100px Bagel");
+  const room=(n,had)=>{if(had&&had.n>=n)return had;const at=e.blood_alloc(n,16)>>>0;if(!at)throw new Error("No memory for the stream");return{at,n}};
+  let mask,field,cells,w=0,h=0,unit=8,W=0,H=0,count=0,dpr=1,sprites=[],mouse={x:0,y:0,on:false},raf=0,last=0,seen=true,paused=calm.matches;
+
+  // One red cell: a disc with a dent in the middle, at three depths.
+  const sprite=(r,rim,face,dent)=>{const c=document.createElement("canvas"),s=Math.ceil(r*2.3*dpr);c.width=c.height=s;const g=c.getContext("2d");g.translate(s/2,s/2);g.scale(dpr,dpr);
+    g.beginPath();g.arc(0,0,r,0,7);const a=g.createRadialGradient(-r*.25,-r*.3,r*.2,0,0,r);a.addColorStop(0,face);a.addColorStop(.72,face);a.addColorStop(1,rim);g.fillStyle=a;g.fill();
+    const d=g.createRadialGradient(r*.08,r*.1,0,0,0,r*.56);d.addColorStop(0,dent);d.addColorStop(.6,dent);d.addColorStop(1,dent+"00");g.fillStyle=d;g.beginPath();g.arc(0,0,r*.56,0,7);g.fill();return c};
+
+  function setup(){
+    const hb=head.getBoundingClientRect(),tb=title.getBoundingClientRect();
+    W=hb.width;H=Math.min(hb.height,tb.bottom-hb.top+Math.max(14,Math.min(30,tb.height*.05)));
+    dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.style.height=H+"px";
+    unit=Math.max(4,W/240);w=Math.ceil(W/unit);h=Math.ceil(H/unit);
+    // Draw the letters small, in the very places the page shows them.
+    const m=document.createElement("canvas");m.width=w;m.height=h;const g=m.getContext("2d",{willReadFrequently:true}),cs=getComputedStyle(title),px=parseFloat(cs.fontSize);
+    g.scale(1/unit,1/unit);g.font=`${px}px Bagel`;g.letterSpacing=cs.letterSpacing;g.textBaseline="alphabetic";
+    for(const s of title.querySelectorAll("span")){const b=s.getBoundingClientRect(),t=g.measureText(s.textContent),mid=(t.fontBoundingBoxAscent-t.fontBoundingBoxDescent)/2;g.fillText(s.textContent,b.left-hb.left,b.top-hb.top+b.height/2+mid)}
+    const px4=g.getImageData(0,0,w,h).data;
+    mask=room(w*h,mask);field=room(w*h*F*4,field);
+    const bits=new Uint8Array(e.memory.buffer,mask.at,w*h);for(let i=0;i<w*h;i++)bits[i]=px4[i*4+3]>110?1:0;
+    e.stream_solve(mask.at,w*h,field.at,w*h*F,w,h,260);
+    const r=Math.max(6.5,Math.min(15,W/105));count=Math.min(1500,Math.round(W*H*.36/(Math.PI*r*r)));
+    cells=room(count*S*4,cells);e.stream_scatter(cells.at,count*S,field.at,w*h*F,w,h,unit,r);
+    sprites=[sprite(20,"#a30b20","#d3122a","#a80d22"),sprite(20,"#b30e24","#e2293a","#bb1329"),sprite(20,"#8c0819","#bd0f25","#920a1c")];
+    for(let i=0;i<150;i++)step(1/60,1,false);
+    draw();
+  }
+  function step(dt,beat,on){e.stream_step(cells.at,count*S,field.at,w*h*F,w,h,unit,dt,SPEED*beat*(W<700?.7:1),mouse.x,mouse.y,on?Math.max(70,W*.085):0)}
+  function draw(){
+    const c=new Float32Array(e.memory.buffer,cells.at,count*S);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(let i=0;i<count;i++){const o=i*S,r=c[o+6]*1.15*dpr,sq=.8+.2*Math.sin(c[o+7]),a=c[o+4],s=Math.sin(a),k=Math.cos(a);
+      ctx.setTransform(k,s,-s*sq,k*sq,c[o]*dpr,c[o+1]*dpr);ctx.drawImage(sprites[i%3],-r,-r,r*2,r*2)}
+  }
+  // Two beats close together, then a rest: about 56 a minute.
+  const heart=t=>{const p=(t/1070)%1,b=(at,wide)=>Math.exp(-(((p-at)/wide)**2));return .62+1.5*b(.12,.07)+.8*b(.34,.08)};
+  function tick(t){raf=0;const dt=Math.min((t-last)/1000||0,1/30);last=t;step(dt,heart(t),mouse.on);draw();run()}
+  function run(){if(!raf&&!paused&&seen&&!document.hidden&&!$("viewer").open)raf=requestAnimationFrame(tick)}
+  window.wakeStream=run;
+  const label=()=>{hold.textContent=paused?"Start the stream":"Pause the stream"};
+  hold.removeAttribute("aria-pressed");hold.onclick=()=>{paused=!paused;label();run()};label();
+  head.addEventListener("pointermove",ev=>{const b=head.getBoundingClientRect();mouse={x:ev.clientX-b.left,y:ev.clientY-b.top,on:true}});
+  for(const k of ["pointerleave","pointercancel"])head.addEventListener(k,()=>mouse.on=false);
+  head.addEventListener("pointerup",ev=>{if(ev.pointerType==="touch")mouse.on=false});
+  new IntersectionObserver(([x])=>{seen=x.isIntersecting;run()}).observe(canvas);
+  document.addEventListener("visibilitychange",run);
+  let was=head.clientWidth,later;
+  addEventListener("resize",()=>{if(head.clientWidth===was)return;clearTimeout(later);later=setTimeout(()=>{was=head.clientWidth;setup();run()},160)});
+  setup();run();
+})();
+
+/* The wall: rows of one height, so no picture is cropped to fit. */
+const KINDS={play:["Play here","Play"],film:["Films","Watch"],still:["Pictures","Look"],away:["Play at the source","See"]};
+let kind="",shown=PIECES;
+const wall=$("wall");
+function layWall(){
+  const narrow=innerWidth<620,mid=innerWidth<1000;
+  const goals=narrow?[1.2]:mid?[2.6,1.7]:[3.05,4,1.95+1.2,4.3];
+  shown=PIECES.filter(p=>!kind||p.kind===kind);
+  const lines=[];let line=[],sum=0;
+  for(const p of shown){line.push(p);sum+=p.ar;if(sum>=goals[lines.length%goals.length]){lines.push(line);line=[];sum=0}}
+  if(line.length)lines.push(line);
+  wall.replaceChildren(...lines.map((l,i)=>{
+    const row=el("div",{className:"line"});
+    for(const p of l){
+      const img=el("img",{src:"img/"+p.img,alt:p.alt,loading:i>1?"lazy":"eager",decoding:"async"}),pic=el("span",{className:"pic"},img,el("span",{className:"verb",textContent:KINDS[p.kind][1]}));
+      pic.style.aspectRatio=p.ar;
+      const b=el("button",{type:"button",className:"piece"},pic,el("b",{textContent:p.name}),el("span",{className:"what",textContent:p.line}));
+      b.dataset.open=p.id;b.style.flex=`${p.ar} 1 0`;row.append(b)}
+    // A short last row keeps the size of the others.
+    const have=l.reduce((a,p)=>a+p.ar,0),need=goals[i%goals.length];
+    if(!narrow&&have<need*.8){const gap=el("span");gap.style.flex=`${need-have} 1 0`;row.append(gap)}
+    return row}));
+}
+const kinds=document.querySelector(".kinds");
+for(const k of ["",...Object.keys(KINDS)]){
+  const b=el("button",{type:"button",textContent:k?KINDS[k][0]:"Everything"});b.setAttribute("aria-pressed",k===kind);
+  b.onclick=()=>{kind=k;kinds.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));layWall()};kinds.append(b)}
+layWall();
+let width=innerWidth;addEventListener("resize",()=>{if(innerWidth!==width){width=innerWidth;layWall()}});
+
+/* One piece, full size. The address keeps its name, so it can be shared. */
+const viewer=$("viewer"),stage=$("v-stage");
+let open=null,timer;
+function show(id){
+  const p=PIECES.find(x=>x.id===id);if(!p)return;open=p;clearTimeout(timer);
+  stage.className="v-stage";stage.replaceChildren();
+  if(p.kind==="play"){
+    const f=el("iframe",{title:p.name,src:`play/${p.id}/index.html`,allow:"fullscreen; autoplay; gamepad"});f.setAttribute("sandbox","allow-scripts allow-pointer-lock");
+    f.onload=()=>{timer=setTimeout(()=>{stage.classList.add("ready");f.focus()},p.slow?24000:1600)};
+    stage.append(el("img",{className:"poster",src:"img/"+p.img,alt:""}),f,el("p",{className:"wait",textContent:p.slow?"Growing. The first time, this one takes about half a minute.":`Starting ${p.name}…`}));
+  }else if(p.video){stage.append(el("video",{src:"img/"+p.video,poster:"img/"+p.img,controls:true,loop:true,muted:true,playsInline:true,autoplay:!calm.matches}))}
+  else stage.append(el("img",{src:"img/"+p.img,alt:p.alt}));
+  $("v-name").textContent=p.name;$("v-text").textContent=p.line;$("v-how").textContent=p.how||"";$("v-how").hidden=!p.how;$("v-did").textContent=p.did;
+  const links=[el("a",{href:gh(p.repo),textContent:p.kind==="away"?`Get it from ${p.by} on GitHub`:p.by==="moyn-dev"?"See the code":`See the code by ${p.by}`})];
+  if(p.more)links.unshift(...p.more.map(([textContent,href])=>el("a",{href,textContent})));
+  if(p.kind==="play")links.push(el("a",{href:`play/${p.id}/LICENSE`,textContent:"MIT licence"}));
+  $("v-links").replaceChildren(...links);
+  $("v-full").hidden=p.kind==="away"||!document.fullscreenEnabled;
+  if(!viewer.open)viewer.showModal();
+  viewer.querySelector(".v-side").scrollTop=0;
+  history.replaceState(null,"","#"+id);
+}
+function near(by){const list=shown.includes(open)?shown:PIECES;show(list[(list.indexOf(open)+by+list.length)%list.length].id)}
+$("v-prev").onclick=()=>near(-1);$("v-next").onclick=()=>near(1);$("v-close").onclick=()=>viewer.close();
+$("v-full").onclick=()=>stage.requestFullscreen();
+viewer.addEventListener("close",()=>{if(viewer.open)return;clearTimeout(timer);stage.replaceChildren();const id=open?.id;open=null;history.replaceState(null,"",location.pathname+location.search);wall.querySelector(`[data-open="${id}"]`)?.focus({preventScroll:true});window.wakeStream?.()});
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-open]");if(b)show(b.dataset.open)});
+const byName=()=>{const id=location.hash.slice(1);if(PIECES.some(p=>p.id===id))show(id)};
+addEventListener("hashchange",byName);byName();
+
+/* Tools */
+TOOLS.forEach((t,i)=>{
+  const pre=el("pre",{textContent:t.out,tabIndex:0});
+  const d=el("details",{open:i===0},el("summary",{},el("b",{textContent:t.name}),el("span",{textContent:t.line})),
+    el("div",{className:"in"},el("div",{},el("p",{textContent:t.text}),el("p",{className:"limit",textContent:t.limit}),el("p",{},el("a",{href:gh(t.repo),textContent:"See the code"}))),pre));
+  $("tools").append(d)});
+
+/* Every project */
+const n=r=>PROJECTS.filter(p=>p.result===r).length;
+document.querySelectorAll("[data-count=all]").forEach(x=>x.textContent=PROJECTS.length);
+$("tally").textContent=`${n("Works")} worked, ${n("Partly")} worked in part, ${n("Does not build")} did not build, and ${n("Untried")} built but could not be tried here. ${n("Opened")} we only opened.`;
+const groups=[...new Set(PROJECTS.map(p=>p.group))];
+$("g").append(el("option",{value:"",textContent:"All kinds"}),...groups.map(g=>el("option",{value:g,textContent:g})),el("option",{value:"!",textContent:"Had trouble"}));
+function list(){
+  const q=$("q").value.trim().toLowerCase(),g=$("g").value;
+  const hits=PROJECTS.filter(p=>(!g||(g==="!"?!["Works","Opened"].includes(p.result):p.group===g))&&(!q||`${p.name} ${p.repo} ${p.text} ${p.group}`.toLowerCase().includes(q)));
+  $("found").textContent=hits.length?`${hits.length} ${hits.length===1?"project":"projects"}`:"No project matches. Try a shorter word, or choose All kinds.";
+  $("rows").replaceChildren(...hits.map(p=>{
+    const t=el("div",{className:"t"},el("p",{textContent:p.text}));
+    if(p.logs.length)t.append(el("p",{className:"logs"},"Our logs: ",...p.logs.map(f=>el("a",{href:"proof/"+f,textContent:f.split("--")[1].replace(/\.txt$/,"")}))));
+    return el("li",{},el("div",{},el("a",{className:"n",href:gh(p.repo),textContent:p.name}),el("small",{textContent:`by ${p.repo.split("/")[0]}${p.stars===null?"":`, ${p.stars.toLocaleString("en")} ${p.stars===1?"star":"stars"}`}`})),
+      el("span",{className:"r"+(p.result==="Works"?" good":""),textContent:p.result}),t)}));
+}
+$("q").oninput=list;$("g").onchange=list;list();
+
+/* Submit: the page fills in a GitHub issue, and the sender posts it there.
+   SUBMIT_TO is the public repo that takes the issues, as "owner/name". While it is empty,
+   the page hands the sender their entry as text instead. */
+const SUBMIT_TO="moyn-dev/bloody-work";
+{
+  const form=$("give"),f=form.elements,say=$("s-say"),box=$("s-text");
+  $("s-go").textContent=SUBMIT_TO?"Continue on GitHub":"Write my entry";
+  const link=v=>{v=v.trim();if(!v)return null;if(/^[\w-]+\/[\w.-]+$/.test(v)&&!/^[\w-]+\.\w/.test(v))v="github.com/"+v;if(!/^[a-z]+:/i.test(v))v="https://"+v;
+    try{const u=new URL(v);return /^https?:$/.test(u.protocol)&&u.hostname.includes(".")&&!u.username?u:null}catch{return null}};
+  const code=()=>{const u=link(f.repo.value);if(!u)return null;const path=u.pathname.split("/").filter(Boolean);if(path.length<2)return null;
+    const [owner,name]=[path[0],path[1].replace(/\.git$/,"")];return{url:`https://${u.host}/${owner}/${name}`,slug:`${owner}/${name}`,name}};
+  const mark=(id,text)=>{$(id+"-e").textContent=text;$(id).setAttribute("aria-invalid",text?"true":"false");return !text};
+  const checkRepo=()=>{const c=code();if(!c)return mark("s-repo","Give the address of the repo, like github.com/you/project.");
+    const had=PROJECTS.find(p=>p.repo.toLowerCase()===c.slug.toLowerCase());return mark("s-repo",had?`${had.name} is already here. Find it under “Every project we tried”.`:"")};
+  const checkLine=()=>mark("s-line",f.line.value.trim()?"":"Say what it is, in a few words.");
+  const checkSee=()=>mark("s-see",!f.see.value.trim()||link(f.see.value)?"":"This address does not work. Fix it or leave it empty.");
+  f.repo.onblur=()=>{if(f.repo.value.trim())checkRepo()};f.see.onblur=checkSee;
+  form.oninput=ev=>{
+    $("p-name").textContent=code()?.name||"Your project";$("p-line").textContent=f.line.value.trim()||"Your line goes here.";$("p-verb").textContent=f.kind.value;
+    const id=ev.target.id;if(id&&$(id).getAttribute("aria-invalid")==="true")({"s-repo":checkRepo,"s-line":checkLine,"s-see":checkSee})[id]?.();
+    say.textContent="";box.hidden=true};
+  form.onsubmit=async ev=>{
+    ev.preventDefault();const ok=[checkRepo(),checkLine(),checkSee()];
+    if(ok.includes(false)){form.querySelector("[aria-invalid=true]").focus();return}
+    const c=code(),title=`Project: ${c.name}`,see=link(f.see.value);
+    const body=[`**Code:** ${c.url}`,`**What it is:** ${f.line.value.trim()}`,`**See it run:** ${see?see.href:"nothing to open"}`,`**People can:** ${form.querySelector("[name=kind]:checked").parentElement.textContent.trim().toLowerCase()}`,`**Made by the sender, who agrees to show it:** ${f.mine.checked?"yes":"no"}`,"","Anything we should know to build it, such as the compiler version?",""].join("\n");
+    if(!SUBMIT_TO){box.value=title+"\n\n"+body;box.hidden=false;box.select();
+      let copied=false;try{await navigator.clipboard.writeText(box.value);copied=true}catch{}
+      say.textContent=copied?"Your entry is copied. This page cannot take it yet, so keep it until submissions open.":"Here is your entry. This page cannot take it yet, so keep it until submissions open.";return}
+    const to=`https://github.com/${SUBMIT_TO}/issues/new?${new URLSearchParams({title,body})}`;
+    window.open(to,"_blank","noopener");
+    say.replaceChildren("Your entry is waiting in a new tab. Press Create there to send it. No tab? ",el("a",{href:to,target:"_blank",rel:"noopener",textContent:"Open it on GitHub"}));
+  };
+}

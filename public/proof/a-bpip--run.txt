@@ -1,0 +1,50 @@
+pip 26.1.2 from /Library/Python/3.9/site-packages/pip (python 3.9)
+$ bpip --python v2/bin/python install --no-index --find-links w requests rich
+Installing collected packages: charset-normalizer, idna, urllib3, certifi, requests, mdurl, markdown-it-py, Pygments, rich
+  WARNING: The scripts normalizer, idna, markdown-it, pygmentize are installed in '/sandbox/a-bpip/src/v2/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed charset-normalizer-3.5.3 idna-3.20 urllib3-2.6.3 certifi-2026.11.20 requests-2.32.5 mdurl-0.1.2 markdown-it-py-3.0.0 Pygments-2.21.1 rich-15.0.0
+exit 0
+/sandbox/a-bpip/src/v2/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+import ok 2.32.5
+same as pip 21.2.4: list --format=freeze (       0 bytes)
+DIFFERS: freeze
+8a9
+> setuptools==58.0.4
+same as pip 21.2.4: check (      30 bytes)
+same as pip 21.2.4: show requests (       0 bytes)
+same as pip 21.2.4: list --format=json (       0 bytes)
+Files rooms/a-bpip/src/v1/lib/python3.9/site-packages/certifi-2026.11.20.dist-info/RECORD and rooms/a-bpip/src/v2/lib/python3.9/site-packages/certifi-2026.11.20.dist-info/RECORD differ
+Files rooms/a-bpip/src/v1/lib/python3.9/site-packages/charset_normalizer-3.5.3.dist-info/RECORD and rooms/a-bpip/src/v2/lib/python3.9/site-packages/charset_normalizer-3.5.3.dist-info/RECORD differ
+Files rooms/a-bpip/src/v1/lib/python3.9/site-packages/idna-3.20.dist-info/RECORD and rooms/a-bpip/src/v2/lib/python3.9/site-packages/idna-3.20.dist-info/RECORD differ
+Files rooms/a-bpip/src/v1/lib/python3.9/site-packages/markdown_it_py-3.0.0.dist-info/RECORD and rooms/a-bpip/src/v2/lib/python3.9/site-packages/markdown_it_py-3.0.0.dist-info/RECORD differ
+Files rooms/a-bpip/src/v1/lib/python3.9/site-packages/mdurl-0.1.2.dist-info/RECORD and rooms/a-bpip/src/v2/lib/python3.9/site-packages/mdurl-0.1.2.dist-info/RECORD differ
+Files rooms/a-bpip/src/v1/lib/python3.9/site-packages/pip-21.2.4.dist-info/RECORD and rooms/a-bpip/src/v2/lib/python3.9/site-packages/pip-21.2.4.dist-info/RECORD differ
+Files rooms/a-bpip/src/v1/lib/python3.9/site-packages/pygments-2.21.1.dist-info/RECORD and rooms/a-bpip/src/v2/lib/python3.9/site-packages/pygments-2.21.1.dist-info/RECORD differ
+Files rooms/a-bpip/src/v1/lib/python3.9/site-packages/requests-2.32.5.dist-info/RECORD and rooms/a-bpip/src/v2/lib/python3.9/site-packages/requests-2.32.5.dist-info/RECORD differ
+Files rooms/a-bpip/src/v1/lib/python3.9/site-packages/rich-15.0.0.dist-info/RECORD and rooms/a-bpip/src/v2/lib/python3.9/site-packages/rich-15.0.0.dist-info/RECORD differ
+Files rooms/a-bpip/src/v1/lib/python3.9/site-packages/setuptools-58.0.4.dist-info/RECORD and rooms/a-bpip/src/v2/lib/python3.9/site-packages/setuptools-58.0.4.dist-info/RECORD differ
+Files rooms/a-bpip/src/v1/lib/python3.9/site-packages/urllib3-2.6.3.dist-info/RECORD and rooms/a-bpip/src/v2/lib/python3.9/site-packages/urllib3-2.6.3.dist-info/RECORD differ
+./bpip-bin --python v2/bin/python freeze                     exit 0  median 8.1 ms  (6.1-44.9, n=9)
+v2/bin/python -m pip freeze                                  exit 0  median 712.0 ms  (364.3-841.5, n=9)
+Found existing installation: rich 15.0.0
+Uninstalling rich-15.0.0:
+  Successfully uninstalled rich-15.0.0
+ModuleNotFoundError: No module named 'rich'
+--- arguments split properly this time
+Successfully installed rich-15.0.0
+same as pip 21.2.4: list --format=freeze (     185 bytes)
+same as pip 21.2.4: list (     341 bytes)
+same as pip 21.2.4: check (      30 bytes)
+DIFFERS: show requests
+9c9
+< Requires: idna, certifi, urllib3, charset_normalizer
+---
+> Requires: certifi, charset_normalizer, idna, urllib3
+same as pip 21.2.4: list --format=json (     472 bytes)
+DIFFERS: show rich
+9c9
+< Requires: pygments, markdown-it-py
+---
+> Requires: markdown-it-py, pygments

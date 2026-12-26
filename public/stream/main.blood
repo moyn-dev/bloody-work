@@ -1,0 +1,306 @@
+/// Blood cells that flow around the letters of a headline.
+/// The page hands in a mask of the letters. This package finds how a fluid would run past them,
+/// then moves every cell along with it. The page owns all buffers and draws the cells.
+namespace stream
+
+/// Floats per grid square: flow x, flow y, and distance to the nearest letter in squares.
+pub const FIELD: u64 = 3
+/// Floats per cell: x, y, speed x, speed y, angle, spin, radius, tilt.
+pub const STRIDE: u64 = 8
+
+@overflow(wrap)
+@inline
+fn mix(x: u32) -> u32 {
+    let h = x ^ (x >> 16)
+    h = h * 0x7feb352du32
+    h = h ^ (h >> 15)
+    h = h * 0x846ca68bu32
+    h ^ (h >> 16)
+}
+
+/// A fraction in 0..1 that depends only on its two inputs.
+@overflow(wrap)
+@inline
+fn chance(i: u32, salt: u32) -> f32 {
+    (mix(i * 0x9e3779b9u32 + salt * 0x85ebca6bu32) & 0xffffu32).to_f32() / 65536.0
+}
+
+/// Solves the flow from left to right past the letters. `mask` is not 0 where a letter stands.
+/// The fluid cannot cross a letter, the top or the bottom, so it speeds up through every gap.
+@export("stream_solve")
+pub fn stream_solve(mask: [u8], mut field: [f32], w: u32, h: u32, rounds: u32) -> u32 {
+    let wide = w.to_u64()
+    let high = h.to_u64()
+    let size = wide * high
+    if wide < 4 || high < 4 || mask.len() < size || field.len() < size * FIELD { return 0 }
+    // The potential starts as an even slope, which is the flow with no letters in it.
+    let p: Vec<f32> = []
+    for i in 0..size { p.push((i % wide).to_f32()) }
+    for _ in 0..rounds {
+        for y in 0..high {
+            for x in 1..wide - 1 {
+                let i = y * wide + x
+                if mask[i] != 0 { continue }
+                let here = p[i]
+                let left = if mask[i - 1] != 0 { here } else { p[i - 1] }
+                let right = if mask[i + 1] != 0 { here } else { p[i + 1] }
+                let up = if y == 0 || mask[i - wide] != 0 { here } else { p[i - wide] }
+                let down = if y + 1 == high || mask[i + wide] != 0 { here } else { p[i + wide] }
+                p[i] = here + 1.86 * ((left + right + up + down) * 0.25 - here)
+            }
+        }
+    }
+    // Distance to a letter, in two sweeps.
+    let far: Vec<f32> = []
+    for i in 0..size { far.push(if mask[i] != 0 { 0.0 } else { 9999.0 }) }
+    for y in 0..high {
+        for x in 0..wide {
+            let i = y * wide + x
+            if x > 0 { far[i] = std.f32.min(far[i], far[i - 1] + 1.0) }
+            if y > 0 {
+                far[i] = std.f32.min(far[i], far[i - wide] + 1.0)
+                if x > 0 { far[i] = std.f32.min(far[i], far[i - wide - 1] + 1.4142) }
+                if x + 1 < wide { far[i] = std.f32.min(far[i], far[i - wide + 1] + 1.4142) }
+            }
+        }
+    }
+    for n in 0..size {
+        let i = size - 1 - n
+        let x = i % wide
+        if x + 1 < wide { far[i] = std.f32.min(far[i], far[i + 1] + 1.0) }
+        if i + wide < size {
+            far[i] = std.f32.min(far[i], far[i + wide] + 1.0)
+            if x + 1 < wide { far[i] = std.f32.min(far[i], far[i + wide + 1] + 1.4142) }
+            if x > 0 { far[i] = std.f32.min(far[i], far[i + wide - 1] + 1.4142) }
+        }
+    }
+    for y in 0..high {
+        for x in 0..wide {
+            let i = y * wide + x
+            let here = p[i]
+            let vx: f32 = 0.0
+            let vy: f32 = 0.0
+            if mask[i] == 0 {
+                let left = if x == 0 || mask[i - 1] != 0 { here } else { p[i - 1] }
+                let right = if x + 1 == wide || mask[i + 1] != 0 { here } else { p[i + 1] }
+                let up = if y == 0 || mask[i - wide] != 0 { here } else { p[i - wide] }
+                let down = if y + 1 == high || mask[i + wide] != 0 { here } else { p[i + wide] }
+                vx = (right - left) * 0.5
+                vy = (down - up) * 0.5
+                if x == 0 || x + 1 == wide { vx = 1.0 }
+            }
+            field[i * FIELD] = std.f32.clamp(vx, -3.0, 3.0)
+            field[i * FIELD + 1] = std.f32.clamp(vy, -3.0, 3.0)
+            field[i * FIELD + 2] = far[i]
+        }
+    }
+    1
+}
+
+/// Reads one float of the field between grid squares. Points outside use the nearest edge.
+@inline
+fn sample(field: [f32], wide: u64, high: u64, gx: f32, gy: f32, part: u64) -> f32 {
+    let x = std.f32.clamp(gx - 0.5, 0.0, (wide - 2).to_f32())
+    let y = std.f32.clamp(gy - 0.5, 0.0, (high - 2).to_f32())
+    let x0 = x.to_u64()
+    let y0 = y.to_u64()
+    let fx = x - x0.to_f32()
+    let fy = y - y0.to_f32()
+    let i = (y0 * wide + x0) * FIELD + part
+    let below = i + wide * FIELD
+    let a = field[i] + (field[i + FIELD] - field[i]) * fx
+    let b = field[below] + (field[below + FIELD] - field[below]) * fx
+    a + (b - a) * fy
+}
+
+/// Spreads the cells over the free space. `unit` is the size of a grid square in pixels.
+@export("stream_scatter")
+pub fn stream_scatter(mut cells: [f32], field: [f32], w: u32, h: u32, unit: f32, radius: f32) {
+    let wide = w.to_u64()
+    let high = h.to_u64()
+    if wide < 4 || high < 4 || field.len() < wide * high * FIELD { return }
+    for n in 0..cells.len() / STRIDE {
+        let i = n.to_u32()
+        let c = n * STRIDE
+        let r = radius * (0.78 + 0.44 * chance(i, 3))
+        let x: f32 = 0.0
+        let y: f32 = 0.0
+        // Try a few spots and keep the first that touches no letter.
+        for t in 0..24u32 {
+            x = chance(i, 11 + t) * w.to_f32() * unit
+            y = chance(i, 71 + t) * h.to_f32() * unit
+            if sample(field, wide, high, x / unit, y / unit, 2) * unit > r { break }
+        }
+        cells[c] = x
+        cells[c + 1] = y
+        cells[c + 2] = 0.0
+        cells[c + 3] = 0.0
+        cells[c + 4] = chance(i, 5) * std.f32.TAU
+        cells[c + 5] = (chance(i, 6) - 0.5) * 1.6
+        cells[c + 6] = r
+        cells[c + 7] = chance(i, 7) * std.f32.TAU
+    }
+}
+
+/// Moves every cell by `dt` seconds. `speed` is the free flow in pixels a second.
+/// The pointer at `px`, `py` pushes cells within `reach` pixels; a reach of 0 means no pointer.
+@export("stream_step")
+pub fn stream_step(mut cells: [f32], field: [f32], w: u32, h: u32, unit: f32, dt: f32, speed: f32, px: f32, py: f32, reach: f32) {
+    let wide = w.to_u64()
+    let high = h.to_u64()
+    let count = cells.len() / STRIDE
+    if wide < 4 || high < 4 || count == 0 || field.len() < wide * high * FIELD { return }
+    let across = w.to_f32() * unit
+    let tall = h.to_f32() * unit
+    // Sort the cells into boxes one widest cell across, so each looks at its near ones only.
+    let big: f32 = 1.0
+    for n in 0..count { big = std.f32.max(big, cells[n * STRIDE + 6]) }
+    let box = big * 2.0
+    let cols = (across / box).to_u64() + 3
+    let rows = (tall / box).to_u64() + 1
+    let first: Vec<u32> = []
+    for _ in 0..cols * rows { first.push(0) }
+    let next: Vec<u32> = []
+    for n in 0..count {
+        let c = n * STRIDE
+        let bx = std.f32.clamp(cells[c] / box + 1.0, 0.0, (cols - 1).to_f32()).to_u64()
+        let by = std.f32.clamp(cells[c + 1] / box, 0.0, (rows - 1).to_f32()).to_u64()
+        next.push(first[by * cols + bx])
+        first[by * cols + bx] = n.to_u32() + 1
+    }
+    let ease = std.f32.min(dt * 5.0, 1.0)
+    for n in 0..count {
+        let c = n * STRIDE
+        let x = cells[c]
+        let y = cells[c + 1]
+        let r = cells[c + 6]
+        let gx = x / unit
+        let gy = y / unit
+        let wantx = sample(field, wide, high, gx, gy, 0) * speed
+        let wanty = sample(field, wide, high, gx, gy, 1) * speed
+        // Cells drift a little on their own, as real ones do.
+        wanty += std.f32.sin(cells[c + 7] * 0.7 + n.to_f32()) * speed * 0.06
+        let vx = cells[c + 2] + (wantx - cells[c + 2]) * ease
+        let vy = cells[c + 3] + (wanty - cells[c + 3]) * ease
+        // Overlapping cells move apart.
+        let bx = std.f32.clamp(x / box + 1.0, 0.0, (cols - 1).to_f32()).to_u64()
+        let by = std.f32.clamp(y / box, 0.0, (rows - 1).to_f32()).to_u64()
+        let movex: f32 = 0.0
+        let movey: f32 = 0.0
+        let y0 = if by > 0 { by - 1 } else { 0 }
+        let x0 = if bx > 0 { bx - 1 } else { 0 }
+        for ny in y0..by + 2 {
+            if ny >= rows { break }
+            for nx in x0..bx + 2 {
+                if nx >= cols { break }
+                let at = first[ny * cols + nx]
+                while at != 0 {
+                    let m = at.to_u64() - 1
+                    at = next[m]
+                    if m == n { continue }
+                    let o = m * STRIDE
+                    let dx = x - cells[o]
+                    let dy = y - cells[o + 1]
+                    let room = (r + cells[o + 6]) * 0.92
+                    let d2 = dx * dx + dy * dy
+                    if d2 >= room * room || d2 < 0.0001 { continue }
+                    let d = d2.sqrt()
+                    let push = (room - d) / d * 0.22
+                    movex += dx * push
+                    movey += dy * push
+                }
+            }
+        }
+        if reach > 0.0 {
+            let dx = x - px
+            let dy = y - py
+            let d = std.f32.max((dx * dx + dy * dy).sqrt(), 1.0)
+            if d < reach {
+                let push = (1.0 - d / reach) * speed * 9.0 * dt
+                vx += dx / d * push * 4.0
+                vy += dy / d * push * 4.0
+            }
+        }
+        let limit = r * 0.5
+        x += vx * dt + std.f32.clamp(movex, -limit, limit)
+        y += vy * dt + std.f32.clamp(movey, -limit, limit)
+        // A cell that touches a letter slides off it.
+        let gap = sample(field, wide, high, x / unit, y / unit, 2) * unit
+        if gap < r {
+            let nx = sample(field, wide, high, x / unit + 1.0, y / unit, 2) - sample(field, wide, high, x / unit - 1.0, y / unit, 2)
+            let ny = sample(field, wide, high, x / unit, y / unit + 1.0, 2) - sample(field, wide, high, x / unit, y / unit - 1.0, 2)
+            let len = (nx * nx + ny * ny).sqrt()
+            if len > 0.001 {
+                x += nx / len * (r - gap) * 0.6
+                y += ny / len * (r - gap) * 0.6
+                cells[c + 5] += (nx * vy - ny * vx) / len * 0.0006
+            }
+        }
+        // The bottom is a wall too. The top is open, so cells may leave the picture halfway.
+        y = std.f32.clamp(y, 0.0, tall - r * 1.2)
+        // Out on the right, back in on the left.
+        if x > across + big * 1.5 {
+            x = -big * 1.5
+            y = chance(n.to_u32(), 9 + (cells[c + 7] * 50.0).to_u32()) * tall
+            vx = speed
+            vy = 0.0
+        }
+        if x < -big * 1.5 { x = -big * 1.5 }
+        cells[c] = x
+        cells[c + 1] = y
+        cells[c + 2] = vx
+        cells[c + 3] = vy
+        cells[c + 5] = std.f32.clamp(cells[c + 5], -3.0, 3.0) * (1.0 - dt * 0.2)
+        cells[c + 4] += (cells[c + 5] + 0.12) * dt
+        cells[c + 7] += dt * (0.5 + 0.4 * chance(n.to_u32(), 8))
+        if cells[c + 7] > 600.0 { cells[c + 7] -= std.f32.TAU * 90.0 }
+    }
+}
+
+@export("stream_root")
+pub fn root(go: u32) -> u32 { go }
+
+/// A room of 60 by 40 squares with one block in the middle.
+fn block() -> Vec<u8> {
+    let mask: Vec<u8> = []
+    for i in 0..2400u64 {
+        let x = i % 60
+        let y = i / 60
+        mask.push(if x >= 24 && x < 36 && y >= 14 && y < 26 { 1 } else { 0 })
+    }
+    mask
+}
+
+fn zeros(n: u64) -> Vec<f32> {
+    let v: Vec<f32> = []
+    for _ in 0..n { v.push(0.0) }
+    v
+}
+
+test "the flow speeds up beside a letter and stops inside it" {
+    let field = zeros(2400 * FIELD)
+    assert stream_solve(block(), mut field, 60, 40, 400) == 1
+    let beside = field[(8 * 60 + 30) * FIELD]
+    let inside = field[(20 * 60 + 30) * FIELD]
+    let before = field[(20 * 60 + 22) * FIELD]
+    assert beside > 1.05
+    assert inside == 0.0
+    assert before < 0.6
+}
+
+test "cells stay out of the letter and in the stream" {
+    let field = zeros(2400 * FIELD)
+    stream_solve(block(), mut field, 60, 40, 400)
+    let cells = zeros(200 * STRIDE)
+    stream_scatter(mut cells, field, 60, 40, 10.0, 9.0)
+    let start = cells[0]
+    for _ in 0..900 { stream_step(mut cells, field, 60, 40, 10.0, 0.016, 90.0, 0.0, 0.0, 0.0) }
+    assert cells[0] != start
+    for n in 0..200u64 {
+        let x = cells[n * STRIDE]
+        let y = cells[n * STRIDE + 1]
+        assert x > -40.0 && x < 640.0
+        assert y >= 0.0 && y <= 400.0
+        assert !(x > 246.0 && x < 354.0 && y > 146.0 && y < 254.0)
+    }
+}

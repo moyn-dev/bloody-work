@@ -1,0 +1,640 @@
+===== cli.txt
+$ desk tickets open --help
+Opens a ticket.
+
+Usage: desk tickets open [OPTIONS]
+
+Options:
+      --subject <TEXT>   What the customer wants, in one line. (required, 3 to 80 characters)
+      --hours <INTEGER>  The estimate in hours. (required)
+      --body <BODY>      The whole body as JSON, @FILE to read it from a file, or - for the standard
+                         input.
+  -h, --help             Print help
+
+Global Options:
+      --url <URL>             Where the API is, or DESK_URL. Without both: http://127.0.0.1:8080
+      --token <TOKEN>         A bearer token. DESK_TOKEN keeps it out of the list of processes.
+      --user <NAME:PASSWORD>  Credentials for basic auth, or DESK_USER.
+  -H, --header <NAME: VALUE>  A header for the request, many times if needed.
+      --timeout <SECONDS>     How long to wait for the reply, 60 without it.
+      --json                  Print the reply as JSON, also on a terminal.
+$ desk tickets open --subject "From the CLI" --hours 3
+error: the connection broke before the reply
+exit 3
+$ ... --subject x
+error: --subject must have at least 3 characters
+exit 2
+
+===== http-mcp.txt
+$ curl -XPOST http://127.0.0.1:9410/tickets -H content-type: application/json -d {"subject":"Printer on fire","hours":2}
+{"id":1,"subject":"Printer on fire","hours":2,"closed":false}  [201]
+$ curl -XPOST http://127.0.0.1:9410/tickets -H content-type: application/json -d {"subject":"x","hours":-1}
+{"title":"Bad Request","status":400,"detail":"The request does not match the schema.","code":"validation_failed","fix":"Correct the fields in `issues`.","issues":[{"path":"body.subject","code":"too_short","message":"must have at least 3 characters"},{"path":"body.hours","code":"invalid_type","message":"expected an integer of 0 or more"}]}  [400]
+$ curl -XPOST http://127.0.0.1:9410/tickets -H content-type: application/json -d {"subject":"ok then","hours":1,"extra":1}
+{"id":2,"subject":"ok then","hours":1,"closed":false}  [201]
+$ curl http://127.0.0.1:9410/tickets/1
+{"id":1,"subject":"Printer on fire","hours":2,"closed":false}  [200]
+$ curl http://127.0.0.1:9410/tickets/9
+{"title":"Not Found","status":404,"detail":"There is no ticket with this id.","code":"ticket_missing"}  [404]
+$ curl http://127.0.0.1:9410/tickets/abc
+{"title":"Bad Request","status":400,"detail":"The request does not match the schema.","code":"validation_failed","fix":"Correct the fields in `issues`.","issues":[{"path":"path.id","code":"invalid_type","message":"expected u64"}]}  [400]
+$ curl -XPOST http://127.0.0.1:9410/tickets/1/close
+{"id":1,"subject":"Printer on fire","hours":2,"closed":true}  [200]
+$ curl http://127.0.0.1:9410/tickets?closed=true
+[{"id":1,"subject":"Printer on fire","hours":2,"closed":true}]  [200]
+$ curl http://127.0.0.1:9410/tickets?closed=maybe
+{"title":"Bad Request","status":400,"detail":"The request does not match the schema.","code":"validation_failed","fix":"Correct the fields in `issues`.","issues":[{"path":"query.closed","code":"invalid_type","message":"expected bool"}]}  [400]
+$ curl -o /dev/null http://127.0.0.1:9410/docs
+  [200]
+$ curl -o /dev/null http://127.0.0.1:9410/openapi.json
+  [200]
+> {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"t","version":"1"}}}
+{"jsonrpc":"2.0","result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{},"resources":{}},"serverInfo":{"name":"Desk","version":"0.1.0"}},"id":1}
+> {"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","result":{"tools":[{"name":"tickets_list","description":"Every ticket, or only the closed or open ones.","inputSchema":{"type":"object","properties":{"closed":{"type":"boolean"}},"additionalProperties":false},"outputSchema":{"type":"object","properties":{"result":{"type":"array","items":{"$ref":"#/$defs/Ticket"}}},"required":["result"],"$defs":{"Ticket":{"type":"object","properties":{"id":{"type":"integer","minimum":0},"subject":{"type":"string"},"hours":{"type":"integer","minimum":0,"maximum":4294967295},"closed":{"type":"boolean","default":false}},"required":["id","subject","hours"]}}},"annotations":{"readOnlyHint":true,"idempotentHint":true}},{"name":"tickets_get","description":"One ticket.","inputSchema":{"type":"object","properties":{"id":{"type":"integer","minimum":0}},"required":["id"],"additionalProperties":false},"outputSchema":{"type":"object","properties":{"id":{"type":"integer","minimum":0},"subject":{"type":"string"},"hours":{"type":"integer","minimum":0,"maximum":4294967295},"closed":{"type":"boolean","default":false}},"required":["id","subject","hours"]},"annotations":{"readOnlyHint":true,"idempotentHint":true}},{"name":"tickets_open","description":"Opens a ticket.","inputSchema":{"type":"object","properties":{"body":{"$ref":"#/$defs/NewTicket"}},"required":["body"],"additionalProperties":false,"$defs":{"NewTicket":{"type":"object","properties":{"subject":{"type":"string","minLength":3,"maxLength":80,"description":"What the customer wants, in one line."},"hours":{"type":"integer","minimum":0,"maximum":4294967295,"description":"The estimate in hours."}},"required":["subject","hours"]}}},"outputSchema":{"type":"object","properties":{"id":{"type":"integer","minimum":0},"subject":{"type":"string"},"hours":{"type":"integer","minimum":0,"maximum":4294967295},"closed":{"type":"boolean","default":false}},"required":["id","subject","hours"]},"annotations":{"readOnlyHint":false,"destructiveHint":true,"idempotentHint":false}}]},"id":2}
+> {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"tickets_open","arguments":{"body":{"subject":"From an agent","hours":4}}}}
+{"jsonrpc":"2.0","result":{"content":[{"type":"text","text":"{\"id\":3,\"subject\":\"From an agent\",\"hours\":4,\"closed\":false}"}],"structuredContent":{"id":3,"subject":"From an agent","hours":4,"closed":false}},"id":3}
+> {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"tickets_get","arguments":{"id":77}}}
+{"jsonrpc":"2.0","result":{"content":[{"type":"text","text":"{\"title\":\"Not Found\",\"status\":404,\"detail\":\"There is no ticket with this id.\",\"code\":\"ticket_missing\"}"}],"isError":true},"id":4}
+> {"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"tickets_close","arguments":{"id":1}}}
+{"jsonrpc":"2.0","error":{"code":-32602,"message":"Unknown tool: tickets_close"},"id":5}
+
+===== main.blood
+/// A small helpdesk, written for this test: one definition, five doors.
+namespace desk
+
+@derive(hyper.Schema, Eq, Show)
+pub struct Ticket {
+    pub id: u64,
+    pub subject: str,
+    pub hours: u32,
+    pub closed: bool = false,
+}
+
+@derive(hyper.Schema)
+pub struct NewTicket {
+    /// What the customer wants, in one line.
+    @hyper.Schema(min_len: 3, max_len: 80) pub subject: str,
+    /// The estimate in hours.
+    pub hours: u32,
+}
+
+@derive(hyper.Failure)
+pub enum TicketError {
+    /// There is no ticket with this id.
+    @hyper.Failure(status: 404) TicketMissing,
+}
+
+@derive(hyper.Api)
+@hyper.api(title: "Desk", version: "0.1.0")
+pub shareable service Tickets {
+    /// Every ticket, or only the closed or open ones.
+    @hyper.get(path: "/tickets", tool: true)
+    fn list(closed: Option<bool>) -> Vec<Ticket>
+
+    /// One ticket.
+    @hyper.get(path: "/tickets/{id}", tool: true)
+    fn get(id: u64) -> Ticket fails { TicketError }
+
+    /// Opens a ticket.
+    @hyper.post(path: "/tickets", status: 201, tool: true)
+    fn open(ticket: NewTicket) -> Ticket
+
+    /// Closes a ticket. Not a tool: a person does this.
+    @hyper.post(path: "/tickets/{id}/close")
+    fn close(id: u64) -> Ticket fails { TicketError }
+}
+
+pub layer TicketsInMemory: Tickets {
+    let all: std.sync.Shared<std.sync.Mutex<Vec<Ticket>>> = std.sync.Shared.new_mutex<Vec<Ticket>>([])
+
+    fn list(closed: Option<bool>) -> Vec<Ticket> {
+        std.sync.Shared.with_mutex(all, { v => v.filter { t => closed is .None || closed == .Some(t.closed) } })
+    }
+    fn get(id: u64) -> Ticket fails { TicketError } {
+        let found = std.sync.Shared.with_mutex(all, { v => v.find({ t => t.id == id }) })
+        found ?? fail TicketError.TicketMissing
+    }
+    fn open(ticket: NewTicket) -> Ticket {
+        std.sync.Shared.with_mutex(all, { mut v =>
+            let made = Ticket { id: v.len() + 1, subject: ticket.subject.clone(), hours: ticket.hours }
+            v.push(made.clone())
+            made
+        })
+    }
+    fn close(id: u64) -> Ticket fails { TicketError } {
+        let done = std.sync.Shared.with_mutex(all, { mut v =>
+            let before = v.find({ t => t.id == id })
+            match before {
+                .Some(t) => {
+                    let after = Ticket { id: t.id, subject: t.subject.clone(), hours: t.hours, closed: true }
+                    v[id - 1] = after.clone()
+                    Option.Some(after)
+                },
+                .None => Option.None,
+            }
+        })
+        done ?? fail TicketError.TicketMissing
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Host } {
+    provide {
+        TicketsInMemory, Tickets.App,
+        hyper.openapi.Serve(hyper.openapi.Options {}),
+        hyper.mcp.Mcp(hyper.mcp.Options {}),
+    } { hyper.cli.run("desk") }
+}
+
+===== mcp-stdio.txt
+< {"jsonrpc":"2.0","result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{},"resources":{}},"serverInfo":{"name":"Desk","version":"0.1.0"}},"id":1}
+< {"jsonrpc":"2.0","result":{"tools":[{"name":"tickets_list","description":"Every ticket, or only the closed or open ones.","inputSchema":{"type":"object","properties":{"closed":{"type":"boolean"}},"additionalProperties":false},"outputSchema":{"type":"object","properties":{"result":{"type":"array","items":{"$ref":"#/$defs/Ticket"}}},"required":["result"],"$defs":{"Ticket":{"type":"object","properties":{"id":{"type":"
+< {"jsonrpc":"2.0","result":{"content":[{"type":"text","text":"{\"id\":1,\"subject\":\"over stdio\",\"hours\":1,\"closed\":false}"}],"structuredContent":{"id":1,"subject":"over stdio","hours":1,"closed":false}},"id":3}
+< {"jsonrpc":"2.0","result":{"content":[{"type":"text","text":"{\"title\":\"Bad Request\",\"status\":400,\"detail\":\"The request does not match the schema.\",\"code\":\"validation_failed\",\"fix\":\"Correct the fields in `issues`.\",\"issues\":[{\"path\":\"body.subject\",\"code\":\"too_short\",\"message\":\"must have at least 3 characters\"}]}"}],"isError":true},"id":4}
+exit 0 
+
+===== openapi.json
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Desk",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/tickets": {
+      "get": {
+        "operationId": "tickets_list",
+        "summary": "Every ticket, or only the closed or open ones.",
+        "parameters": [
+          {
+            "name": "closed",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Ticket"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request does not match the schema.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem",
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "validation_failed"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "examples": {
+                  "validation_failed": {
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request does not match the schema.",
+                      "code": "validation_failed",
+                      "fix": "Correct the fields in `issues`."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "tickets_open",
+        "summary": "Opens a ticket.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewTicket"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ticket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request does not match the schema. The body is not valid JSON. The JSON nests deeper than 128 levels.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem",
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "validation_failed",
+                        "invalid_json",
+                        "json_too_deep"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "examples": {
+                  "validation_failed": {
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request does not match the schema.",
+                      "code": "validation_failed",
+                      "fix": "Correct the fields in `issues`."
+                    }
+                  },
+                  "invalid_json": {
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The body is not valid JSON.",
+                      "code": "invalid_json",
+                      "fix": "Send one JSON value."
+                    }
+                  },
+                  "json_too_deep": {
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The JSON nests deeper than 128 levels.",
+                      "code": "json_too_deep",
+                      "fix": "Flatten it."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The body must be application/json.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem",
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "unsupported_media_type"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "examples": {
+                  "unsupported_media_type": {
+                    "value": {
+                      "title": "Unsupported Media Type",
+                      "status": 415,
+                      "detail": "The body must be application/json.",
+                      "code": "unsupported_media_type"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tickets/{id}": {
+      "get": {
+        "operationId": "tickets_get",
+        "summary": "One ticket.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ticket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request does not match the schema.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem",
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "validation_failed"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "examples": {
+                  "validation_failed": {
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request does not match the schema.",
+                      "code": "validation_failed",
+                      "fix": "Correct the fields in `issues`."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no ticket with this id.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem",
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "ticket_missing"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "examples": {
+                  "ticket_missing": {
+                    "value": {
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "There is no ticket with this id.",
+                      "code": "ticket_missing"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tickets/{id}/close": {
+      "post": {
+        "operationId": "tickets_close",
+        "summary": "Closes a ticket. Not a tool: a person does this.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ticket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request does not match the schema.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem",
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "validation_failed"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "examples": {
+                  "validation_failed": {
+                    "value": {
+                      "title": "Bad Request",
+                      "status": 400,
+                      "detail": "The request does not match the schema.",
+                      "code": "validation_failed",
+                      "fix": "Correct the fields in `issues`."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no ticket with this id.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem",
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "ticket_missing"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                },
+                "examples": {
+                  "ticket_missing": {
+                    "value": {
+                      "title": "Not Found",
+                      "status": 404,
+                      "detail": "There is no ticket with this id.",
+                      "code": "ticket_missing"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Ticket": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "uint64",
+            "minimum": 0
+          },
+          "subject": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "closed": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "id",
+          "subject",
+          "hours"
+        ]
+      },
+      "NewTicket": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 80,
+            "description": "What the customer wants, in one line."
+          },
+          "hours": {
+            "type": "integer",
+            "format": "uint32",
+            "minimum": 0,
+            "maximum": 4294967295,
+            "description": "The estimate in hours."
+          }
+        },
+        "required": [
+          "subject",
+          "hours"
+        ]
+      },
+      "Problem": {
+        "description": "Why the request failed (RFC 9457).",
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "uint16",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "detail": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "description": "The stable name for programs."
+          },
+          "fix": {
+            "type": "string",
+            "description": "What the caller can do about it."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProblemIssue"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "status"
+        ]
+      },
+      "ProblemIssue": {
+        "description": "One broken rule in the input.",
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Where it is, such as `body.title`."
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "code",
+          "message"
+        ]
+      }
+    }
+  }
+}
+
+===== ts-client-replay.txt
+  request: POST /tickets {"subject":"Printer on fire","hours":2}
+{ id: 1n, subject: "Printer on fire", hours: 2, closed: false }
+  request: GET /tickets/1 
+{ id: 1n, subject: "Printer on fire", hours: 2, closed: false }
+  request: GET /tickets?closed=true 
+[ { id: 1n, subject: "Printer on fire", hours: 2, closed: true } ]
+  request: GET /tickets/9 
+threw TicketMissingError There is no ticket with this id.
+[0m[32mCheck[0m clients/desk.ts

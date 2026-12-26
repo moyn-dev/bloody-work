@@ -1,0 +1,23 @@
+       0
+377
+git round 1: 4.21 s, disk 196 MiB, dirty files        0
+Preparing worktree (new branch 's1')
+sap round 1: 1.04 s, disk 3 MiB, dirty files        0
+git round 2: 3.12 s, disk 276 MiB, dirty files        0
+Preparing worktree (new branch 's2')
+sap round 2: 0.97 s, disk 26 MiB, dirty files        0
+git round 3: 3.50 s, disk 242 MiB, dirty files        0
+Preparing worktree (new branch 's3')
+sap round 3: 1.05 s, disk 35 MiB, dirty files        0
+git round 4: 3.67 s, disk 12 MiB, dirty files        0
+Preparing worktree (new branch 's4')
+sap round 4: 0.70 s, disk 4 MiB, dirty files        0
+git round 5: 2.48 s, disk 193 MiB, dirty files        0
+Preparing worktree (new branch 's5')
+sap round 5: 0.85 s, disk -5 MiB, dirty files        0
+own edit stayed out of the new tree:        0 changes there,        1 here
+trees equal: 0
+../s1/d2/f2.bin d2/f2.bin differ: char 1, line 1
+Preparing worktree (new branch 'tr')
+sap: APFS: 11999 cloned, 1 written by Git (attempted 12000 in flat directories)
+      12

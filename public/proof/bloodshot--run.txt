@@ -1,0 +1,4 @@
+# commands: see the scripts beside this file and rooms/b-*; build output:
+ok: built bloodshot.celadon.main -> target/celadon
+warning: ignoring "/sandbox/b-bloodshot/src/.blood" for the workspace store; default stores live in the user cache
+ok: built bloodshot.harbour.main -> target/harbour

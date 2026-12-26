@@ -1,0 +1,4 @@
+# commands: see the scripts beside this file and rooms/b-*; build output:
+ok: built kilat.app.main -> bloodmotion
+bloodmotion check film/ -> ok; render film/ -o film.mp4 -> 90 frames 1280x720, 5 runs --no-cache 2.83-4.46 s at load ~50
+Chrome headless 158 same page: SSIM(RGB, ffmpeg) 0.9752 at 1.0 s, 0.9739 at 2.9 s; the difference is glyph edges only

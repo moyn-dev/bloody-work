@@ -1,0 +1,78 @@
+
+$ thermite --version
+thermite 0.0.0
+
+$ thermite lock
+project mine (prj_7c9cfabd)
+  + thermite:file: file 0.0.0 sha256:88e656622f95ffb28b5101dfdaf50b76011db63564ecdaee7af3e5340bb7262c
+  + thermite:random: random 0.0.0 sha256:3460af1b43329627ad9e4ee1d15d7a1d24eb1cb63dc7918795d0b09199aff35c
+
+$ thermite stage new dev
+stage dev of stack .
+  next: thermite plan --stage dev
+  next: thermite apply --stage dev
+
+$ thermite plan --stage dev
+plan sha256:20f4fe2a84af077c9ceb6fe9e73d93c5cd0a2c24747932ad98b2578a5d05afc1 for stage dev
+  create           random.Id:pet  [local]  thermite.js:12
+  create           file.File:greeting  [local]  thermite.js:14
+summary: {"create":2,"update":0,"replace":0,"delete":0,"cuts":0}
+
+$ thermite apply --stage dev --yes
+plan: sha256:20f4fe2a84af077c9ceb6fe9e73d93c5cd0a2c24747932ad98b2578a5d05afc1
+start: random.Id:pet
+done: random.Id:pet
+start: file.File:greeting
+done: file.File:greeting
+converged: 2 applied, 0 failed
+hello, 5cbbb943
+
+$ thermite plan --stage dev
+plan sha256:d778c81bc81c21df9485fd92ee498a8c8a43b24c7b2a1461fa8c97012b68f286 for stage dev
+summary: {"create":0,"update":0,"replace":0,"delete":0,"cuts":0}
+
+$ thermite refresh --stage dev
+  changed  file.File:greeting
+             content: "hello, 5cbbb943\n" in state, "changed by hand\n" live
+2 checked, 1 drifted
+
+$ thermite plan --stage dev
+plan sha256:d778c81bc81c21df9485fd92ee498a8c8a43b24c7b2a1461fa8c97012b68f286 for stage dev
+summary: {"create":0,"update":0,"replace":0,"delete":0,"cuts":0}
+
+$ thermite apply --stage dev --yes
+plan: sha256:d778c81bc81c21df9485fd92ee498a8c8a43b24c7b2a1461fa8c97012b68f286
+converged: 0 applied, 0 failed
+changed by hand
+
+$ thermite status --stage dev
+{
+  "project": {
+    "id": "prj_7c9cfabd",
+    "name": "mine"
+  },
+  "stack": ".",
+  "stage": "dev",
+  "backend": "local",
+  "serial": 6,
+  "resources": 2,
+  "lock": null,
+  "pending": [],
+  "deferred": [],
+  "outputs": {
+    "greeting": "out/hello.txt",
+    "pet": "5cbbb943"
+  },
+  "lastRun": {
+    "plan": "sha256:20f4fe2a84af077c9ceb6fe9e73d93c5cd0a2c24747932ad98b2578a5d05afc1",
+    "outcome": "converged"
+  },
+  "consumers": {},
+
+$ thermite destroy --stage dev --yes
+plan: sha256:6e1649487fc5319b254d56e9f59cfab2aeacd159da66707a4123ead7ec232320
+start: file.File:greeting
+done: file.File:greeting
+start: random.Id:pet
+done: random.Id:pet
+converged: 2 applied, 0 failed

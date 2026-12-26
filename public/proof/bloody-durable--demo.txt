@@ -1,0 +1,25 @@
+ok: built examples.main -> demo
+== durable.stream ==
+created demo/events status=201 tail=00000000000000000000
+appended to 00000000000000000011 (first 00000000000000000006)
+read: hello world up_to_date=true
+fork tail=00000000000000000006
+closed=true tail=00000000000000000011
+client read: via http
+== durable.execution ==
+run demo/run-1: hello!|hello!! (attempts=1)
+approval outcome=parked until=Option.Some { value: 5000 }
+approval resumed: order!:yes
+next cron tick: 1700038800000
+recorded effects: 2
+== durable.workflow ==
+registered workflows: [hello, approval, saga]
+workflow WorkflowStatus.Completed: out:world|out:out:world steps=2
+approval: sleeping until=Option.Some { value: 5000 }
+approval resumed: out:order:yes
+saga: failed error=rolled_back: attempts exhausted
+history steps: 2 version=1
+== xstate ==
+state: "playing"
+actor: "playing"
+d-durable exit 0

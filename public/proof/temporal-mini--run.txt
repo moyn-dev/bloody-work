@@ -1,0 +1,33 @@
+PASS 1/11 seq3 + replay + wal
+PASS 2/11 seq10 + wal
+PASS 3/11 retry with exponential backoff
+PASS 4/11 30-day virtual-clock timer
+PASS 5/11 crash-and-replay at every boundary 0..N
+PASS 6/11 non-determinism negative controls
+PASS 7/11 duplicate-completion idempotency
+FAIL 8/11 WAL corruption + truncation + seq + fsync round-trip: open disk sink for close_in_mem_retained: Io: failed to open WAL file
+PASS 9/11 signal() miss replay determinism
+PASS 10/11 uncommitted wal_buf group-commit batch drop
+PASS 11/11 torn last frame and zero-filled tail recovery
+summary: 10 passed, 1 failed
+--- 30 virtual days
+output=stl-chg-rsv-42-a3-yes@2592001300#178043293690167473 final_ms=2592001300 events=20 timers=3 crashes=13 restarts=17 reserve=2 charge=6 settle=2
+
+real	0m0.007s
+user	0m0.002s
+sys	0m0.004s
+--- forbidden workflows, compiler's answer
+[check] rejected service_wiring: this call needs `std.sys.Clock`, which the enclosing definition does not hold — write `needs { std.sys.Clock }` on it, or provide it at the root (bflow_neg.forbidden_clock_workflow) at main.blood:15:5 (expr 0)
+  hint: add `needs { std.sys.Clock }` after the return type (`fn f(...) -> R needs { std.sys.Clock }`), or wire it at a root (`main` / `test`) with `provide { std.sys.Clock } { ... }` (or `provide { std.sys.Clock = MyLayer } { ... }`)
+[check] rejected service_wiring: this call needs `std.sys.Fs`, which the enclosing definition does not hold — write `needs { std.sys.Fs }` on it, or provide it at the root (bflow_neg.forbidden_fs_workflow) at main.blood:11:5 (expr 2)
+  hint: add `needs { std.sys.Fs }` after the return type (`fn f(...) -> R needs { std.sys.Fs }`), or wire it at a root (`main` / `test`) with `provide { std.sys.Fs } { ... }` (or `provide { std.sys.Fs = MyLayer } { ... }`)
+[check] rejected service_wiring: this call needs `std.sys.Net`, which the enclosing definition does not hold — write `needs { std.sys.Net }` on it, or provide it at the root (bflow_neg.forbidden_net_workflow) at main.blood:19:13 (expr 3)
+  hint: add `needs { std.sys.Net }` after the return type (`fn f(...) -> R needs { std.sys.Net }`), or wire it at a root (`main` / `test`) with `provide { std.sys.Net } { ... }` (or `provide { std.sys.Net = MyLayer } { ... }`)
+error: 3 definition(s) refused
+--- my control: the same shape, using only what it declares
+ok: check
+PASS 8/11 WAL corruption + truncation + seq + fsync round-trip
+PASS 9/11 signal() miss replay determinism
+PASS 10/11 uncommitted wal_buf group-commit batch drop
+PASS 11/11 torn last frame and zero-filled tail recovery
+summary: 11 passed, 0 failed

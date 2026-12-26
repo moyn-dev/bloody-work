@@ -1,0 +1,21 @@
+Apple M3 Pro, one thread, fastest of three runs, both sides in turns, other programs busy (load 12 to 20).
+Box3D: clang -O3 -flto=full, NEON, 4 wide. bbox3d: blood 0.0.22 --opt 3 --lto off.
+Both ended every scene with the same hash. Five runs were planned; the time limit stopped the test in the third.
+
+scene            Box3D ms  bbox3d ms  Box3D/bbox3d  runs  slowest/fastest of each
+ragdoll-rain       4448.2     2404.2      1.85x      3/3   1.06 1.14
+joint-grid         5756.7     3509.5      1.64x      3/3   1.08 1.07
+rain               2032.2     1250.1      1.63x      3/3   1.23 1.09
+box-spinner         939.5      741.8      1.27x      3/3   1.49 1.22
+many-pyramids      1858.9     1487.2      1.25x      3/3   1.06 1.06
+junkyard          13511.6    10815.3      1.25x      3/3   1.03 1.11
+large-pyramid      1744.1     1511.8      1.15x      3/3   1.01 1.04
+mesh-drop          1839.2     1600.5      1.15x      3/3   1.12 1.06
+convex-pile        5738.7     5207.8      1.10x      3/3   1.10 1.10
+shower              819.9      782.9      1.05x      3/3   1.05 1.08
+washer            20435.1    19579.7      1.04x      2/3   1.06 1.05
+trees-on-field      365.5      351.1      1.04x      3/3   1.21 1.09
+spinner            3056.8     2943.2      1.04x      3/3   1.12 1.08
+village            2715.5     2840.3      0.96x      3/3   1.57 1.02
+trees               383.1      402.0      0.95x      3/3   1.21 1.25
+sleep               788.6      831.3      0.95x      3/3   1.07 1.20

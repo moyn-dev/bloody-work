@@ -1,0 +1,249 @@
+===== limits.txt
+== file
+Unsupported PHP syntax on line 1
+
+-- php:
+a
+== mb
+Unsupported PHP syntax on line 1
+
+-- php:
+STRASSE É3
+
+== dom
+Fatal error: Uncaught Error: Class "DOMDocument" not found in Standard input code:1
+Stack trace:
+#0 {main}
+  thrown in Standard input code on line 1
+
+-- php:
+x
+== pdo
+Fatal error: Uncaught Error: Class "PDO" not found in Standard input code:1
+Stack trace:
+#0 {main}
+  thrown in Standard input code on line 1
+
+-- php:
+2
+== hash
+Unsupported PHP syntax on line 1
+
+-- php:
+okca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bbaGk=0cc175b9c0f1b6a831c399e269772661
+== lang
+cbax1
+1r
+C::azip21st a 1
+-- php:
+cbax1
+1r
+C::azip21st a 1
+== php85
+HICannot modify private(set) property T::$n from global scope2X
+-- php:
+HICannot modify private(set) property T::$n from global scope2X
+
+===== part-closures.txt
+0 10
+
+===== part-date.txt
+2024-02-29T10:00:00+00:00 Sat, 01 Mar 2025 2 9 27 3 1031 6 26th 359 31 0
+
+===== part-enum.txt
+Hearts none Spades yes
+
+===== part-errors.txt
+fin
+page not found 404 DivisionByZeroError: Division by zero line 3
+
+===== part-fmt.txt
+03.14|ab    |******42|1010|FF|1.234568e+4|0.3
+float(0.30000000000000004)
+float(1.0E+100)
+int(12)
+bool(true)
+int(0)
+float(9.223372036854776E+18)
+
+===== part-gen.txt
+1got hi
+234
+
+===== part-json.txt
+["\u00e9",1,0.1,null,{"x":"a\/b\"<"},[],{},"\ud83d\ude00"]
+[
+    1.0,
+    "é/"
+]
+array(2) {
+  ["a"]=>
+  array(3) {
+    [0]=>
+    int(1)
+    [1]=>
+    float(2.5)
+    [2]=>
+    array(1) {
+      ["b"]=>
+      NULL
+    }
+  }
+  ["n"]=>
+  float(1.2345678901234567E+19)
+}
+JsonException Syntax error 4
+
+===== part-misc.txt
+dflt -1 ..1,234,567.89 Hello Big World The quick
+brown fox
+Warning: Undefined variable $nope in Standard input code on line 3
+
+===== part-preg.txt
+2026-12-26|WARN|slow
+2026-12-26|ERROR|crash
+SMITH, John LOVELACE, Ada a|b|c|d
+
+===== part-sort.txt
+ada,bo,cy {"c":1,"b":2,"a":10}{"a":10,"b":2,"c":1}array(7) {
+  [0]=>
+  NULL
+  [1]=>
+  float(1.5)
+  [2]=>
+  int(9)
+  [3]=>
+  string(2) "10"
+  [4]=>
+  string(2) "9a"
+  [5]=>
+  string(1) "x"
+  [6]=>
+  bool(true)
+}
+
+===== t.ref.txt
+0 10
+2026-12-26|WARN|slow
+2026-12-26|ERROR|crash
+SMITH, John LOVELACE, Ada a|b|c|d
+2024-02-29T10:00:00+00:00 Sat, 01 Mar 2025 2 9 27 3 1031 6 26th 359 31 0
+ada,bo,cy {"c":1,"b":2,"a":10}{"a":10,"b":2,"c":1}array(7) {
+  [0]=>
+  NULL
+  [1]=>
+  float(1.5)
+  [2]=>
+  int(9)
+  [3]=>
+  string(2) "10"
+  [4]=>
+  string(2) "9a"
+  [5]=>
+  string(1) "x"
+  [6]=>
+  bool(true)
+}
+["\u00e9",1,0.1,null,{"x":"a\/b\"<"},[],{},"\ud83d\ude00"]
+[
+    1.0,
+    "é/"
+]
+array(2) {
+  ["a"]=>
+  array(3) {
+    [0]=>
+    int(1)
+    [1]=>
+    float(2.5)
+    [2]=>
+    array(1) {
+      ["b"]=>
+      NULL
+    }
+  }
+  ["n"]=>
+  float(1.2345678901234567E+19)
+}
+JsonException Syntax error 4
+fin
+page not found 404 DivisionByZeroError: Division by zero line 17
+{closure:Standard input code:19}(): Argument #1 ($x) must be of type int, string given
+Hearts none Spades yes
+1got hi
+234
+03.14|ab    |******42|1010|FF|1.234568e+4|0.3
+float(0.30000000000000004)
+float(1.0E+100)
+int(12)
+bool(true)
+int(0)
+float(9.223372036854776E+18)
+dflt -1 ..1,234,567.89 Hello Big World The quick
+brown fox
+
+Warning: Undefined variable $nope in Standard input code on line 25
+
+===== t.txt
+0 10
+2026-12-26|WARN|slow
+2026-12-26|ERROR|crash
+SMITH, John LOVELACE, Ada a|b|c|d
+2024-02-29T10:00:00+00:00 Sat, 01 Mar 2025 2 9 27 3 1031 6 26th 359 31 0
+ada,bo,cy {"c":1,"b":2,"a":10}{"a":10,"b":2,"c":1}array(7) {
+  [0]=>
+  NULL
+  [1]=>
+  float(1.5)
+  [2]=>
+  int(9)
+  [3]=>
+  string(2) "10"
+  [4]=>
+  string(2) "9a"
+  [5]=>
+  string(1) "x"
+  [6]=>
+  bool(true)
+}
+["\u00e9",1,0.1,null,{"x":"a\/b\"<"},[],{},"\ud83d\ude00"]
+[
+    1.0,
+    "é/"
+]
+array(2) {
+  ["a"]=>
+  array(3) {
+    [0]=>
+    int(1)
+    [1]=>
+    float(2.5)
+    [2]=>
+    array(1) {
+      ["b"]=>
+      NULL
+    }
+  }
+  ["n"]=>
+  float(1.2345678901234567E+19)
+}
+JsonException Syntax error 4
+fin
+page not found 404 DivisionByZeroError: Division by zero line 17
+{closure:Standard input code:19}(): Argument #1 ($x) must be of type int, string given
+Hearts none Spades yes
+1got hi
+234
+03.14|ab    |******42|1010|FF|1.234568e+4|0.3
+float(0.30000000000000004)
+float(1.0E+100)
+int(12)
+bool(true)
+int(0)
+float(9.223372036854776E+18)
+dflt -1 ..1,234,567.89 Hello Big World The quick
+brown fox
+Warning: Undefined variable $nope in Standard input code on line 25
+
+===== undefined.txt
+  "_kin_digest", referenced from:   "_kin_fnmatch", referenced from:   "_kin_html", referenced from:   "_kin_match", referenced from:   "_kin_sjis", referenced from:   "_kin_xxh128", referenced from: 

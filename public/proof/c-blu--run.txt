@@ -1,0 +1,15 @@
+7
+1	4	9
+1	Ada	36	2
+2	Bo	30	0
+3	Cy	30	0
+ 3.14|ab   |00042|ff|"a\"b"	2026	12	26
+<hello> <world>	c	xxx	6	5
+false	table: 0x20
+boom
+my/t.luau:14: attempt to index nil with 'x'
+7	hey!	OBJ
+10	11	end
+2026-12-26 13:05:09	1798290309
+0.30000000000000004	1000000000000000	1e+100	3	-4	2	1.4142135623730951	inf	true	6	-3	8
+18	sum is 18 and Ada
