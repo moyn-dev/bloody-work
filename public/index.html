@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bloody Work: what people build in Blood</title>
-<meta name="description" content="A gallery of things people build in the Blood programming language, tried by hand. Eight of them play right here.">
+<meta name="description" content="A gallery of things people build in the Blood programming language, tried by hand. Nine of them play right here.">
 <meta name="theme-color" content="#f6cf4b">
 <link rel="canonical" href="https://bloody.work/">
 <meta property="og:title" content="Bloody Work">
-<meta property="og:description" content="What people build in Blood, tried by hand. Eight pieces play right here.">
-<meta property="og:image" content="https://bloody.work/img/card.jpg">
+<meta property="og:description" content="What people build in Blood, tried by hand. Nine pieces play right here.">
+<meta property="og:image" content="https://bloody.work/img/bloody-work.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The words Bloody Work in a stream of red blood cells on yellow">
@@ -28,13 +28,14 @@
   <canvas id="stream" aria-hidden="true"></canvas>
   <h1><span>Bloody</span> <span>Work</span></h1>
   <div class="intro">
-    <p>What people build in <a href="https://blood-lang.org">Blood</a>, a brand-new programming language. We tried <span data-count="all">64</span> projects by hand. The best of them are right below.</p>
+    <p>What people build in <a href="https://blood-lang.org">Blood</a>, a brand-new programming language. We tried <span data-count="all">65</span> projects by hand. The best of them are right below.</p>
     <div class="acts">
       <button type="button" class="big" data-open="aquarium">Play the aquarium</button>
+      <button type="button" class="big line" id="tilt" hidden>Tilt to steer the blood</button>
       <a href="#all">See every project</a>
     </div>
   </div>
-  <p class="about-stream">The stream is a Blood program too. <span id="push">Push it.</span> <button type="button" id="tilt" hidden>Tilt to steer</button> <button type="button" id="hold" aria-pressed="false">Pause the stream</button></p>
+  <p class="about-stream">The stream is a Blood program too. <span id="push">Push it.</span> <button type="button" id="hold" aria-pressed="false">Pause the stream</button></p>
 </header>
 
 <main>
@@ -113,7 +114,7 @@
     <div>
       <h2>About this page</h2>
       <p>The stream at the top is <a href="stream/main.blood">352 lines of Blood</a>, tests included. It works out how a fluid would pass the letters, then moves every cell along with it. JavaScript only draws.</p>
-      <p>Each piece belongs to its author. The ones that play here carry the MIT licence, and run in a locked frame that cannot reach the internet. We are not part of the Blood project.</p>
+      <p>Each piece belongs to its author. The ones that play here carry the MIT or the Apache 2.0 licence, and run in a locked frame that cannot reach the internet. We are not part of the Blood project.</p>
       <p>If a project has no licence, we link to it but show no picture. If a piece is yours and you want it changed or gone, <a href="https://github.com/moyn-dev/bloody-work/issues">tell us</a>.</p>
     </div>
   </div>

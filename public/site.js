@@ -29,23 +29,25 @@ const calm=matchMedia("(prefers-reduced-motion: reduce)");
     if(ev.beta===null||ev.gamma===null)return;
     const b=ev.beta*Math.PI/180,g=ev.gamma*Math.PI/180,dx=Math.cos(b)*Math.sin(g),dy=-Math.sin(b);
     const a=(screen.orientation?.angle??window.orientation??0)*Math.PI/180,right=dx*Math.cos(a)-dy*Math.sin(a),down=-dy*Math.cos(a)-dx*Math.sin(a);
-    const now=ev.timeStamp,dt=Math.min((now-at)/1000,1);at=now;
-    if(rest===null){rest=down;$("push").textContent="Push it, or tilt your phone.";$("tilt").hidden=true}
+    const now=performance.now(),dt=Math.min((now-at)/1000,1);at=now;
+    if(rest===null){rest=down;$("push").textContent="Push it, or tilt your phone.";$("tilt").textContent="Tilt is on";$("tilt").disabled=true}
     if(turned!==a){turned=a;rest=down}
     rest+=(down-rest)*Math.min(dt/9,1);
     const px=v=>Math.max(-160,Math.min(160,(Math.abs(v)<.04?0:v-Math.sign(v)*.04)*260));
     want.x=px(right);want.y=px(down-rest)};
   const shake=ev=>{const a=ev.acceleration;if(!a||a.x===null)return;const hit=Math.hypot(a.x,a.y,a.z);if(hit>11)stir=Math.max(stir,Math.min(1,(hit-7)/18))};
   const settle=dt=>{const k=Math.min(dt*6,1);pull.x+=(want.x-pull.x)*k;pull.y+=(want.y-pull.y)*k;stir=stir<.02?0:stir*Math.exp(-dt*3.5)};
-  const feel=()=>{addEventListener("deviceorientation",lean);addEventListener("devicemotion",shake)};
+  const feel=()=>{for(const [k,f] of [["deviceorientation",lean],["devicemotion",shake]]){removeEventListener(k,f);addEventListener(k,f)}};
   if(matchMedia("(pointer:coarse)").matches&&window.DeviceOrientationEvent){
     // Most phones share their motion at once. Where none arrives, as on an iPhone, it takes a tap and a yes.
     feel();
-    const asks=[window.DeviceOrientationEvent,window.DeviceMotionEvent].filter(x=>x?.requestPermission);
-    if(asks.length){const b=$("tilt");setTimeout(()=>b.hidden=rest!==null,1200);b.onclick=async()=>{
-      let ok=false;try{ok=(await Promise.all(asks.map(x=>x.requestPermission()))).every(x=>x==="granted")}catch(err){console.warn("No motion:",err)}
-      b.hidden=true;if(!ok){$("push").textContent="Push it. Your phone did not share its motion.";return}
-      if(paused)hold.click()}}
+    const b=$("tilt"),ask=async x=>!x?.requestPermission||await x.requestPermission()==="granted";
+    if(window.DeviceOrientationEvent.requestPermission){if(/^Apple/.test(navigator.vendor))b.hidden=false;else setTimeout(()=>b.hidden=rest!==null,1000)}
+    b.onclick=async()=>{
+      let ok=false;try{ok=await ask(window.DeviceOrientationEvent)&&await ask(window.DeviceMotionEvent)}catch(err){console.warn("No motion:",err)}
+      if(!ok){b.hidden=true;$("push").textContent="Push it. Your phone said no to motion; close this tab and open the page again to be asked once more.";return}
+      feel();if(paused)hold.click();b.textContent="Now tilt your phone";
+      setTimeout(()=>{if(rest===null){b.hidden=true;$("push").textContent="Push it. Your phone said yes to motion but sends none."}},3000)};
   }
 
   function setup(){
@@ -86,8 +88,11 @@ const calm=matchMedia("(prefers-reduced-motion: reduce)");
   new IntersectionObserver(([x])=>{seen=x.isIntersecting;run()}).observe(canvas);
   document.addEventListener("visibilitychange",run);
   let was=head.clientWidth,later;
-  addEventListener("resize",()=>{if(head.clientWidth===was)return;clearTimeout(later);later=setTimeout(()=>{was=head.clientWidth;setup();run()},160)});
+  const again=wait=>{clearTimeout(later);later=setTimeout(()=>{was=head.clientWidth;setup();run()},wait)};
+  addEventListener("resize",()=>{if(head.clientWidth!==was)again(160)});
   setup();run();
+  // The title moves when the text below grows, or when Safari settles its bars after loading. The stream goes with it.
+  let foot=title.offsetTop;const follow=new ResizeObserver(()=>{if(Math.abs(title.offsetTop-foot)>1){foot=title.offsetTop;again(60)}});follow.observe(head);follow.observe(head.querySelector(".intro"));
 })();
 
 /* The wall: rows of one height, so no picture is cropped to fit. */
@@ -129,7 +134,7 @@ function show(id){
   const p=PIECES.find(x=>x.id===id);if(!p)return;open=p;clearTimeout(timer);viewer.classList.toggle("game",p.kind==="play");tuck(false);
   stage.className="v-stage";stage.replaceChildren();
   if(p.kind==="play"){
-    const f=el("iframe",{title:p.name,src:`play/${p.id}/index.html`,allow:"fullscreen; autoplay; gamepad"});f.setAttribute("sandbox","allow-scripts allow-pointer-lock");
+    const f=el("iframe",{title:p.name,src:`play/${p.id}/index.html${p.start||""}`,allow:"fullscreen; autoplay; gamepad"});f.setAttribute("sandbox","allow-scripts allow-pointer-lock");
     f.onload=()=>{timer=setTimeout(()=>{stage.classList.add("ready");f.focus();tuck(true)},p.slow?24000:1600)};
     stage.append(el("img",{className:"poster",src:"img/"+p.img,alt:""}),f,el("p",{className:"wait",textContent:p.slow?"Growing. The first time, this one takes about half a minute.":`Starting ${p.name}…`}));
   }else if(p.video){stage.append(el("video",{src:"img/"+p.video,poster:"img/"+p.img,controls:true,loop:true,muted:true,playsInline:true,autoplay:!calm.matches}))}
@@ -137,7 +142,7 @@ function show(id){
   $("v-name").textContent=p.name;$("v-text").textContent=p.line;$("v-how").textContent=(matchMedia("(pointer:coarse)").matches&&p.touch)||p.how||"";$("v-how").hidden=!p.how;$("v-did").textContent=p.did;
   const links=[el("a",{href:gh(p.repo),textContent:p.kind==="away"?`Get it from ${p.by} on GitHub`:p.by==="moyn-dev"?"See the code":`See the code by ${p.by}`})];
   if(p.more)links.unshift(...p.more.map(([textContent,href])=>el("a",{href,textContent})));
-  if(p.kind==="play")links.push(el("a",{href:`play/${p.id}/LICENSE`,textContent:"MIT licence"}));
+  if(p.kind==="play")links.push(el("a",{href:`play/${p.id}/LICENSE`,textContent:(p.licence||"MIT")+" licence"}));
   $("v-links").replaceChildren(...links);
   $("v-full").hidden=p.kind==="away"||!document.fullscreenEnabled;
   if(!viewer.open)viewer.showModal();

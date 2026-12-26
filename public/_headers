@@ -7,6 +7,8 @@
   Content-Security-Policy: sandbox allow-scripts allow-pointer-lock; frame-ancestors 'self'
 /play/:piece/LICENSE
   Content-Type: text/plain; charset=utf-8
+/play/:piece/NOTICE.txt
+  Content-Type: text/plain; charset=utf-8
 /play/:piece/THIRD-PARTY-NOTICES.md
   Content-Type: text/plain; charset=utf-8
 /stream/main.blood

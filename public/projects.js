@@ -43,6 +43,7 @@ const PROJECTS=[
 {"repo": "regueiroangel/arteria", "stars": 6, "group": "Pictures", "result": "Works", "text": "Film from a JSON file.", "name": "arteria", "logs": ["arteria--run.txt"]},
 {"repo": "bikinmotion/bloodmotion", "stars": 69, "group": "Pictures", "result": "Works", "text": "Film from HTML and CSS, 0.975 like Chrome, not the claimed 0.99. Needs ffmpeg.", "name": "bloodmotion", "logs": ["bloodmotion--run.txt"]},
 {"repo": "OneNoted/blood-rivet", "stars": 1, "group": "Pictures", "result": "Works", "text": "CAD as code. Volume and mesh checked with our own reader.", "name": "rivet", "logs": ["rivet--run.txt"]},
+{"repo": "Porabuild/BloodHeroUI", "stars": 17, "group": "Tools", "result": "Works", "text": "69 controls for apps on the desktop and the web. Builds from source, and all 85 tests pass.", "name": "BloodHeroUI", "logs": ["bloodheroui--run.txt"]},
 {"repo": "orhun/batatui", "stars": 93, "group": "Pictures", "result": "Works", "text": "Terminal screens with charts, tables and gauges.", "name": "batatui", "logs": ["batatui--main.blood.txt", "batatui--run.txt"]},
 {"repo": "fcaravaca/hemocharts", "stars": 5, "group": "Pictures", "result": "Works", "text": "Draws charts, but a line can cover the labels.", "name": "hemocharts", "logs": ["hemocharts--main.blood.txt", "hemocharts--run.txt"]},
 {"repo": "Kyza/blxl", "stars": 4, "group": "Pictures", "result": "Works", "text": "JPEG XL without loss: read back by libjxl, 0 pixels differ.", "name": "blxl", "logs": ["blxl--run.txt"]},

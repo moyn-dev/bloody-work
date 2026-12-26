@@ -1,0 +1,17 @@
+# BloodHeroUI v0.1.2, commit 0dd182e, Blood 0.0.23, macOS on Apple silicon, 26 December 2026
+$ blood check gallery
+ok: check
+$ blood test
+ok listed=0 picked=85 executed=85 passed=85 failed=0 skipped=0 refused=0
+$ blood build gallery --emit cdylib --target wasm32-unknown-unknown -o surface.wasm
+ok: built gallery -> surface.wasm
+
+# The author's own web build, whose SHA-256 matches the release, against the author's check:
+$ node scripts/check_wasm.mjs
+Text packing verified at 1×, 2× and 3×. Largest used region 4190967 pixels
+Wasm: 1729288 bytes, zero imports, 364 frames, 2534 controls, 6700 text runs, 8650752 bytes of linear memory
+Field values survive invalid state, focus, IME edits and editable picker expansion
+245 Lucide symbols verified through the live icon browser
+85 live state changes and resets passed
+Seven presets × two appearances, Blood Red startup, linear channels and sparse native ThemeDocument exports passed
+Pointer, focus, arrows, theme, state, multiline edit and stale revision guards passed

@@ -43,6 +43,6 @@ Then put the result into `stream.wasm`, and as base64 into `stream.js`.
 
 Our own code is under the [MIT licence](LICENSE): the page, the bloodstream and the setup.
 
-It does not cover other people's work. Every piece belongs to its author and keeps its own licence. The ones in `public/play/` are MIT, each with its licence beside it. The pictures and films in `public/img/` show the projects as they ran on our Mac. The fonts are under the SIL Open Font License, see `public/fonts/`. We are not part of the Blood project.
+It does not cover other people's work. Every piece belongs to its author and keeps its own licence. The ones in `public/play/` are MIT, or Apache 2.0 for BloodHeroUI, each with its licence beside it. The pictures and films in `public/img/` show the projects as they ran on our Mac. The fonts are under the SIL Open Font License, see `public/fonts/`. We are not part of the Blood project.
 
 If a piece is yours and you want it changed or gone, open an issue.
