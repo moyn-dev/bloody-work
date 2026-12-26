@@ -1,0 +1,9 @@
+# Barkdown 0.1.0 (commit 4c3fd5c), built from source with Blood 0.0.20 on an Apple M-chip Mac, in a sandbox without internet
+ok: built barkdown.app.main -> Barkdown
+build 0
+
+# blood test
+ok listed=0 picked=332 executed=332 passed=332 failed=0 skipped=0 refused=0
+test 0
+
+# The picture is its real window with a note of ours. For it we added a few lines that let the app photograph itself.
