@@ -1,0 +1,13 @@
+# BloodQL (commit fcce293), built from source with Blood 0.0.19 on an Apple M3 Pro, in a sandbox without internet
+18 MB program
+
+# blood test, the author's own list
+picked=237 passed=237 failed=0
+The tests write to /tmp, which our sandbox closes off: 46 failed at first. We pointed them to another folder, and all passed.
+
+# bloodql mcp, with a SQLite file of ours that lists the projects on bloody.work
+tools/list    -> 67 tools
+list_tables   -> projects, table
+run_query     -> counted our projects by result
+render_board  -> "6 tiles. No mistakes." and the picture on this site
+We did not open its window, try PostgreSQL, or compare its speed with other programs.
