@@ -97,6 +97,10 @@ if(matchMedia("(pointer:coarse)").matches)for(const p of PIECES)if(p.keys)p.kind
   let foot=title.offsetTop;const follow=new ResizeObserver(()=>{if(Math.abs(title.offsetTop-foot)>1){foot=title.offsetTop;again(60)}});follow.observe(head);follow.observe(head.querySelector(".intro"));
 })();
 
+/* The news between the stream and the work. The full list is at /news (pages.mjs). */
+$("fresh").append(...NEWS.filter(n=>n.to&&!n.fix&&PIECES.some(p=>p.id===n.to)).slice(0,3).map(n=>{
+  const a=el("a",{href:"/"+n.to},el("img",{src:"img/"+PIECES.find(p=>p.id===n.to).img,alt:"",decoding:"async"}),el("span",{textContent:n.name}));a.dataset.open=n.to;return el("li",{},a)}));
+
 /* The wall: rows of one height, so no picture is cropped to fit. */
 const VERBS={play:"Play",film:"Watch",still:"Look",away:"See",drawn:"Illustration"};
 // What the row above the wall offers. The last ones have no pictures, so they lead to the full list.
@@ -202,7 +206,7 @@ addEventListener("popstate",()=>{
   if(wanted){const id=wanted;wanted=null;show(id)}
   else if(inPiece())show(location.pathname.slice(1));
   else{leave();document.title=titleHere()}});
-document.addEventListener("click",ev=>{const b=ev.target.closest("[data-open]");if(b)show(b.dataset.open)});
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-open]");if(!b||(b.href&&(ev.metaKey||ev.ctrlKey||ev.shiftKey)))return;if(b.href)ev.preventDefault();show(b.dataset.open)});
 // Links once had the form /#name. They still open.
 const byName=id=>{if(PIECES.some(p=>p.id===id))show(id)};
 addEventListener("hashchange",()=>byName(location.hash.slice(1)));byName(location.hash.slice(1)||location.pathname.slice(1));

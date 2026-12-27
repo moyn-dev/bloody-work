@@ -228,3 +228,44 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,25vw,4
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* An illustration does not pass for the real thing: its tab is white. */
 .pic .verb.drawn,.piece:hover .verb.drawn,.piece:focus-visible .verb.drawn{background:#fff;color:#4d0716}
+
+/* The thin pale layer of a blood sample, between the plasma and the rest: the news. */
+.fresh{background:var(--pale);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px clamp(20px,3vw,48px);padding:18px var(--side)}
+.fresh h2{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.01em}
+.fresh ul{list-style:none;padding:0;display:flex;gap:clamp(20px,3vw,48px);min-height:56px}
+.fresh li{flex:1;min-width:0}
+.fresh li a{display:flex;align-items:center;gap:14px;line-height:1.3;font-weight:500;text-decoration:none}
+.fresh li a:hover span,.news h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fresh img{width:84px;height:56px;object-fit:cover;flex:none;background:var(--deep)}
+.fresh .all{font-weight:700;padding:10px 0}
+@media (max-width:1100px){.fresh li:nth-child(3){display:none}}
+@media (max-width:760px){.fresh{grid-template-columns:1fr auto;gap:6px 20px;padding-block:12px 18px}.fresh ul{grid-row:2;grid-column:1/-1}.fresh li:nth-child(2){display:none}}
+
+/* The news page */
+.news{background:#fff}
+.news header{background:var(--pale);padding:clamp(22px,3vw,40px) var(--side) clamp(30px,4vw,56px)}
+.news .home{font:400 26px/1 Bagel,sans-serif;text-decoration:none}
+.news h1{font-size:clamp(60px,11vw,170px);line-height:.9;margin:clamp(34px,6vw,90px) 0 0 -.03em}
+.news header div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px;margin-top:22px}
+.news header p{max-width:34em;font-size:clamp(18px,1.6vw,22px);line-height:1.4}
+.news header div a{font-weight:700}
+.day{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,4fr);gap:24px clamp(24px,4vw,72px);padding:clamp(40px,5vw,76px) var(--side) 0}
+.day>h2{font-size:clamp(28px,2.7vw,42px);line-height:1;position:sticky;top:28px;align-self:start}
+.day>h2 small{display:block;font:500 17px/1.4 Schibsted,sans-serif;letter-spacing:0;color:#7a5a60;margin-top:8px}
+.items{display:grid;gap:clamp(34px,3.6vw,54px)}
+.items article{scroll-margin-top:28px}
+.items h3{font:400 clamp(24px,2.1vw,33px)/1.12 Bagel,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.items h3 a{text-decoration:none}
+.items p{margin-top:6px;max-width:36em;color:#5d3a41}
+.items img{display:block;width:100%;object-fit:cover;background:var(--deep)}
+.large{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,2.4vw,36px);align-items:end}
+.large img{aspect-ratio:5/3}
+.small{display:grid;grid-template-columns:clamp(96px,12vw,170px) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:center}
+.small img{aspect-ratio:3/2}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1vw,14px);margin-top:16px}
+.strip img{aspect-ratio:1}
+.fix{background:var(--vein);color:#fff;padding:clamp(22px,2.6vw,38px)}
+.items .fix p{color:var(--pale)}
+.fix :focus-visible{outline-color:var(--plasma)}
+.end{padding:clamp(56px,7vw,110px) var(--side)}
+@media (max-width:760px){.day{grid-template-columns:1fr}.day>h2{position:static}.large{grid-template-columns:1fr}.strip{grid-template-columns:repeat(3,1fr)}}

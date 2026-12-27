@@ -6,4 +6,5 @@ node_modules/
 public/*.html
 !public/index.html
 !public/404.html
+public/feed.xml
 worker/known.js

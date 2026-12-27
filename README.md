@@ -13,6 +13,7 @@ Use the form on [the page](https://bloody.work/#submit), or open an issue here w
 | Path | What it holds |
 | --- | --- |
 | `public/pieces.js` | the gallery: one entry for each piece, in order |
+| `public/news.js` | the news, one line each: the strip on the home page, `/news` and `/feed.xml` come from it |
 | `pages.mjs` | writes a page for each entry, so `bloody.work/aquarium` has its own title and picture |
 | `public/img/share/` | the picture a shared link shows, 1200 by 630, one for each piece |
 | `share/home.html` | the picture a link to the home page shows, as a page to photograph |

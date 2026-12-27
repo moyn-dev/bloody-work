@@ -1,16 +1,16 @@
 // Writes one small page for each entry, so that every entry has an address of its own
-// and a shared link shows its own title, text and picture. Wrangler runs this before it publishes.
+// and a shared link shows its own title, text and picture. Also writes the news page and its feed. Wrangler runs this before it publishes.
 import fs from "node:fs";
 const at=f=>new URL("public/"+f,import.meta.url);
 const read=f=>fs.readFileSync(at(f),"utf8");
-const {PROJECTS,PIECES,addressOf}=new Function(read("projects.js")+read("pieces.js")+";return{PROJECTS,PIECES,addressOf}")();
+const {PROJECTS,PIECES,NEWS,addressOf}=new Function(read("projects.js")+read("pieces.js")+read("news.js")+";return{PROJECTS,PIECES,NEWS,addressOf}")();
 const home=read("index.html"),site="https://bloody.work/";
 const safe=s=>s.replaceAll("\u00ad","").replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const put=(html,from,to)=>{if(html.split(from).length!==2)throw new Error("index.html should hold this once: "+from);return html.replace(from,()=>to)};
 const tag=(html,key,value)=>{const m=html.match(new RegExp(`<meta (?:name|property)="${key}" content="[^"]*">`,"g"));if(m?.length!==1)throw new Error("index.html should hold one "+key);return put(html,m[0],m[0].replace(/content="[^"]*"/,()=>`content="${safe(value)}"`))};
 const made=new Set();
 function page(name,title,text,picture,alt){
-  if(made.has(name)||!/^[a-z0-9-]+$/.test(name)||["index","404"].includes(name)||(fs.existsSync(at(name))))throw new Error("This address is taken or not usable: "+name);
+  if(made.has(name)||!/^[a-z0-9-]+$/.test(name)||["index","404","news"].includes(name)||(fs.existsSync(at(name))))throw new Error("This address is taken or not usable: "+name);
   made.add(name);
   let h=put(home,home.match(/<title>.*<\/title>/)[0],`<title>${safe(title)}: Bloody Work</title>`);
   h=put(h,`<link rel="canonical" href="${site}">`,`<link rel="canonical" href="${site+name}">`);
@@ -24,6 +24,49 @@ for(const p of PIECES){
   page(p.id,p.name,`${p.line} ${DO[p.kind]}`,picture,p.alt);
 }
 for(const p of PROJECTS){const a=addressOf(p);if(!made.has(a))page(a,p.name,p.text)}
+
+/* The news: a page by day, and a feed. */
+{
+  const ids=new Set(),piece=id=>{const p=PIECES.find(p=>p.id===id);if(!p)throw new Error("The news shows an unknown piece: "+id);return p};
+  let before=Infinity;
+  for(const n of NEWS){
+    const t=Date.parse(n.at);
+    if(!/^[a-z0-9-]+$/.test(n.id)||ids.has(n.id))throw new Error("This news needs an id of its own: "+n.id);
+    if(!(t<=before))throw new Error("The news is not in order, or has no date: "+n.id);
+    if(n.to&&!made.has(n.to))throw new Error("The news leads to an unknown page: "+n.to);
+    ids.add(n.id);before=t}
+  const pictures=n=>(n.show??(n.to&&PIECES.some(p=>p.id===n.to)?[n.to]:[])).map(piece);
+  const img=(p,lazy)=>`<img src="img/${p.img}" alt="${safe(p.alt)}"${lazy?' loading="lazy"':""} decoding="async">`;
+  const item=(n,i)=>{
+    const pics=n.fix?[]:pictures(n),words=`<h3>${n.to?`<a href="/${n.to}">${safe(n.name)}</a>`:safe(n.name)}</h3><p>${safe(n.text)}</p>`;
+    const kind=n.fix?"fix":pics.length>1?"many":!pics.length?"plain":n.big?"large":"small";
+    if(kind==="many")return `<article class="${kind}" id="${n.id}">${words}<div class="strip">${pics.map(p=>`<a href="/${p.id}" aria-label="${safe(p.name)}">${img(p,i>1)}</a>`).join("")}</div></article>`;
+    return `<article class="${kind}" id="${n.id}">${pics.length?img(pics[0],i>1):""}<div>${words}</div></article>`};
+  const day=n=>n.at.slice(0,10),days=[...new Set(NEWS.map(day))];
+  const say=(d,o)=>new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",...o}).format(new Date(d));
+  const text="What came in, what we tried again, and what we got wrong.";
+  let h=home.slice(0,home.indexOf("<body>"));
+  h=put(h,h.match(/<title>.*<\/title>/)[0],"<title>Fresh blood: news from Bloody Work</title>");
+  h=put(h,`<link rel="canonical" href="${site}">`,`<link rel="canonical" href="${site}news">`);
+  for(const [k,v] of [["description",text],["theme-color","#f3c9c4"],["og:title","Fresh blood: news from Bloody Work"],["og:description",text],["og:url",site+"news"]])h=tag(h,k,v);
+  fs.writeFileSync(at("news.html"),h+`<body class="news">
+<header><a class="home" href="/">Bloody Work</a><h1>Fresh blood</h1><div><p>${text}</p><a href="/feed.xml">Follow by RSS</a></div></header>
+<main>
+${days.map(d=>`<section class="day"><h2><time datetime="${d}">${say(d,{day:"numeric",month:"long"})}</time> <small>${say(d,{weekday:"long"})}</small></h2><div class="items">
+${NEWS.map((n,i)=>day(n)===d?item(n,i)+"\n":"").join("")}</div></section>`).join("\n")}
+<p class="end">Built something in Blood? <a href="/#submit">Submit it</a>, and it turns up here.</p>
+</main>
+</body>
+</html>
+`);
+  made.add("news");
+  const link=n=>`${site}news#${n.id}`;
+  fs.writeFileSync(at("feed.xml"),`<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Bloody Work: fresh blood</title><link>${site}news</link><description>${text}</description><language>en</language><lastBuildDate>${new Date(NEWS[0].at).toUTCString()}</lastBuildDate><atom:link href="${site}feed.xml" rel="self" type="application/rss+xml"/>
+${NEWS.slice(0,40).map(n=>{const p=pictures(n)[0];return `<item><title>${safe(n.name)}</title><link>${link(n)}</link><guid>${link(n)}</guid><pubDate>${new Date(n.at).toUTCString()}</pubDate><description>${safe(`${p&&!n.fix?`<p><img src="${site}img/${p.img}" alt="${safe(p.alt)}"></p>`:""}<p>${safe(n.text)}${n.to?` <a href="${site+n.to}">See it</a>`:""}</p>`)}</description></item>`}).join("\n")}
+</channel></rss>
+`);
+}
 for(const f of fs.readdirSync(at(".")))if(f.endsWith(".html")&&!["index.html","404.html"].includes(f)&&!made.has(f.slice(0,-5)))fs.unlinkSync(at(f));
 // The votes count only for these names.
 fs.writeFileSync(new URL("worker/known.js",import.meta.url),"export default "+JSON.stringify(PIECES.map(p=>p.id+"\n").join(""))+";\n");
