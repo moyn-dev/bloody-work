@@ -1,0 +1,7 @@
+# blood-aws 1.3.0 (commit 37b950a), with Blood 0.0.25 on an Apple M3 Pro, in a sandbox without internet
+$ blood test
+listed=0 picked=1427 executed=749 passed=1306 failed=1 skipped=0 refused=120 cached=558
+refused: 120 tests that need Amazon's own C library, which we did not install
+failed: the scratch directory of a build is made for this user alone (it writes to /tmp, which our sandbox forbids)
+
+No call to Amazon was made.

@@ -1,4 +1,4 @@
-// Every project we tried. Results as of 26 December 2026.
+// Every project we tried. Results as of 28 December 2026.
 // `added` is the day an entry came in. It counts as new for two weeks; the first entries have no date.
 const isNew=x=>!!x.added&&Date.now()-Date.parse(x.added)<14*864e5;
 const PROJECTS=[
@@ -97,6 +97,15 @@ const PROJECTS=[
 {"repo": "raythurman2386/dropet", "added": "2026-12-27", "stars": 1, "group": "Games and toys", "result": "Works", "text": "A small pet for the browser, the terminal and the desktop. All 39 tests pass; only the browser one tried.", "name": "Dropet", "logs": ["dropet--run.txt"]},
 {"repo": "escherize/heckswarm", "added": "2026-12-27", "stars": 0, "group": "Games and toys", "result": "Opened", "text": "A shooter with up to 160,000 demons. 60 frames a second with 18,000 here. No licence.", "name": "Heckswarm", "logs": []},
 {"repo": "jan-bures/chimebound-blood", "added": "2026-12-27", "stars": 0, "group": "Games and toys", "result": "Opened", "text": "A puzzle where you draw loops that play music. Saw the first level. No licence.", "name": "Chimebound", "logs": []},
+{"repo": "rtzll/bloodman", "added": "2026-12-28", "stars": 3, "group": "Games and toys", "result": "Works", "text": "A one-hit arcade duel in the spirit of Bomberman, against the computer or a friend. All 66 tests pass, and it plays well on a phone.", "name": "Bloodman", "logs": ["bloodman--run.txt"]},
+{"repo": "Ash20pk/pulse-blood", "added": "2026-12-28", "stars": 2, "group": "Pictures", "result": "Works", "text": "A kit of 219 animated parts for apps: buttons, charts, inputs, chat. Its 25 tests pass, and the four pages we asked for drew at once.", "name": "Pulse UI", "logs": ["pulse-ui--run.txt"]},
+{"repo": "bloodgres/bloodgres", "added": "2026-12-28", "stars": 1, "group": "Data", "result": "Works", "text": "A database that speaks PostgreSQL's language and runs inside your program or a web page. All 522 tests pass, and so do 45 of its WebAssembly module. Our own queries came out right.", "name": "Bloodgres", "logs": ["bloodgres--run.txt"]},
+{"repo": "consolelabs/hemorrhage", "added": "2026-12-28", "stars": 4, "group": "Tools", "result": "Works", "text": "Finds the caches and old builds that fill a Mac, and deletes only what you pick. Tried on a home folder we made up. One of 46 tests fails here.", "name": "Hemorrhage", "logs": ["hemorrhage--run.txt"]},
+{"repo": "anomalyco/blood-web", "added": "2026-12-28", "stars": 58, "group": "Servers", "result": "Works", "text": "A web framework from the makers of Blood: plain pages without any JavaScript, and live parts in Blood. Its example site builds and 59 tests pass. Its README says not to rely on it yet.", "name": "blood-web", "logs": ["blood-web--run.txt"]},
+{"repo": "alexeira/bloodcast", "added": "2026-12-28", "stars": 13, "group": "Tools", "result": "Partly", "text": "A screen recorder that zooms in on your clicks. It builds, and 566 of 567 tests pass. We did not record a screen with it.", "name": "Bloodcast", "logs": ["bloodcast--run.txt"]},
+{"repo": "guizmaii-opensource/blood-aws", "added": "2026-12-28", "stars": 14, "group": "Servers", "result": "Partly", "text": "A client for every service of Amazon's cloud, and a way to run Blood on Lambda. 1,306 of 1,427 tests pass; 120 need a library from Amazon that we did not install. No call to Amazon made.", "name": "blood-aws", "logs": ["blood-aws--run.txt"]},
+{"repo": "Deepam02/bloodvm", "added": "2026-12-28", "stars": 20, "group": "Servers", "result": "Partly", "text": "Runs small virtual machines, with the same commands as Firecracker. It builds, and 277 of 280 tests pass. We did not start a machine with it.", "name": "BloodVM", "logs": ["bloodvm--run.txt"]},
+{"repo": "arhen/pi-blood", "added": "2026-12-28", "stars": 44, "group": "Agents", "result": "Partly", "text": "The coding agent Pi, moved to Blood as one 15 MB program. It builds and starts. Its tests did not finish in our ten minutes, and we did not sign in to a model.", "name": "pi-blood", "logs": ["pi-blood--run.txt"]},
 ];
 
 // The address of a project: bloody.work/NAME. A project with one piece in the gallery shares the address of that piece.

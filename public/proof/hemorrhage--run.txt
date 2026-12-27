@@ -1,0 +1,15 @@
+# Hemorrhage (commit dde885f), built from source with Blood 0.0.22 on an Apple M3 Pro, in a sandbox without internet
+ok: built hemorrhage.main -> hemorrhage
+
+$ blood test
+listed=0 picked=46 executed=46 passed=45 failed=1 skipped=0 refused=0
+The one that fails is: that brew drops come back, and only those
+
+$ tests/safety.py    52 checks pass, 2 fail
+FAIL  clean finds only caches  
+FAIL  clean leaves everything else  {'home/Library/Caches/Player', 'home/Library/Caches/Player/c'}
+Our sandbox forbids ps, so it could not see which programs run. It left the cache of 'Player' alone: it deleted less than expected, not more.
+
+$ hemorrhage clean --dry-run    (a home folder we made up)
+  your Mac can lose 225.4MB
+  nothing was deleted.

@@ -1,0 +1,11 @@
+# blood-web (commit 328759d), built from source with Blood 0.0.23 on an Apple M3 Pro, in a sandbox without internet
+$ blood test --engine native
+listed=0 picked=59 executed=59 passed=59 failed=0 skipped=0 refused=0
+
+$ landing-build
+  /                  tier=1 (ops)     html=6847B  js=27750B  islands=0
+  /demo              tier=2 (wasm)    html=4301B  js=27750B  islands=2
+  /privacy           tier=0 (static)  html=2847B  js=0B  islands=0
+  /404.html          tier=0 (static)  html=2622B  js=0B  islands=0
+
+Its browser tests were not run.

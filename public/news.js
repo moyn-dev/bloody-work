@@ -3,6 +3,15 @@
 // show: the pieces whose pictures it shows; without it, the picture of `to`. Two or more become a row of small ones.
 // big: a big picture. fix: something we got wrong, in a dark box. The home page shows the first three that have a `to`.
 const NEWS=[
+{id:"bloodman",at:"2026-12-28T00:45+01:00",to:"bloodman",big:true,name:"Bloodman: a duel with drops",text:"One hit ends it, against the computer or a friend. The computer beat us in the first round."},
+{id:"pulse-ui",at:"2026-12-28T00:45+01:00",to:"pulse-ui",name:"Pulse UI has 219 parts that move",text:"Buttons, charts, inputs and chat for apps in Blood. It drew four of its pages for us."},
+{id:"bloodgres",at:"2026-12-28T00:45+01:00",to:"bloodgres",name:"Bloodgres puts PostgreSQL in a web page",text:"Written from scratch in Blood. All 522 tests pass, and our own queries came out right."},
+{id:"hemorrhage",at:"2026-12-28T00:45+01:00",to:"hemorrhage",name:"Hemorrhage cleans a full Mac",text:"It shows what can go and deletes only what you pick. We tried it on a home folder we made up."},
+{id:"blood-web",at:"2026-12-28T00:45+01:00",to:"blood-web",name:"The makers of Blood have a web framework",text:"blood-web makes plain pages without JavaScript, and live parts in Blood. It is two days old and says not to rely on it."},
+{id:"bloodcast",at:"2026-12-28T00:45+01:00",to:"bloodcast",name:"Bloodcast films your screen",text:"It zooms in on every click. It builds and passes 566 of 567 tests; we did not record with it."},
+{id:"pi-blood",at:"2026-12-28T00:45+01:00",to:"pi-blood",name:"pi-blood brings the coding agent Pi to Blood",text:"One 15 MB program. It builds and starts here; we did not sign in to a model."},
+{id:"blood-aws",at:"2026-12-28T00:45+01:00",to:"blood-aws",name:"blood-aws talks to Amazon’s cloud",text:"A client for every service. 1,306 tests pass here, and we made no call to Amazon."},
+{id:"bloodvm",at:"2026-12-28T00:45+01:00",to:"bloodvm",name:"BloodVM runs small machines",text:"It takes the same commands as Firecracker. It builds here; we did not start a machine."},
 {id:"bloodify",at:"2026-12-27T22:45+01:00",to:"bloodify",big:true,name:"Bloodify, a Spotify player in 6.4 MB",text:"It drew this screen for us, with a made-up library. We did not sign in or play a song."},
 {id:"bgit",at:"2026-12-27T22:45+01:00",to:"bgit",name:"bgit reads your history on every core",text:"The same output as git on 13,529 commits, up to 6.3 times faster. We killed it 80 times, and it lost nothing."},
 {id:"artery",at:"2026-12-27T22:45+01:00",to:"artery",name:"Artery puts Blood on Cloudflare",text:"A framework for Workers. It refused all 46 of the broken examples it should refuse."},

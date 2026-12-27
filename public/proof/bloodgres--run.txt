@@ -1,0 +1,18 @@
+# Bloodgres 0.5.0 (commit e52658a), built from source with Blood 0.0.23 on an Apple M3 Pro, in a sandbox without internet
+$ blood test
+ok listed=0 picked=522 executed=522 passed=522 failed=0 skipped=0 refused=0
+
+# As WebAssembly, in Node: the project's own JavaScript tests
+ℹ tests 45
+ℹ pass 45
+ℹ fail 0
+
+# Our own queries
+open 19.0 ms
+select item, price*2 as two from shop order by price desc -> [{"item":"cake","two":"8.50"},{"item":"tea","two":"7.00"}]
+select item, rank() over (order by price) r from shop where tags->>'hot'='true' -> [{"item":"tea","r":1}]
+with recursive n(i) as (select 1 union all select i+1 from n where i<100) select sum(i) from n -> [{"sum":5050}]
+select version() -> [{"version":"PostgreSQL 16.0 (Bloodgres 0.5.0)"}]
+branch 0 original 2
+refused 23502 null value in column 'item' violates not-null constraint
+saved and reopened 2

@@ -1,0 +1,8 @@
+# pi-blood 0.1.5-alpha (commit 4ba0370), built from source with Blood 0.0.23 on an Apple M3 Pro, in a sandbox without internet
+ok: built pi.main -> pi-blood
+
+$ pi-blood --version
+0.1.5-alpha
+
+Its tests did not finish within ten minutes in our sandbox, so we have no result for them.
+We did not sign in to a model.

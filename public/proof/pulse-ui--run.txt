@@ -1,0 +1,7 @@
+# Pulse (commit bf92a20), built from source with Blood 0.0.24 on an Apple M3 Pro, in a sandbox without internet
+ok: built pulse.gallery.main -> gal
+
+$ blood test --release
+ok listed=0 picked=25 executed=25 passed=25 failed=0 skipped=0 refused=0
+
+$ gallery shot charts 2.5 --headless-render shot-charts.png    (also chat, media, buttons: all four drew)

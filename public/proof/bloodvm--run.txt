@@ -1,0 +1,8 @@
+# BloodVM 0.1.0 (commit da15244), built from source with Blood 0.0.23 on an Apple M3 Pro, in a sandbox without internet
+ok: built bloodvm.main -> bloodvm-bin
+
+$ blood test
+listed=0 picked=280 executed=280 passed=277 failed=3 skipped=0 refused=0
+The three that fail look for holes in files, on our disk in our sandbox.
+
+We did not start a machine with it.

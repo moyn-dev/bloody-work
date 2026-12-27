@@ -1,0 +1,10 @@
+# Bloodcast 0.6 (commit 8c8673e), built from source with Blood 0.0.25 on an Apple M3 Pro, in a sandbox without internet
+ok: built bloodcast.main -> bloodcast-bin
+
+$ blood test
+listed=0 picked=567 executed=547 passed=566 failed=1 skipped=0 refused=0 cached=20
+
+$ bloodcast list-recordings
+{"recordings":[],"in_all":0}
+
+We did not record the screen.

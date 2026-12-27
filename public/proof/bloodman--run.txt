@@ -1,0 +1,7 @@
+# Bloodman (commit 499655a), rules built from source with Blood 0.0.25 on an Apple M3 Pro, in a sandbox without internet
+ok: built bloodman -> ours.wasm
+
+$ blood test .
+ok listed=0 picked=66 executed=66 passed=66 failed=0 skipped=0 refused=0
+
+Played in Chrome with a keyboard, and on a phone-sized screen. The site shows the author's own index.html from the same commit.
