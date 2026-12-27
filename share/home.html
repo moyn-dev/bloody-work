@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- The picture a shared link to bloody.work shows. README.md says how to turn it into public/img/home-share.jpg.
+     The title stands in the middle, so it survives apps that cut the picture to a square. -->
+<meta charset="utf-8"><title>Share picture</title>
+<style>
+@font-face{font-family:Bagel;src:url(../public/fonts/bagel.woff2)}
+@font-face{font-family:Schibsted;src:url(../public/fonts/schibsted.woff2);font-weight:400 900}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:#f6cf4b;color:#2a030b}
+i{position:absolute;width:274px;height:315px;background-size:cover}
+.a{left:0;top:0;background-image:url(../public/img/elevator-bird.jpg);background-position:43% 50%}
+.b{left:0;top:315px;background-image:url(../public/img/bloody-mary.jpg);background-size:580px;background-position:-285px -92px}
+.c{right:0;top:0;background-image:url(../public/img/bloodsweeper.jpg);background-size:930px;background-position:-655px -78px}
+.d{right:0;top:315px;background-image:url(../public/img/p-aquarium.jpg);background-size:640px;background-position:-250px -110px}
+h1{position:absolute;left:274px;width:652px;top:98px;text-align:center;font:400 203px/.85 Bagel;letter-spacing:-.035em}
+p{position:absolute;left:274px;width:652px;top:490px;text-align:center;font:700 45px/1.1 Schibsted}
+svg{position:absolute;inset:0}
+</style>
+<i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i>
+<svg viewBox="0 0 1200 630"><defs><radialGradient id="r"><stop offset="0" stop-color="#9c0a1d"/><stop offset=".34" stop-color="#a80d22"/><stop offset=".56" stop-color="#d3122a"/><stop offset=".86" stop-color="#d3122a"/><stop offset="1" stop-color="#a30b20"/></radialGradient></defs><g id="g" fill="url(#r)"></g></svg>
+<h1>Bloody<br>Work</h1><p>What people build in Blood</p>
+<script>
+// Cells drift along both seams and leave the words alone.
+document.getElementById("g").innerHTML=[[274,40,30],[318,22,20],[262,112,22],[330,70,15],[284,300,34],[250,352,20],[322,340,17],[276,470,24],[300,596,36],[352,612,20],[246,566,18],[420,30,14],
+[926,58,34],[884,26,20],[948,128,20],[930,268,24],[902,318,32],[950,342,22],[868,350,14],[924,452,20],[934,560,32],[886,600,24],[838,616,13],[790,28,16]].map(([x,y,r],i)=>`<ellipse rx="${r}" ry="${r*(i%3?.96:.74)}" transform="translate(${x} ${y}) rotate(${i*47})"/>`).join("");
+</script>
