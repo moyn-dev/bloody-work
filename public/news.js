@@ -3,6 +3,7 @@
 // show: the pieces whose pictures it shows; without it, the picture of `to`. Two or more become a row of small ones.
 // big: a big picture. fix: something we got wrong, in a dark box. The home page shows the first three that have a `to`.
 const NEWS=[
+{id:"llms",at:"2026-12-27T22:01+01:00",name:"Agents can read this site",text:"Point yours at bloody.work/llms.txt: every project, how it did, and our logs, as plain text."},
 {id:"illustrations",at:"2026-12-27T21:54+01:00",show:["dracula","llama-blood","bloodjs","thermite","blood-mail","bloody-tsc"],name:"19 projects get a picture",text:"They run in the dark: databases, servers, tools for agents. So we had them drawn."},
 {id:"bloodcount-dashboard",at:"2026-12-27T21:41+01:00",to:"bloodcount",big:true,name:"Bloodcount shows its dashboard",text:"Its author added the MIT licence six minutes after we asked. Now you can see the numbers."},
 {id:"bloodylaravel-again",at:"2026-12-27T21:27+01:00",to:"bloodylaravel",name:"BloodyLaravel, second try: it works",text:"The author read our log and fixed two things. Twenty slow requests at once now take as long as one."},

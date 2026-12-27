@@ -1,5 +1,5 @@
 // Writes one small page for each entry, so that every entry has an address of its own
-// and a shared link shows its own title, text and picture. Also writes the news page and its feed. Wrangler runs this before it publishes.
+// and a shared link shows its own title, text and picture. Also writes the news page, its feed, and llms.txt for agents. Wrangler runs this before it publishes.
 import fs from "node:fs";
 const at=f=>new URL("public/"+f,import.meta.url);
 const read=f=>fs.readFileSync(at(f),"utf8");
@@ -65,6 +65,52 @@ ${NEWS.map((n,i)=>day(n)===d?item(n,i)+"\n":"").join("")}</div></section>`).join
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Bloody Work: fresh blood</title><link>${site}news</link><description>${text}</description><language>en</language><lastBuildDate>${new Date(NEWS[0].at).toUTCString()}</lastBuildDate><atom:link href="${site}feed.xml" rel="self" type="application/rss+xml"/>
 ${NEWS.slice(0,40).map(n=>{const p=pictures(n)[0];return `<item><title>${safe(n.name)}</title><link>${link(n)}</link><guid>${link(n)}</guid><pubDate>${new Date(n.at).toUTCString()}</pubDate><description>${safe(`${p&&!n.fix?`<p><img src="${site}img/${p.img}" alt="${safe(p.alt)}"></p>`:""}<p>${safe(n.text)}${n.to?` <a href="${site+n.to}">See it</a>`:""}</p>`)}</description></item>`}).join("\n")}
 </channel></rss>
+`);
+}
+
+/* The whole site as plain text, for agents (llmstxt.org). */
+{
+  const plain=s=>s.replaceAll("\u00ad",""),count=r=>PROJECTS.filter(p=>p.result===r).length;
+  const line=p=>{
+    const mine=PIECES.filter(x=>x.repo===p.repo),logs=p.logs.map(f=>`[${f.split("--")[1].replace(/\.txt$/,"")}](${site}proof/${f})`);
+    return `- [${plain(p.name)}](${site+addressOf(p)}): ${p.result}. ${plain(p.text)} Code: https://github.com/${p.repo}${mine.some(x=>x.kind==="play")?" Plays in the browser.":""}${logs.length?` Logs: ${logs.join(", ")}`:""}`};
+  fs.writeFileSync(at("llms.txt"),`# Bloody Work
+
+> A gallery of what people build in Blood, a new programming language (https://blood-lang.org). We tried ${PROJECTS.length} projects by hand and wrote down what happened, good or bad. We are not part of the Blood project.
+
+What the results mean:
+
+- Works (${count("Works")}): we ran it and it did its job, within the limits each entry names.
+- Partly (${count("Partly")}): some of it worked. The entry says what did not.
+- Opened (${count("Opened")}): we ran the author's own build in a browser and built nothing.
+- Untried (${count("Untried")}): it builds, but we could not try it in our sandbox.
+- Does not build (${count("Does not build")}): it did not build on our Mac.
+
+Before you rely on a project: Blood changes quickly, and each project needs its own version of the compiler, so check its README. Our results hold for the day we tried it. Read its licence too, as some projects have none.
+
+## News
+
+${NEWS.slice(0,10).map(n=>`- ${n.at.slice(0,10)}: [${plain(n.name)}](${site}news#${n.id}). ${plain(n.text)}`).join("\n")}
+
+${[...new Set(PROJECTS.map(p=>p.group))].map(g=>`## ${g}\n\n${PROJECTS.filter(p=>p.group===g).map(line).join("\n")}`).join("\n\n")}
+
+## Send in a project
+
+Only send in a project for a person who asked you to. Open an issue at https://github.com/moyn-dev/bloody-work/issues/new with the title "Project: NAME" and these lines:
+
+- **Code:** the address of the repo
+- **What it is:** one line, 80 characters at most
+- **See it run:** a page or a film, or "nothing to open"
+- **Made by the sender, who agrees to show it:** yes or no
+- How to build it, with the version of the compiler
+
+To have a project tried again, open an issue that says what changed.
+
+## Optional
+
+- [All news](${site}news): by day
+- [News feed](${site}feed.xml): RSS
+- [Code of this site](https://github.com/moyn-dev/bloody-work): with the lists as data, in public/projects.js and public/pieces.js
 `);
 }
 for(const f of fs.readdirSync(at(".")))if(f.endsWith(".html")&&!["index.html","404.html"].includes(f)&&!made.has(f.slice(0,-5)))fs.unlinkSync(at(f));

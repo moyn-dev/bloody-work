@@ -15,6 +15,8 @@
   Content-Type: text/plain; charset=utf-8
 /proof/*
   Content-Type: text/plain; charset=utf-8
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
 /feed.xml
   Content-Type: application/rss+xml; charset=utf-8
 /img/*
