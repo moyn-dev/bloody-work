@@ -31,7 +31,7 @@ if(onPhone()){
   const thrifty=calm.matches||navigator.connection?.saveData;
 
   function card(p){
-    const pic=el("span",{className:"pic"},el("img",{src:"img/"+p.img,alt:p.alt,draggable:false,decoding:"async"}),el("span",{className:"verb",textContent:VERBS[p.kind]}));
+    const pic=el("span",{className:"pic"},el("img",{src:"img/"+p.img,alt:p.alt,draggable:false,decoding:"async"}),el("span",{className:"verb "+p.kind,textContent:VERBS[p.kind]}));
     const c=el("button",{type:"button",className:"card"},pic,el("b",{textContent:p.name}),el("span",{className:"what",textContent:p.line+(p.big?" Better on a big screen.":"")}),
       el("span",{className:"word love",ariaHidden:"true",textContent:"Love it"}),el("span",{className:"word pass",ariaHidden:"true",textContent:"Not for me"}));
     c.dataset.open=p.id;return c}

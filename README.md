@@ -29,6 +29,8 @@ Use the form on [the page](https://bloody.work/#submit), or open an issue here w
 
 `npx wrangler dev` serves the site. It first runs `pages.mjs`, which writes the pages of the entries into `public/`; git leaves them out.
 
+A piece with nothing to show has the kind `drawn` and an illustration: four flat inks (`#4d0716`, `#d3122a`, `#f3c9c4`, `#f6cf4b`), one clear scene, no words, no logos. We make them with Nano Banana 3. The site marks them as illustrations.
+
 A new piece needs a share picture: `ffmpeg -i public/img/NAME.jpg -vf "scale=1200:630:force_original_aspect_ratio=increase,crop=1200:630" -q:v 3 public/img/share/ID.jpg`.
 
 The home page has a share picture of its own. After a change to `share/home.html`, take a picture of it with Chrome (`--headless --allow-file-access-from-files --window-size=1200,630 --screenshot`) and save it as `public/img/home-share.jpg`. Give the file a new name when it changes: apps keep the old picture for a long time.

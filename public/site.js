@@ -98,7 +98,7 @@ if(matchMedia("(pointer:coarse)").matches)for(const p of PIECES)if(p.keys)p.kind
 })();
 
 /* The wall: rows of one height, so no picture is cropped to fit. */
-const VERBS={play:"Play",film:"Watch",still:"Look",away:"See"};
+const VERBS={play:"Play",film:"Watch",still:"Look",away:"See",drawn:"Illustration"};
 // What the row above the wall offers. The last ones have no pictures, so they lead to the full list.
 const TOPICS={"":"Everything",...(PIECES.some(isNew)&&{new:"New"}),play:"Play here",games:"Games",nature:"Nature",physics:"Physics",three:"3D and light",art:"Art and music",build:"For builders"};
 const JUMPS=["Agents","Servers"];
@@ -119,7 +119,7 @@ function layWall(){
   wall.replaceChildren(...lines.map((l,i)=>{
     const row=el("div",{className:"line"});
     for(const p of l){
-      const img=el("img",{src:"img/"+p.img,alt:p.alt,loading:i>1?"lazy":"eager",decoding:"async"}),pic=el("span",{className:"pic"},img,el("span",{className:"verb",textContent:VERBS[p.kind]}));
+      const img=el("img",{src:"img/"+p.img,alt:p.alt,loading:i>1?"lazy":"eager",decoding:"async"}),pic=el("span",{className:"pic"},img,el("span",{className:"verb "+p.kind,textContent:VERBS[p.kind]}));
       pic.style.aspectRatio=p.ar;if(isNew(p))pic.append(el("span",{className:"new",textContent:"New"}));
       const b=el("button",{type:"button",className:"piece"},pic,el("b",{textContent:p.name}),el("span",{className:"what",textContent:p.line}));
       if(kind==="loved")b.append(el("span",{className:"big-screen",textContent:`Loved by ${loves[p.id]}`}));
@@ -166,12 +166,12 @@ function show(id){
     stage.append(el("img",{className:"poster",src:"img/"+p.img,alt:""}),f,el("p",{className:"wait",textContent:p.slow?"Growing. The first time, this one takes about half a minute.":`Starting ${p.name}…`}));
   }else if(p.video){stage.append(el("video",{src:"img/"+p.video,poster:"img/"+p.img,controls:true,loop:true,muted:true,playsInline:true,autoplay:!calm.matches}))}
   else stage.append(el("img",{src:"img/"+p.img,alt:p.alt}));
-  $("v-name").textContent=p.name;$("v-text").textContent=p.line;$("v-how").textContent=(matchMedia("(pointer:coarse)").matches&&p.touch)||p.how||"";$("v-how").hidden=!p.how;$("v-did").textContent=p.did;
+  $("v-name").textContent=p.name;$("v-text").textContent=p.line;$("v-how").textContent=(matchMedia("(pointer:coarse)").matches&&p.touch)||p.how||"";$("v-how").hidden=!p.how;$("v-did").textContent=p.did+(p.kind==="drawn"?" The picture is an illustration, made with Nano Banana 3. It does not show the program.":"");
   const links=[el("a",{href:gh(p.repo),textContent:p.kind==="away"?`Get it from ${p.by} on GitHub`:p.by==="moyn-dev"?"See the code":`See the code by ${p.by}`})];
   if(p.more)links.unshift(...p.more.map(([textContent,href])=>el("a",{href,textContent})));
   if(p.kind==="play")links.push(el("a",{href:`play/${p.id}/LICENSE`,textContent:(p.licence||"MIT")+" licence"}));
   $("v-links").replaceChildren(...links);
-  $("v-full").hidden=p.kind==="away"||!document.fullscreenEnabled;
+  $("v-full").hidden=["away","drawn"].includes(p.kind)||!document.fullscreenEnabled;
   if(!viewer.open)viewer.showModal();
   viewer.querySelector(".v-side").scrollTop=$("v-info").scrollTop=0;
   if(location.pathname!=="/"+id||location.hash){if(inPiece()||location.hash)history.replaceState(history.state,"","/"+id);else history.pushState({opened:true},"","/"+id)}

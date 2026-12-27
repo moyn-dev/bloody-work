@@ -18,7 +18,7 @@ function page(name,title,text,picture,alt){
   if(picture){h=tag(h,"og:image",site+picture);h=tag(h,"og:image:alt",alt)}
   fs.writeFileSync(at(name+".html"),h);
 }
-const DO={play:"Play it right here.",film:"Watch it here.",still:"See it here.",away:"See it here, play it at the source."};
+const DO={play:"Play it right here.",film:"Watch it here.",still:"See it here.",away:"See it here, play it at the source.",drawn:"We tried it."};
 for(const p of PIECES){
   const picture=`img/share/${p.id}.jpg`;if(!fs.existsSync(at(picture)))throw new Error("No share picture: "+picture+" (see README.md)");
   page(p.id,p.name,`${p.line} ${DO[p.kind]}`,picture,p.alt);

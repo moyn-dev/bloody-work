@@ -226,3 +226,5 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,25vw,4
 }
 @media (max-width:350px){.game .v-bar{gap:4px;padding-inline:8px}.game .v-bar button{padding:8px 9px}.game .v-bar .arrow{width:40px;padding:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* An illustration does not pass for the real thing: its tab is white. */
+.pic .verb.drawn,.piece:hover .verb.drawn,.piece:focus-visible .verb.drawn{background:#fff;color:#4d0716}
