@@ -1,0 +1,15 @@
+# discord.blood 0.5.1 (commit f127477), built from source with Blood 0.0.25 on an Apple M3 Pro, in a sandbox without internet
+# blood test
+picked=796 passed=796 failed=0
+
+# Two of its sample bots, tried without Discord
+$ first try /since who:500
+user500 joined Discord on <t:1420070400:D>
+$ first try /since
+Discord wouldn't send this command: `who` is missing
+$ first try /since who:abc
+Discord wouldn't send this command: `who` needs an id, as in `who:500`
+$ moderation try "/warn add" who:500 reason:spam
+<@500> has been warned: spam (1 in all)
+
+We did not put a bot on Discord.

@@ -1,0 +1,13 @@
+# Bloodcount (commit 797493c), built from source with Blood 0.0.24 on an Apple M3 Pro, in a sandbox without internet
+# blood test
+picked=57 passed=56 failed=1
+The one that failed, "a power cut at any moment never loses or doubles a saved event", ran out of its 30 seconds. With more time it passed.
+
+bloodcount: added site 40be5b0812ff1360 with 200000 events
+bloodcount: 1 sites, 200000 events, ready in 55 ms
+bloodcount: open http://localhost:4700
+
+# Two pages of ours with its script, opened in Chrome
+As a robot browser (HeadlessChrome): nothing was counted, which is right.
+As an ordinary browser: 1 visitor, 1 visit, 2 page views: / and /two.html
+We did not check its speed.

@@ -1,0 +1,16 @@
+# BloodyLaravel, tried again on 27 December 2026 (commit f6f1914), built from source with Blood 0.0.22 on an Apple M3 Pro
+The author asked for it: https://github.com/moyn-dev/bloody-work/issues/4
+
+# The front page, without npm
+$ curl /             200, 78 KB, and Chrome shows the full welcome page: "Let's get started ... Laravel for Blood v0.1.0"
+
+# Several requests at once, with a route of ours that waits one second
+ 1 request            1.00 s
+ 6 at the same time   1.02 s, all 200
+20 at the same time   1.01 s, all 200
+
+# blood test skeleton
+picked=6 passed=6 failed=0
+Two of them write to /tmp, which our sandbox closes off. They passed once we gave them another folder.
+
+The two older logs show the version of 26 December.

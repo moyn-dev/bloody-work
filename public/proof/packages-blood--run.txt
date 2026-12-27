@@ -1,0 +1,9 @@
+# packages.blood (commit d2aad53), on an Apple M3 Pro. It is written in JavaScript, for people who write Blood.
+$ npm test          44 of 44 tests pass
+$ npm run check     subdomains.json is fine: 24 subdomains
+
+# All 24 addresses over https, on 27 December 2026 at 21:20
+15 open
+ 8 have no certificate yet: GitHub can take up to a day, as its README says
+ 1 answers "not found": sanguinemc
+We did not ask for a subdomain.
