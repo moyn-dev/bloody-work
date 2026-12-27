@@ -1,6 +1,20 @@
-# Blood Hex 4.0.0-beta.5, the author's signed app for the Mac, run in a sandbox without internet, screen or microphone
+# Blood Hex (branch blood, commit bc16432), built from source with Blood 0.0.23 on an Apple M-chip Mac, in a sandbox without internet
+# Packages and the speech library fetched beforehand; their checksums match the ones the project pins.
 
---help prints its options
---headless-render drew five pictures: --showcase, --scope-options, --oscilloscope-view, --history-view, --vocabulary-view
+ok: built hex_cmd.main -> hex-ours   (16.5 MB, 159,802 lines of Blood in the branch, tests included)
 
-Not tried: --transcribe-wav, which needs a speech model of about 700 MB, and dictation itself.
+# two sentences spoken by the Mac's own voice, saved as sound files; model parakeet-unified-en-0.6b-Q8_0.gguf (731 MB)
+said:       The blood orange salad needs four oranges, one fennel bulb and a handful of black olives.
+transcript: The blood orange salad needs four oranges, one fennel bulb, and a handful of black olives.
+            audio 5178 ms, model load 188 ms, speech to text 553 ms
+
+said:       Please move the meeting with the garden team to Thursday at half past nine, and send everyone the new plan.
+transcript: Please move the meeting with the garden team to Thursday at half past 9 and send everyone the new plan
+            audio 5594 ms, model load 74 ms, speech to text 551 ms
+
+# blood test, all files its own test.sh lists except the one from Blood's ui package
+listed=0 picked=777 executed=777 passed=769 failed=8 skipped=0 refused=0
+# The 8 that fail are the hex_net.ctl tests. They make a socket in /tmp, which our sandbox forbids.
+
+Not tried: the microphone, the hotkey, pasting into another app, meetings.
+The picture was drawn by the author's signed beta 4.0.0-beta.5 with --headless-render.
