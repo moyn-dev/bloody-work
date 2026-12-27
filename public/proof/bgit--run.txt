@@ -1,0 +1,87 @@
+# bgit 0.4.0 (commit 077e1bd), built from source with Blood 0.0.21 on an Apple M3 Pro, in a sandbox without internet, beside git 2.54.0
+# tools/compare on the history of Redis, 13,529 commits: every byte git prints against every byte bgit prints
+same       2407 ms     537 ms  log
+same       2025 ms      68 ms  log -20
+same       2330 ms     151 ms  log --oneline
+same      11412 ms     835 ms  log --stat
+same       2759 ms     412 ms  log --numstat -2000
+same        818 ms      36 ms  log --name-status -2000
+same        839 ms      37 ms  log --raw -2000
+same       1057 ms     195 ms  log --summary --oneline
+same       7104 ms     927 ms  log -p
+same       1454 ms     156 ms  log -p -U0 -1000
+same       1238 ms     100 ms  log -p --color=always -500
+same        845 ms      43 ms  log --pretty=fuller
+same        731 ms      17 ms  log --pretty=raw -1000
+same        756 ms      16 ms  log --pretty=short -1000
+same        871 ms      49 ms  log --format=%H%x09%h%x09%an%x09%aE%x09%ad%x09%cI%x09%P%x09%s
+same        809 ms      38 ms  log --first-parent --oneline
+same        719 ms      11 ms  log --no-merges --oneline -500
+same        723 ms      37 ms  log --merges --oneline -500
+same        757 ms      36 ms  log --reverse --oneline
+same        803 ms      38 ms  log --all --oneline
+same        831 ms      47 ms  log --oneline -- src/server.h
+same       4848 ms     509 ms  log --stat -- src
+same        710 ms      13 ms  log -p -20 -- src/server.h
+same        696 ms      15 ms  log --oneline --since=2.years
+same        682 ms       8 ms  log --date=iso -100
+same        681 ms       8 ms  log --date=short --format=%ad -100
+same        684 ms       7 ms  log --skip=10 -10 --oneline
+same        688 ms      10 ms  log --author=a --oneline -200
+same        693 ms      17 ms  log --grep=fix --oneline -200
+same        762 ms      57 ms  log -i --grep=FIX --oneline
+same        757 ms      31 ms  rev-list HEAD
+same        777 ms      29 ms  rev-list --count HEAD
+same       1070 ms      27 ms  diff HEAD~200
+same        776 ms      25 ms  diff HEAD~200 HEAD
+same        757 ms      23 ms  diff --stat HEAD~200 HEAD
+same        754 ms      22 ms  diff --numstat HEAD~200 HEAD
+same        691 ms      13 ms  diff --name-status HEAD~200 HEAD
+same        761 ms      23 ms  diff --shortstat HEAD~200...HEAD
+same        728 ms      19 ms  diff HEAD~200 HEAD -- src
+same        794 ms      11 ms  diff
+same        702 ms       8 ms  diff --cached
+same        757 ms      11 ms  diff HEAD
+same        693 ms       8 ms  show
+same        694 ms       8 ms  show HEAD~1
+same        694 ms       8 ms  show HEAD^{tree}
+same        690 ms       8 ms  show HEAD:src/server.h
+same        703 ms       8 ms  show --stat HEAD~2
+same        689 ms       8 ms  show -s HEAD~3
+same        776 ms      12 ms  status
+same        704 ms      10 ms  status -s
+same        693 ms      11 ms  status -sb
+same        705 ms      11 ms  status --porcelain
+same        692 ms      12 ms  status --porcelain=v2 -b
+same        725 ms      11 ms  status -uall
+same        684 ms       9 ms  status -uno
+DIFFERS    1222 ms     174 ms  blame HEAD -- src/server.h (10420 lines)
+same       1156 ms     171 ms  blame --porcelain HEAD -- src/server.h
+DIFFERS    1101 ms     135 ms  blame -L 1,20 HEAD -- src/server.h (40 lines)
+same        696 ms       8 ms  branch -a
+57 the same, 2 different
+The two that differ are blame: git prints ids one digit longer. With git set to the same length, all of blame on src/server.h is the same.
+
+# The middle of three runs, with other tests running beside it
+log --stat                   git   5416 ms   bgit    855 ms   6.3x
+log -p -1000                 git    949 ms   bgit    173 ms   5.5x
+log --oneline                git     95 ms   bgit     37 ms   2.6x
+blame HEAD -- src/server.h   git    510 ms   bgit    182 ms   2.8x
+status                       git     14 ms   bgit      9 ms   1.5x
+log -20                      git      7 ms   bgit      6 ms   1.3x
+
+# tools/twins: the same changes made with git and with bgit in twin repositories
+PROVEN: bgit did the same as git version 2.54.0 (Apple Git-157) in all 12 steps and checks of packs, on made-up repositories. It says nothing about commands or cases that are not in them.
+PROVEN: bgit did the same as git version 2.54.0 (Apple Git-157) in all 322 steps and checks of commits, committing, staging, working, switching, on made-up repositories. It says nothing about commands or cases that are not in them
+PROVEN: bgit did the same as git version 2.54.0 (Apple Git-157) in all 99 steps and checks of clone, fetching, pushing, network, on made-up repositories. It says nothing about commands or cases that are not in them.
+branches, worktrees, renaming, lostwork: all the same. states: 113 the same, 1 that needs the program ps, which our sandbox blocks.
+Together 751 of 752.
+
+# tools/kill: killed partway
+bgit add and commit: 50 rounds, 56 confirmed versions, 0 lost, 45 killed, 36 locks left and taken away by hand
+git add and commit: 16 rounds, 21 confirmed versions, 0 lost, 12 killed, 8 locks left and taken away by hand
+bgit switch: 50 rounds, 29 finished at once or by running it again, edits kept, 35 killed, 56 locks left and taken away by hand
+git switch: 16 rounds, 8 finished at once or by running it again, edits kept, 12 killed, 10 locks left and taken away by hand
+PROVEN: in 104 kills of commit, switch on made-up repositories, git found nothing confirmed missing, and bgit left nothing that a killed git does not leave. It does not try a power cut.
+
+We tried it on copies only, not on our own work.

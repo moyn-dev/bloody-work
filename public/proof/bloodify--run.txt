@@ -1,0 +1,12 @@
+# Bloodify (commit f989a26), built from source with Blood 0.0.23 on an Apple M3 Pro, in a sandbox without internet
+The program: 6.4 MB
+# blood test, with ffmpeg 9.0.1. Its tests write to /tmp, which our sandbox blocks, so we pointed them at another folder
+listed=0 picked=165 executed=89 passed=163 failed=2 skipped=0 refused=0 cached=76
+The two that failed read sound files that ffmpeg makes for the test:
+  fail cases=1: sound/files/files_tests.blood:85: a.wav
+  fail cases=1: blood failure: assert failed in sound:sound.tags, cover and lyrics come out of every format#35c4c91b790d (sound/files/tags_tests.blood:54)
+
+# bloodify.shots.main
+Drew 49 pictures of its screens without a window, with a made-up library. One is on our page.
+
+We did not sign in to Spotify, open the window or play a song.

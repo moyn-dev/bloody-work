@@ -1,0 +1,94 @@
+# Artery for Cloudflare Workers (commit eae225a, version 0.4.0), Blood 0.0.19 on an Apple M3 Pro, in a sandbox without internet
+# blood test
+ok listed=0 picked=71 executed=71 passed=71 failed=0 skipped=0 refused=0
+
+# Templates and routes that must not compile
+ok   binding_bad_name
+ok   binding_empty
+ok   binding_missing
+ok   binding_no_fails
+ok   binding_no_ops
+ok   binding_on_struct
+ok   binding_undeclared_need
+ok   binding_unknown_op
+ok   binding_wrong_sig
+ok   bool_hole
+ok   each_not_vec
+ok   event_handler
+ok   from_bad_header_name
+ok   from_bad_type
+ok   from_json_not_json
+ok   from_name_clash
+ok   from_no_source
+ok   from_request
+ok   from_row_bad_type
+ok   from_row_enum
+ok   from_two_bodies
+ok   from_two_sources
+ok   from_unknown_source
+ok   from_vec_header
+ok   javascript_url
+ok   missing_template
+ok   nested_field
+ok   object_alarm_shape
+ok   object_first_param
+ok   object_init_shape
+ok   object_mut_param
+ok   object_no_binding
+ok   object_on_struct
+ok   object_reserved_atomic
+ok   object_reserved
+ok   object_socket_shape
+ok   object_wrong_fails
+ok   route_bad_pattern
+ok   route_bad_type
+ok   route_no_attr
+ok   route_param_not_in_path
+ok   route_unknown_param
+ok   unbalanced
+ok   unclosed_block
+ok   unknown_field
+ok   unwritable_type
+refusals: 46 ok, 0 failed
+
+# Durable Objects in workerd, the runtime of Cloudflare, on our own computer
+✔ an atomic operation commits every statement (1785.938417ms)
+✔ a failure undoes them all and is an ordinary answer: the instance is kept (34.796375ms)
+✔ control: without @artery.atomic, a failure and a trap leave the writes (30.333292ms)
+✔ a trap undoes them all, drops the instance, and the next call works (31.110542ms)
+✔ rollback() answers and undoes, a dropped table included (21.838833ms)
+✔ rollback() outside an atomic operation fails (9.065833ms)
+✔ a caught SQL error leaves the transaction usable (55.375875ms)
+✔ a call that waits is refused, can't be caught, and undoes the rest (107.64875ms)
+✔ database_size grows with what is stored (34.960292ms)
+✔ an @artery.atomic init runs as a transaction when the object starts (48.195333ms)
+✔ whether an operation is atomic is asked of the module once (39.590625ms)
+✔ max_rows: exact pages, exact done, exact counts (167.170208ms)
+✔ a result with no end is read only as far as asked (18.348833ms)
+✔ max_bytes: a row that doesn't fit waits, and says its size (26.402917ms)
+✔ the module's memory stays small over a result far bigger than its pool allows (81.141042ms)
+✔ values arrive as they are (21.665541ms)
+✔ a page's rows map onto structs (22.464167ms)
+✔ column names without rows, and rows_written (16.444625ms)
+✔ a closed cursor lets its table be dropped; an open one doesn't (19.588125ms)
+✔ cursors left open end with their call, however it ends (222.452333ms)
+✔ a read goes on across a wait; an unfinished write is refused one (15.088708ms)
+✔ a cursor kept from an earlier call finds nothing (21.184042ms)
+✔ an error halfway through is caught, stays, and doesn't spoil the transaction (12.897625ms)
+✔ 2026-12-01: delete_all erases SQL, keys and the alarm (350.52125ms)
+✔ 2026-12-01: init runs again after delete_all, before the next event (23.533125ms)
+✔ 2026-12-01: in an atomic operation it is refused, and nothing is lost (20.65625ms)
+✔ 2026-01-01: delete_all erases SQL, keys and the alarm (48.686625ms)
+✔ 2026-01-01: init runs again after delete_all, before the next event (19.924917ms)
+✔ 2026-01-01: in an atomic operation it is refused, and nothing is lost (53.333333ms)
+✔ where the runtime doesn't give the object's name, it is remembered again (884.91125ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9726.014875
+
+We put nothing on Cloudflare itself.
