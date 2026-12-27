@@ -1,0 +1,6 @@
+# Blood Hex 4.0.0-beta.5, the author's signed app for the Mac, run in a sandbox without internet, screen or microphone
+
+--help prints its options
+--headless-render drew five pictures: --showcase, --scope-options, --oscilloscope-view, --history-view, --vocabulary-view
+
+Not tried: --transcribe-wav, which needs a speech model of about 700 MB, and dictation itself.

@@ -1,0 +1,7 @@
+# Dropet (commit d45ff39), built from source with Blood 0.0.19 on an Apple M-chip Mac, in a sandbox without internet
+
+# the browser build
+ok: built dropet_web.main -> web/dropet_web.wasm
+
+# blood test
+ok listed=0 picked=39 executed=39 passed=39 failed=0 skipped=0 refused=0

@@ -1,0 +1,10 @@
+# Diffglass (commit 196fe6c), built from source with Blood 0.0.23 on an Apple M-chip Mac, in a sandbox without internet
+
+# blood test src/core --release
+…
+  pass cases=8
+diffglass.laws.the laws hold for edits of any text (depth 0, Direct) release
+  pass cases=8
+diffglass.laws.the laws hold for the same code in other lines (depth 0, Direct) release
+  pass cases=8
+ok listed=0 picked=152 executed=152 passed=152 failed=0 skipped=0 refused=0

@@ -1,0 +1,239 @@
+# Shunt (commit 57f4fe2), built from source with Blood 0.0.21 on an Apple M-chip Mac, in a sandbox without internet
+
+# three forks of a 97 MB folder, then unsaved work, a clash and a clean-up
+folder: 97 MB
+$ shunt new work
+  + .env
+  + node_modules
+ok: made work in 120 ms
+home/t/w.shunt/work
+  [exit 0]
+$ shunt new empty
+  + .env
+  + node_modules
+ok: made empty in 118 ms
+home/t/w.shunt/empty
+  [exit 0]
+$ shunt new clash
+  + .env
+  + node_modules
+ok: made clash in 113 ms
+home/t/w.shunt/clash
+  [exit 0]
+three forks in 1 s
+disk used by three forks: 0 MB
+     200
+SECRET=1
+$ shunt ls --size
+♥ w  main  forks in ../w.shunt
+┣━━● clash  1 MB  1 commit only here, 1 behind
+┣━━● work   1 MB  1 unsaved, 1 behind
+┊┄┄○ empty  1 MB  can't read running programs, 1 behind
+ok: 3 forks, none can go
+  [exit 0]
+$ shunt done work
+error: kept 'work': 1 files aren't committed, can't read running programs. --force removes it anyway
+  [exit 1]
+$ shunt merge clash
+error: clash conflicts with main in a.txt. nothing was changed. in the fork: git merge main
+  [exit 1]
+main still says: ours
+$ shunt clean
+  kept clash: can't read running programs, 1 MB
+  kept empty: can't read running programs, 1 MB
+  kept work: can't read running programs, 1 MB
+ok: nothing to remove
+  [exit 0]
+clash
+empty
+work
+$ shunt done work
+error: kept 'work': can't read running programs, 1 commits are on no other branch. --force removes it anyway
+  [exit 1]
+$ shunt done empty
+error: kept 'empty': can't read running programs. --force removes it anyway
+  [exit 1]
+clash
+empty
+work
+   59728
+
+# its own test.sh. Most failures come from our sandbox, which hides running programs
+ok   new prints only the path
+ok   clones nested folders, links and .env
+ok   keeps file times
+ok   leaves out venv and other worktrees
+ok   git sees no change
+ok   a change stays in the fork
+ok   no probe left
+ok   refuses a name in use
+ok   refuses a bad name
+FAIL --skip
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError
+FAIL json lists every worktree, with the agent's
+ok   map is a whole page with the data in it
+ok   done keeps an uncommitted file
+FAIL ls counts the commit
+ok   done keeps a commit of its own
+ok   map counts a commit main lacks, though another branch has it
+ok   map counts a changed .env
+ok   done keeps a changed .env
+FAIL done removes a merged fork and its branch
+ok   the main checkout is whole
+ok   no verb, a wrong one and a wrong flag say how to call it
+ok   ls has no colour in a pipe
+FAIL a branch shunt didn't make stays
+ok   --force says how to get the commit back
+ok   done keeps a detached commit
+FAIL a new fork holds nothing of its own
+ok   nor does the map count them
+FAIL neither a build's files nor what the main checkout changed count
+ok   map counts and names it
+ok   done keeps a new ignored file
+ok   done keeps an .env in an ignored folder
+FAIL shunt.rebuilt lets it go
+FAIL clean keeps a changed database
+FAIL merge says it has it, and keeps the fork
+ok   --force takes it
+ok   new takes the branch a remote has
+FAIL done takes it away, as the remote has it
+ok   but not with a commit the remote lacks
+ok   with two remotes the person picks
+ok   what's uncommitted stays behind
+ok   links and modes are right
+skip cargo: it isn't here or can't build
+ok   tracked files keep their times
+test.sh: line 141: target/shared: No such file or directory
+test.sh: line 141: tmp/shunt-test.2EhMq7/crate.shunt/sized/target/own: No such file or directory
+FAIL ls --size counts what a fork holds alone
+FAIL map has the size
+ok   ls reads a worktree without a commit
+FAIL clean keeps a new fork
+ok   merge refuses unsaved files
+FAIL clean keeps what isn't merged
+ok   a conflict changes nothing
+ok   a refused merge doesn't build
+ok   unsaved work in the main checkout stops a merge
+ok   a merge never writes over an ignored file
+FAIL merge merges, removes the fork and builds
+FAIL merge keeps a fork whose .env differs, and says it merged
+FAIL clean --dry-run removes nothing
+FAIL clean removes the merged ones only
+ok   --force keeps a fork with a worktree in it
+ok   done keeps an ignored repository
+ok   done keeps a repository git doesn't ignore
+ok   --force keeps commits in a submodule
+ok   done keeps a change git was told not to see
+ok   --force keeps a locked one
+ok   a branch that is open twice stays
+FAIL a tag with the branch's name doesn't get merged
+ok   a merge never puts a folder where an ignored file is
+ok   a merge keeps an ignored file that took the place of a folder
+FAIL what an earlier removal left is in nobody's way
+ok   nothing is left aside
+FAIL clean sees a program below a quoted path without LANG, but a2 goes
+FAIL done names the program
+FAIL ls keeps pale drops out of the sum
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError
+FAIL json names the program and why a new fork stays
+FAIL map gives the same reason to a pale drop
+FAIL names three and counts the rest
+ok   force leaves the program running
+FAIL merge lands before refusing removal
+FAIL ls and clean count the calling shell
+FAIL done allows the calling shell and ancestors
+FAIL merge allows the calling shell
+FAIL ordinary merges need no patch search
+FAIL one scan alongside git even when lsof exits 1
+ok   a list without shunt keeps both forks
+ok   force works without a list
+FAIL a late program keeps first and clean still removes second
+test.sh: line 308: cd: tmp/shunt-test.2EhMq7/é ầ '" app.shunt/.going-moving: No such file or directory
+FAIL the check after the move puts the fork back
+test.sh: line 210: kill: (31703) - No such process
+FAIL git status and its filter are not users of the fork
+FAIL a decomposed folder is still ours and in use
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError
+FAIL a squash can go with no commits at risk
+FAIL main moved on in another file
+FAIL a program keeps a squash
+FAIL after a later edit clean gives the way back
+FAIL done accepts a squash and gives the way back
+ok   merge refuses a conflicting replay and points to shunt done replay
+FAIL done recognises replayed commits without undoing later work
+ok   extra stays
+ok   partial stays
+ok   cancel stays
+ok   never stays
+FAIL none can go
+FAIL spaces differs from main
+FAIL driver differs from main
+FAIL image differs from main
+FAIL mode differs from main
+FAIL empty differs from main
+FAIL reverted differs from main
+FAIL merge restores a reverted squash before removing
+FAIL another branch keeps the original commits
+FAIL a squash survives git display settings and later edits
+FAIL one revert undoes two rebased commits
+FAIL git revert after a nearby edit keeps the squash
+FAIL a return to the base with another file keeps the squash
+FAIL the same edit in another of three equal blocks stays
+FAIL distinct bytes outside UTF-8 stay distinct
+FAIL a submodule bump hidden by gitmodules stays
+FAIL a submodule bump hidden by config stays
+Automatic merge went well; stopped before committing as requested
+FAIL squash after main changed another part of the same file
+FAIL two commits rebased after main moved on
+Automatic merge went well; stopped before committing as requested
+FAIL squash after a revert counts again
+FAIL a squash that a merge dropped stays
+FAIL a squash counts after its file moved
+FAIL a revert after the file moved stays
+FAIL work undone by hand stays
+FAIL one of two places undone by hand stays
+FAIL work undone by hand after a move stays
+FAIL work undone by hand and then written otherwise stays
+FAIL work that only ever conflicted stays
+FAIL a squash with other edits in it counts
+FAIL a squash 60 commits back in the same file counts
+FAIL a squash that came in with a merge counts
+FAIL a revert of something else doesn't keep it
+FAIL one added line of three taken out stays
+FAIL one line where there were two may be an undo, so it stays
+FAIL a deleted file that came back with one more line stays
+FAIL a program that lost its mode stays
+FAIL work undone under a name in between stays
+FAIL a blank line put back stays
+Automatic merge went well; stopped before committing as requested
+FAIL work undone in a file that git can't match by name any more stays
+FAIL the same change in a file that only looks like it stays
+FAIL a copy that still has the work doesn't hide its revert
+FAIL a file the branch deleted and main only moved stays
+FAIL nor if main edited it on the way
+FAIL a revert to what main had, after another commit there, stays
+FAIL a revert that only gives the title stays
+FAIL one of two rebased commits reverted stays
+FAIL two lines swapped and swapped back stay
+FAIL main's own line back by hand after a rebase stays
+FAIL main's own order back stays
+FAIL a revert after 200 commits on the file stays
+FAIL a swap undone after one of its lines was edited stays
+FAIL nor if it was the other line
+FAIL a bracket in new text isn't an undo
+FAIL a line that main moved to another file and then dropped stays
+FAIL a deleted file back in another folder stays
+FAIL a rename undone stays
+FAIL a merge driver called text can't throw work away
+ok   looking at a fork that conflicts leaves almost nothing in git
+FAIL a program elsewhere with a file open here keeps the fork
+FAIL an editor window on the fork keeps it
+FAIL so does a window with several folders, through a link
+ok   a pipe in that place doesn't hang shunt
+FAIL it goes once they end

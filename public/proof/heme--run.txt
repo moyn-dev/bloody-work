@@ -1,0 +1,13 @@
+# Heme (commit 4d722d0), built from source with Blood 0.0.23 on an Apple M-chip Mac, in a sandbox without internet
+
+# the browser build
+ok: built heme.wasm -> pkg/workbench/web/heme.wasm
+
+# blood test --release
+…
+  pass cases=8
+heme.ops.trim finds the exact bounding box across scan strips (depth 0, Direct) release
+  pass cases=8
+heme.ops.unsharp mask equals the reference across borders (depth 0, Direct) release
+  pass cases=8
+ok listed=0 picked=389 executed=389 passed=389 failed=0 skipped=0 refused=0

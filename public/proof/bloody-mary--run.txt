@@ -1,0 +1,7 @@
+# Bloody Mary (commit 2b598be), built from source with Blood 0.0.19 on an Apple M-chip Mac, in a sandbox without internet
+
+# the browser build
+ok: built mary -> docs/mary-ours.wasm
+
+# blood test --release
+ok listed=0 picked=8 executed=8 passed=8 failed=0 skipped=0 refused=0

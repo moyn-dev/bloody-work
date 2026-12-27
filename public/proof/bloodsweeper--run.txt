@@ -1,0 +1,14 @@
+# Bloodsweeper (commit 1ca3854), built from source with Blood 0.0.23 on an Apple M-chip Mac, in a sandbox without internet
+
+# the browser build
+ok: built bloodsweeper.app -> docs/blood/surface.wasm
+ok: built bloodsweeper.gore -> docs/gore/gore.wasm
+
+# blood test game
+ok listed=0 picked=24 executed=24 passed=24 failed=0 skipped=0 refused=0
+
+# blood test play
+ok listed=0 picked=16 executed=16 passed=16 failed=0 skipped=0 refused=0
+
+# blood test gore
+ok listed=0 picked=14 executed=14 passed=14 failed=0 skipped=0 refused=0

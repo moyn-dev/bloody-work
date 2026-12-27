@@ -1,0 +1,11 @@
+# Systole (commit edb21f4), built from source with Blood 0.0.20 on an Apple M-chip Mac, in a sandbox without internet
+
+# blood test pkg/ apps/
+query-v2 test scope=reaching
+systole.core.random ops agree with the model (depth 0, Direct) native
+  pass cases=8
+ok listed=0 picked=253 executed=253 passed=253 failed=0 skipped=0 refused=0
+test 0
+
+# the kill test: eight writers add jobs, kill -9 at a random moment, start again, for 35 seconds; then claim every job
+44 kills, 29804 confirmed, 0 lost, 0 handed out twice, 29962 claimed
