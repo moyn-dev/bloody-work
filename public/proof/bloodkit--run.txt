@@ -1,0 +1,50 @@
+# BloodKit 0.2.0 (commit 03eee91), built from source with Blood 0.0.23 on an Apple M3 Pro, in a sandbox without internet
+$ sh check.sh
+AlphaBlend passed
+AlphaCrop passed
+AsOfJoin passed
+BlockPower passed
+BoxClip passed
+BucketRank passed
+ByteFind passed
+ByteRuns passed
+ClipWatch passed
+ColorBins passed
+CrossFade passed
+CsvRows passed
+EdgeMap passed
+FreeSlots passed
+GapFill passed
+GrayPlane passed
+GridSnap passed
+GroupTotals passed
+Hysteresis passed
+IntegralPlane passed
+InverseOrder passed
+LassoPick passed
+LineFold passed
+LineIndex passed
+LocalPeaks passed
+MaskPack passed
+MedianThree passed
+MonoMix passed
+NearestPoint passed
+PathClean passed
+PeakScale passed
+PeakView passed
+PixelDiff passed
+PolygonArea passed
+RangeMerge passed
+RollingSum passed
+RotateTile passed
+SessionSplit passed
+SetOverlap passed
+StepDelta passed
+TabAlign passed
+TextDistance passed
+UrlEscape passed
+WaveGate passed
+WordSpans passed
+ZeroCross passed
+LineIndex C example passed
+46 libraries built. We tried them from Python and C, not from Node.js or Swift.

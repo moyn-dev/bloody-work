@@ -2,6 +2,8 @@ const $=id=>document.getElementById(id);
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
 const gh=repo=>"https://github.com/"+repo;
 const calm=matchMedia("(prefers-reduced-motion: reduce)");
+// A game that needs a keyboard shows its film where there is none.
+if(matchMedia("(pointer:coarse)").matches)for(const p of PIECES)if(p.keys)p.kind="film";
 
 /* The stream: Blood moves the cells, this only draws them. */
 (async()=>{

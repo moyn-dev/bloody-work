@@ -1,0 +1,45 @@
+# Orc Blood 0.1.0 (commit 74fb286), built from source with Blood 0.0.23 on an Apple M3 Pro, in a sandbox without internet
+# orc doctor
+ok       builds: built a small program for the browser and ran it
+ok       draws: drew a picture without a graphics card (Chrome 161.0.8219.4)
+
+# The engine's own tests
+listed=0 picked=291 executed=291 passed=291 failed=0
+
+# orc new --from space, then orc publish
+ok       rules: the folder, the engine's copy, the plays can be read
+ok       engine: ORC BLOOD 0.1.0 (commit 74fb2864e41f), the same files as in this orc
+ok       types: Blood's own check
+ok       build: the browser's module and what it exports
+ok       sounds: each made or read once and measured: not empty, not clipped, no tick at an end
+ok       picture: shaders, files and the graphics card, at the start and after 1s (220461 triangles)
+ok       unit tests: game/flight_tests.blood
+ok       plays/again.play: 3774 steps, 12 of 12 expected
+ok       plays/fast.play: 2398 steps, 5 of 5 expected
+ok       plays/idle.play: 1428 steps, 5 of 5 expected
+ok       plays/lose.play: 1124 steps, 9 of 9 expected
+ok       plays/rock.play: 1745 steps, 7 of 7 expected
+ok       plays/win.play: 2805 steps, 4 of 4 expected
+publish/: 24 files, 10.5 MB; a visitor's first visit asks for 10.6 MB, and the first picture was there
+LOOK   CREDITS.md: it doesn't say yet who made the game
+publish.html: the whole game in one file, 10.3 MB; opened by itself, without a web host, it showed its first picture
+
+# orc new --from arena, then orc publish
+ok       rules: the folder, the engine's copy, the plays can be read
+ok       engine: ORC BLOOD 0.1.0 (commit 74fb2864e41f), the same files as in this orc
+ok       types: Blood's own check
+ok       build: the browser's module and what it exports
+ok       sounds: each made or read once and measured: not empty, not clipped, no tick at an end
+ok       picture: shaders, files and the graphics card, at the start and after 1s (1115264 triangles)
+ok       unit tests: game/court_tests.blood
+ok       plays/again.play: 659 steps, 15 of 15 expected
+ok       plays/edge.play: 150 steps, 5 of 5 expected
+ok       plays/idle.play: 320 steps, 7 of 7 expected
+ok       plays/lose.play: 221 steps, 8 of 8 expected
+ok       plays/wall.play: 120 steps, 6 of 6 expected
+ok       plays/win.play: 2014 steps, 4 of 4 expected
+publish/: 44 files, 12.0 MB; a visitor's first visit asks for 12.0 MB, and the first picture was there
+LOOK   CREDITS.md: it doesn't say yet who made the game
+publish.html: the whole game in one file, 10.0 MB; opened by itself, without a web host, it showed its first picture
+
+# We played both in Chrome on the Mac's own graphics chip. We did not ask an agent for a new game.

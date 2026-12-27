@@ -1,0 +1,21 @@
+# Napkin Canvas (commit 7f5e106), built from source with Blood 0.0.19 on an Apple M3 Pro, in a sandbox without internet
+15 MB program
+
+# napkin shot, one run for each file
+01-brand.html      1920x1080
+02-landing.html    1440x900
+03-app-today.html  390x844
+04-app-spot.html   390x844
+05-pitch.html      1920x1080
+06-social.html     1080x1350
+demo-deck/01 to 04 1920x1080 each
+
+# napkin pdf demo-deck
+4 pages, 121 KB. export 54.6 ms, load 21.3 ms, total 75.9 ms
+
+# blood test
+picked=1153 passed=1146 failed=7
+One of the seven ran out of time, and passed when run alone.
+Three need the clipboard, which our sandbox blocks.
+Three open folders, and failed in our sandbox, which closes off most of the disk.
+We did not open the board itself, and did not compare its speed with other programs.

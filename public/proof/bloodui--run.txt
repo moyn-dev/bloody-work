@@ -1,0 +1,3 @@
+# BloodUI (commit 7b578a7), with Blood 0.0.25 on an Apple M3 Pro, in a sandbox without internet
+blood test .: picked=177 passed=177 failed=0
+We did not open a window with it, and did not measure its speed.

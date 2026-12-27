@@ -1,0 +1,12 @@
+# Coagula 0.2.2 (commit d37f9d8), built from source with Blood 0.0.23 on an Apple M3 Pro, in a sandbox without internet
+11 MB program
+blood test: picked=87 passed=87 failed=0
+
+# Against a small server of ours on the same computer
+coagula GET .../v1 --json --extract name    -> 200, "Blood"
+coagula diff .../v1 .../v2                  -> found the one changed line: "v": 1 -> 2
+coagula bench .../v1 -n 2000 -c 8           -> 1993 ok, 7 refused connections (our server is a simple one)
+coagula race .../v1 -n 8 -X POST            -> warned that several of the same request went through
+coagula shape -                             -> outline of the JSON
+coagula mcp                                 -> lists 13 tools
+We did not open its window, and did not compare its speed with other programs.

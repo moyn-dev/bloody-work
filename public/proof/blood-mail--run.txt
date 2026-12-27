@@ -1,0 +1,3 @@
+# blood-mail 0.1.0 (commit 8351605), with Blood 0.0.25 on an Apple M3 Pro, in a sandbox without internet
+blood test: picked=64 passed=64 failed=0
+We did not send a real mail.
