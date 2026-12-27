@@ -1,0 +1,33 @@
+# bgpu 0.1.3 (commit 1602855), built from source with Blood 0.0.23 on an Apple M3 Pro, in a sandbox without internet
+ok: built bgpu_examples.main, bgpu_info.main, bnaga_cli.main
+
+# blood test --release
+pkg/bnaga       picked=204 passed=204 failed=0
+pkg/bgpu-core   picked=65  passed=65  failed=0
+pkg/bgpu-metal  picked=2   passed=2   failed=0
+
+$ bgpu-info -q
+Adapter 0: Apple M3 Pro (Metal)
+
+$ bgpu-examples hello-compute
+Running on Apple M3 Pro (metal)
+Result: [2.0, 5.0, -6.0, 0.5]
+
+# Its 34 picture examples, off screen: 25 drew.
+6 need image and model files from wgpu, which we did not fetch: bunnymark, ray_scene, four skyboxes.
+3 were skipped, as this graphics chip lacks a feature: conservative-raster, mipmap-query, ray_cube_normals.
+All 8 compute examples ran. We did not compare the pictures with wgpu's.
+
+# The shader compiler on a broken shader of ours
+ours/bad.wgsl:1:29: error: expected `f32`, found `u32`
+  |
+1 | fn broken() -> f32 { return 1u; }
+  |                             ^^ this expression has type `u32`
+
+# And on a good one: it wrote Metal, SPIR-V and HLSL. We had no other compiler here to check them.
+salad.hlsl
+salad.metal
+salad.spv
+
+# The live page is the author's own browser demo, release 0.1.3. We added one line that keeps it from reaching the internet.
+# We did not repeat the author's speed comparison with wgpu.
