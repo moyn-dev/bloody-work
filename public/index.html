@@ -38,6 +38,23 @@
 </header>
 
 <main>
+<section id="deck" class="deck" aria-labelledby="d-ask" hidden>
+  <h2 id="d-ask">What do you like?</h2>
+  <div class="pile" id="d-pile"></div>
+  <div class="d-acts" id="d-acts">
+    <button type="button" id="d-pass">Not for me</button>
+    <button type="button" id="d-love">Love it</button>
+  </div>
+  <div class="d-end" id="d-end" hidden>
+    <div id="d-found"></div>
+    <div class="d-acts">
+      <button type="button" id="d-more">Ten more</button>
+      <button type="button" id="d-all">See everything</button>
+    </div>
+  </div>
+  <p class="d-note"><span id="d-say" role="status"></span> <button type="button" id="d-undo" hidden>Undo</button></p>
+</section>
+
 <section id="work" class="work" aria-labelledby="work-h">
   <div class="work-top">
     <h2 id="work-h">The work</h2>
@@ -115,6 +132,7 @@
       <p>The stream at the top is <a href="stream/main.blood">352 lines of Blood</a>, tests included. It works out how a fluid would pass the letters, then moves every cell along with it. JavaScript only draws.</p>
       <p>Each piece belongs to its author. The ones that play here carry the MIT or the Apache 2.0 licence, and run in a locked frame that cannot reach the internet. We are not part of the Blood project.</p>
       <p>If a project has no licence, we link to it but show no picture. If a piece is yours and you want it changed or gone, <a href="https://github.com/moyn-dev/bloody-work/issues">tell us</a>.</p>
+      <p>On a phone you can vote on the pieces. A vote carries a random number that your phone makes up, so that it counts once. We do not store your internet address. To stop floods of votes, we keep a scrambled form of it, which we delete when the first vote of the next day comes in. The <a href="https://github.com/moyn-dev/bloody-work/tree/main/worker">rules for a vote</a> are written in Blood.</p>
     </div>
   </div>
 </footer>
@@ -145,5 +163,6 @@
 <script src="pieces.js"></script>
 <script src="stream/stream.js"></script>
 <script src="site.js"></script>
+<script src="deck.js"></script>
 </body>
 </html>

@@ -100,7 +100,7 @@ const VERBS={play:"Play",film:"Watch",still:"Look",away:"See"};
 // What the row above the wall offers. The last ones have no pictures, so they lead to the full list.
 const TOPICS={"":"Everything",...(PIECES.some(isNew)&&{new:"New"}),play:"Play here",games:"Games",nature:"Nature",physics:"Physics",three:"3D and light",art:"Art and music",build:"For builders"};
 const JUMPS=["Agents","Servers"];
-let kind="",shown=PIECES;
+let kind="",shown=PIECES,loves={};
 const wall=$("wall");
 const onPhone=()=>matchMedia("(pointer:coarse)").matches&&Math.min(innerWidth,innerHeight)<620;
 function layWall(){
@@ -108,8 +108,9 @@ function layWall(){
   const goals=narrow?[1.2]:mid?[2.6,1.7]:[3.05,4,1.95+1.2,4.3];
   shown=PIECES.filter(p=>!kind||(kind==="new"&&isNew(p))||p.kind===kind||p.topics.split(" ").includes(kind));
   // On a phone, what plays well under a thumb comes first, and what needs room comes last.
+  if(kind==="loved")shown=PIECES.filter(p=>loves[p.id]).sort((a,b)=>loves[b.id]-loves[a.id]);
   const small=onPhone(),rank=p=>p.lead?-1:p.big?2:p.kind==="play"?0:1;
-  if(small)shown.sort((a,b)=>rank(a)-rank(b));
+  if(small&&kind!=="loved")shown.sort((a,b)=>rank(a)-rank(b));
   const lines=[];let line=[],sum=0;
   for(const p of shown){line.push(p);sum+=p.ar;if(sum>=goals[lines.length%goals.length]){lines.push(line);line=[];sum=0}}
   if(line.length)lines.push(line);
@@ -119,6 +120,7 @@ function layWall(){
       const img=el("img",{src:"img/"+p.img,alt:p.alt,loading:i>1?"lazy":"eager",decoding:"async"}),pic=el("span",{className:"pic"},img,el("span",{className:"verb",textContent:VERBS[p.kind]}));
       pic.style.aspectRatio=p.ar;if(isNew(p))pic.append(el("span",{className:"new",textContent:"New"}));
       const b=el("button",{type:"button",className:"piece"},pic,el("b",{textContent:p.name}),el("span",{className:"what",textContent:p.line}));
+      if(kind==="loved")b.append(el("span",{className:"big-screen",textContent:`Loved by ${loves[p.id]}`}));
       if(small&&p.big)b.append(el("span",{className:"big-screen",textContent:"Better on a big screen"}));
       b.dataset.open=p.id;b.style.flex=`${p.ar} 1 0`;row.append(b)}
     // A short last row keeps the size of the others.
@@ -127,16 +129,22 @@ function layWall(){
     return row}));
 }
 const kinds=document.querySelector(".kinds");
-for(const [k,name] of Object.entries(TOPICS)){
+const chip=(k,name)=>{
   const b=el("button",{type:"button",textContent:name});b.setAttribute("aria-pressed",k===kind);
   b.onclick=()=>{kind=k;kinds.querySelectorAll("[aria-pressed]").forEach(x=>x.setAttribute("aria-pressed",x===b));layWall();
-    kinds.scrollTo({left:b.offsetLeft-kinds.clientWidth/2+b.offsetWidth/2,behavior:calm.matches?"auto":"smooth"})};kinds.append(b)}
+    kinds.scrollTo({left:b.offsetLeft-kinds.clientWidth/2+b.offsetWidth/2,behavior:calm.matches?"auto":"smooth"})};return b};
+for(const [k,name] of Object.entries(TOPICS))kinds.append(chip(k,name));
 for(const g of JUMPS){
   const b=el("button",{type:"button",className:"jump",textContent:g});b.setAttribute("aria-label",g+", in the full list");
   b.onclick=()=>{$("q").value="";$("g").value=g;list();$("all").scrollIntoView();$("g").focus({preventScroll:true})};kinds.append(b)}
 layWall();
 // The aquarium takes its time to fill on a phone, so there the big button starts the leading piece.
 if(onPhone()){const p=PIECES.find(p=>p.lead),b=document.querySelector(".big[data-open]");b.dataset.open=p.id;b.textContent="Play "+p.name}
+/* The votes come from phones (deck.js). Everybody can sort by them once there are enough to mean something. */
+async function getLoves(){try{const r=await fetch("/api/loves");if(!r.ok)throw new Error(r.status);return await r.json()}catch(err){console.warn("No votes:",err);return null}}
+getLoves().then(all=>{
+  if(!all)return;loves=all;const n=PIECES.map(p=>all[p.id]||0);
+  if(n.reduce((a,b)=>a+b,0)>=30&&n.filter(Boolean).length>=5)kinds.firstChild.after(chip("loved","Most loved"))});
 let width=innerWidth;addEventListener("resize",()=>{if(innerWidth!==width){width=innerWidth;layWall()}});
 
 /* One piece, full size. The address keeps its name, so it can be shared.

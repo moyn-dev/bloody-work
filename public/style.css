@@ -151,6 +151,34 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,25vw,4
 .v-links{margin:24px 0}
 .v-links a{display:block;width:max-content;max-width:100%;padding:5px 0;font-weight:600}
 
+/* The stack of cards, on phones only. It goes on in the yellow of the hero. */
+.deck{background:var(--plasma);padding:22px var(--side) 26px;overflow:hidden;overflow:clip}
+.deck h2{font-size:clamp(32px,9.6vw,44px);margin-bottom:14px}
+.pile{display:grid;max-width:440px;margin-inline:auto;touch-action:pan-y}
+.card{grid-area:1/1;position:relative;display:flex;flex-direction:column;min-width:0;padding:0 0 16px;border:0;background:#fff;text-align:left;box-shadow:0 0 0 2px var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .3s cubic-bezier(.2,.8,.3,1);will-change:transform}
+.card.held,.card.held .word{transition:none}
+.card.under{transform:translateY(9px) scale(.965)}
+.card .pic{display:block;position:relative;overflow:hidden;aspect-ratio:6/5;background:var(--deep)}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.card video{opacity:0}.card video.on{opacity:1}
+.card .verb{position:absolute;left:0;bottom:0;background:var(--plasma);font-weight:700;font-size:16px;padding:9px 16px 8px 14px;border-top-right-radius:20px}
+.card b{font:400 27px/1.1 Bagel,sans-serif;letter-spacing:-.01em;margin:13px 16px 0}
+.card .what{margin:4px 16px 0;line-height:1.35;min-height:2.7em;color:#5d3a41}
+.word{position:absolute;top:18px;padding:8px 18px 10px;border-radius:99px;font:400 34px/1 Bagel,sans-serif;color:#fff;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.word.love{left:16px;background:var(--cell);transform-origin:0 0}
+.word.pass{right:16px;background:var(--ink);transform-origin:100% 0}
+.d-acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:24px auto 0}
+.d-acts button{min-height:54px;border:2px solid var(--ink);border-radius:99px;background:none;font-weight:700;font-size:18px;padding:8px 12px}
+.d-acts #d-love,.d-acts #d-more{background:var(--cell);border-color:var(--cell);color:#fff}
+.d-note{display:flex;justify-content:center;align-items:center;gap:12px;min-height:48px;margin-top:8px;line-height:1.3;font-size:16px;font-weight:500}
+.d-note button{background:none;border:0;min-height:44px;padding:0 8px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.d-end h3{font-size:19px;margin:18px 0 10px}
+.d-end p{font-size:19px;font-weight:500;margin-top:14px}
+.few{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+.few button{background:none;border:0;padding:0;text-align:left;font-weight:700;font-size:15px;line-height:1.2;align-self:start}
+.few img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:6px}
+.few span{display:block;overflow-wrap:break-word}.few small{display:block;font-size:14px;font-weight:500;margin-top:2px}
+
 @media (max-width:860px){
   body{font-size:17px}
   /* The first piece should show without a scroll, so the hero takes about two thirds of a phone. */

@@ -25,4 +25,6 @@ for(const p of PIECES){
 }
 for(const p of PROJECTS){const a=addressOf(p);if(!made.has(a))page(a,p.name,p.text)}
 for(const f of fs.readdirSync(at(".")))if(f.endsWith(".html")&&!["index.html","404.html"].includes(f)&&!made.has(f.slice(0,-5)))fs.unlinkSync(at(f));
+// The votes count only for these names.
+fs.writeFileSync(new URL("worker/known.js",import.meta.url),"export default "+JSON.stringify(PIECES.map(p=>p.id+"\n").join(""))+";\n");
 console.log(`${made.size} pages`);

@@ -1,0 +1,8 @@
+/// The rules for a vote on bloody.work.
+Package {
+    name: "votes"
+    src: "src"
+    deps: []
+    caps: []
+    ffi: Ffi { symbols: ["vote_*"] }
+}

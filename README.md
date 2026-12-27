@@ -19,6 +19,8 @@ Use the form on [the page](https://bloody.work/#submit), or open an issue here w
 | `public/play/` | the pieces that run in the page, each with its licence |
 | `public/proof/` | our logs |
 | `public/stream/` | the bloodstream behind the title, in Blood |
+| `public/deck.js` | the stack of cards on phones, where people vote |
+| `worker/` | takes the votes: the rules in Blood (`src/votes.blood`), the way to the database in JavaScript (`index.js`) |
 | `wrangler.jsonc` | the Cloudflare setup |
 | `www/` | sends `www.bloody.work` to `bloody.work` |
 
@@ -36,6 +38,15 @@ blood build stream.root -o stream.wasm --emit cdylib --target wasm32-unknown-unk
 ```
 
 Then put the result into `stream.wasm`, and as base64 into `stream.js`.
+
+The rules for votes are built the same way, with Blood 0.0.23, from `worker/`:
+
+```sh
+blood test
+blood build votes -o votes.wasm --emit cdylib --target wasm32-unknown-unknown --release
+```
+
+The votes lie in a Cloudflare D1 database. `npx wrangler d1 execute bloody-work --local --file worker/schema.sql` makes one on your machine.
 
 `npx wrangler deploy` publishes the site.
 

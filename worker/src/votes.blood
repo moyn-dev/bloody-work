@@ -1,0 +1,100 @@
+/// The rules for a vote on bloody.work. The Worker around this only carries things to and from the database.
+///
+/// A vote is one line: a random number that stands for the phone, the piece, and one word.
+/// `11111111-2222-4333-8444-555555555555 aquarium like`
+namespace votes
+
+/// Votes one internet address may send in a day. Many phones can share one address, so it is generous.
+pub const A_DAY: u32 = 600
+
+const SPACE: u8 = 32
+const LINE: u8 = 10
+const DASH: u8 = 45
+
+fn hex(c: u8) -> bool { (c >= 48 && c <= 57) || (c >= 97 && c <= 102) }
+
+/// Are the 36 bytes at the start shaped like `8-4-4-4-12`?
+fn phone(text: [u8]) -> bool {
+    if text.len() < 36 { return false }
+    for i in 0..36 {
+        let dash = i == 8 || i == 13 || i == 18 || i == 23
+        if dash && text[i] != DASH { return false }
+        if !dash && !hex(text[i]) { return false }
+    }
+    true
+}
+
+/// Is `text[from..to]` one whole line of `known`? Every line there ends with a line break.
+fn listed(text: [u8], from: u64, to: u64, known: [u8]) -> bool {
+    let size = to - from
+    let start: u64 = 0
+    for i in 0..known.len() {
+        if known[i] != LINE { continue }
+        if i - start == size {
+            let same = true
+            for k in 0..size { if known[start + k] != text[from + k] { same = false } }
+            if same { return true }
+        }
+        start = i + 1
+    }
+    false
+}
+
+fn word(text: [u8], at: u64, a: u8, b: u8, c: u8, d: u8) -> bool {
+    text[at] == a && text[at + 1] == b && text[at + 2] == c && text[at + 3] == d
+}
+
+/// 1 for like, 2 for pass, 3 for undo, and 0 when the vote is not valid.
+/// `known` holds the name of every piece, one to a line.
+pub fn judge(text: [u8], known: [u8]) -> u32 {
+    let n = text.len()
+    if n < 43 || n > 120 || !phone(text) { return 0 }
+    let gap = n - 5
+    if text[36] != SPACE || text[gap] != SPACE { return 0 }
+    if !listed(text, 37, gap, known) { return 0 }
+    if word(text, gap + 1, 108, 105, 107, 101) { return 1 }
+    if word(text, gap + 1, 112, 97, 115, 115) { return 2 }
+    if word(text, gap + 1, 117, 110, 100, 111) { return 3 }
+    0
+}
+
+@export("vote_read")
+pub fn vote_read(text: [u8], known: [u8]) -> u32 { judge(text, known) }
+
+/// May this address send one more, after `sent` votes today?
+@export("vote_open")
+pub fn vote_open(sent: u32) -> u32 { if sent < A_DAY { 1 } else { 0 } }
+
+fn read(text: str) -> u32 {
+    let vote: [u8] = text
+    let known: [u8] = "aquarium\nbloody-mary\nclot\n"
+    judge(vote, known)
+}
+
+test "a like, a pass and an undo" {
+    assert read("11111111-2222-4333-8444-55555555abcd aquarium like") == 1
+    assert read("11111111-2222-4333-8444-55555555abcd bloody-mary pass") == 2
+    assert read("11111111-2222-4333-8444-55555555abcd clot undo") == 3
+}
+
+test "a piece must be on the list, whole" {
+    assert read("11111111-2222-4333-8444-55555555abcd aqua like") == 0
+    assert read("11111111-2222-4333-8444-55555555abcd aquariums like") == 0
+    assert read("11111111-2222-4333-8444-55555555abcd  like") == 0
+    assert read("11111111-2222-4333-8444-55555555abcd aquarium\nclot like") == 0
+}
+
+test "the phone and the word must be right" {
+    assert read("") == 0
+    assert read("aquarium like") == 0
+    assert read("11111111-2222-4333-8444-55555555ABCD aquarium like") == 0
+    assert read("11111111x2222-4333-8444-55555555abcd aquarium like") == 0
+    assert read("11111111-2222-4333-8444-55555555abcd aquarium love") == 0
+    assert read("11111111-2222-4333-8444-55555555abcd aquarium like ") == 0
+}
+
+test "an address has a limit" {
+    assert vote_open(0) == 1
+    assert vote_open(A_DAY - 1) == 1
+    assert vote_open(A_DAY) == 0
+}
