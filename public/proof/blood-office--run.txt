@@ -1,0 +1,35 @@
+# Blood Office 0.4.0 (commit b47d813), built from source with Blood 0.0.22 on an Apple M-chip Mac, in a sandbox without internet
+ok: built office.main -> blood-office        (3.2 MB, 11 seconds)
+
+# blood test
+ok listed=0 picked=42 executed=42 passed=42 failed=0 skipped=0 refused=0
+
+# Our own files, turned into other formats. All five worked.
+salad.md -> salad.docx, salad.md -> salad.pdf, shop.csv -> shop.xlsx, letter.docx (made by a Mac) -> letter.md and letter.pdf
+
+# LibreOffice opens our shop.xlsx and computes the same
+Item,Price,Count,Total
+Orange,0.8,13,10.4
+Fennel,1.9,3,5.7
+"Olives, black",4.5,2,9
+Sum,,,25.1
+Mean,,,8.36666667
+Broken,,,#DIV/0!
+
+# The formulas are still formulas in it
+<f>B2*C2</f><v>10.4</v>
+<f>B3*C3</f><v>5.7</v>
+<f>B4*C4</f><v>9</v>
+<f>SUM(D2:D4)</f><v>25.1</v>
+<f>AVERAGE(D2:D4)</f><v>8.36666667</v>
+<f>1/0</f><v>#DIV/0!</v>
+
+# LibreOffice opens our salad.docx with its headings, list, table and umlauts:
+Käse, Öl und Größe: umlauts matter.
+
+# The PDF loses the umlauts
+K?se, ?l und Gr??e: umlauts matter.
+
+# The MCP server answers and lists its tools (info, docs_read, docs_apply, sheet_read, ...). We called none of them.
+
+# The picture is the app's own window, drawn with its --headless-render. We did not type or click in it.
