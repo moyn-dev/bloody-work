@@ -3,7 +3,27 @@
 import fs from "node:fs";
 const at=f=>new URL("public/"+f,import.meta.url);
 const read=f=>fs.readFileSync(at(f),"utf8");
-const {PROJECTS,PIECES,NEWS,addressOf}=new Function(read("projects.js")+read("pieces.js")+read("news.js")+";return{PROJECTS,PIECES,NEWS,addressOf}")();
+// What the studio committed: one file for each project in entries/. They go on top of projects.js, as entries.js.
+{
+  const dir=new URL("entries/",import.meta.url),list=[];
+  for(const f of fs.existsSync(dir)?fs.readdirSync(dir).filter(f=>f.endsWith(".json")).sort():[]){
+    const e=JSON.parse(fs.readFileSync(new URL(f,dir),"utf8")),logs=Object.keys(e.proof).reverse();
+    for(const k of ["repo","name","group","result","text"])if(typeof e[k]!=="string"||!e[k])throw new Error(`entries/${f} has no ${k}`);
+    for(const l of logs){if(!/^[a-z0-9-]+\.txt$/.test(l))throw new Error(`entries/${f} names a log that can't be: ${l}`);fs.writeFileSync(at("proof/"+l),e.proof[l])}
+    const {repo,name,group,result,text,added}=e,entry={repo,name,group,result,text,...(added&&{added}),logs};
+    const id=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),img=e.picture?.file;
+    // The picture is shown once someone put it into public/img, with the one for shared links beside it.
+    if(img&&/^[a-z0-9-]+\.png$/.test(img)&&fs.existsSync(at("img/"+img))&&fs.existsSync(at(`img/share/${id}.jpg`))){
+      const b=fs.readFileSync(at("img/"+img));
+      entry.piece={id,...(added&&{added}),topics:"build",kind:"still",name,by:repo.split("/")[0],repo,img,ar:b.readUInt32BE(16)/b.readUInt32BE(20),alt:e.picture.alt,line:e.line||text,did:text}}
+    list.push(entry)}
+  fs.writeFileSync(at("entries.js"),`// Written by pages.mjs from entries/.
+for(const {piece,...e} of ${JSON.stringify(list)}){
+  const had=PROJECTS.find(p=>p.repo.toLowerCase()===e.repo.toLowerCase());
+  if(had)Object.assign(had,e,{repo:had.repo,added:had.added,logs:[...new Set([...e.logs,...had.logs])]});else PROJECTS.push(e);
+  if(piece&&!PIECES.some(p=>p.repo.toLowerCase()===e.repo.toLowerCase()))PIECES.push(piece)}
+`)}
+const {PROJECTS,PIECES,NEWS,addressOf}=new Function(read("projects.js")+read("pieces.js")+read("entries.js")+read("news.js")+";return{PROJECTS,PIECES,NEWS,addressOf}")();
 const home=read("index.html"),site="https://bloody.work/";
 const safe=s=>s.replaceAll("\u00ad","").replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const put=(html,from,to)=>{if(html.split(from).length!==2)throw new Error("index.html should hold this once: "+from);return html.replace(from,()=>to)};
