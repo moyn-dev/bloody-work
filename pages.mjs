@@ -10,7 +10,7 @@ const read=f=>fs.readFileSync(at(f),"utf8");
     const e=JSON.parse(fs.readFileSync(new URL(f,dir),"utf8")),logs=Object.keys(e.proof).reverse();
     for(const k of ["repo","name","group","result","text"])if(typeof e[k]!=="string"||!e[k])throw new Error(`entries/${f} has no ${k}`);
     for(const l of logs){if(!/^[a-z0-9-]+\.txt$/.test(l))throw new Error(`entries/${f} names a log that can't be: ${l}`);fs.writeFileSync(at("proof/"+l),e.proof[l])}
-    const {repo,name,group,result,text,added}=e,entry={repo,name,group,result,text,...(added&&{added}),logs};
+    const {repo,name,group,result,text,added}=e,stars=Number.isInteger(e.stars)&&{stars:e.stars},entry={repo,name,group,result,text,...stars,...(added&&{added}),logs};
     const id=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),img=e.picture?.file;
     // The picture is shown once someone put it into public/img, with the one for shared links beside it.
     if(img&&/^[a-z0-9-]+\.png$/.test(img)&&fs.existsSync(at("img/"+img))&&fs.existsSync(at(`img/share/${id}.jpg`))){
@@ -20,7 +20,7 @@ const read=f=>fs.readFileSync(at(f),"utf8");
   fs.writeFileSync(at("entries.js"),`// Written by pages.mjs from entries/.
 for(const {piece,...e} of ${JSON.stringify(list)}){
   const had=PROJECTS.find(p=>p.repo.toLowerCase()===e.repo.toLowerCase());
-  if(had)Object.assign(had,e,{repo:had.repo,added:had.added,logs:[...new Set([...e.logs,...had.logs])]});else PROJECTS.push(e);
+  if(had)Object.assign(had,e,{repo:had.repo,added:had.added,logs:[...new Set([...e.logs,...had.logs])]});else PROJECTS.push({stars:null,...e}); // null: nobody counted them
   if(piece&&!PIECES.some(p=>p.repo.toLowerCase()===e.repo.toLowerCase()))PIECES.push(piece)}
 `)}
 const {PROJECTS,PIECES,NEWS,addressOf}=new Function(read("projects.js")+read("pieces.js")+read("entries.js")+read("news.js")+";return{PROJECTS,PIECES,NEWS,addressOf}")();
