@@ -9,3 +9,6 @@ public/*.html
 public/feed.xml
 public/llms.txt
 worker/known.js
+
+public/entries.js
+public/proof/*--issue-*.txt

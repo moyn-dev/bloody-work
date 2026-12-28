@@ -18,6 +18,7 @@ Use the form on [the page](https://bloody.work/#submit), or open an issue here w
 | `public/img/share/` | the picture a shared link shows, 1200 by 630, one for each piece |
 | `share/home.html` | the picture a link to the home page shows, as a page to photograph |
 | `public/projects.js` | every project we tried, with the result |
+| `entries/` | one file for each project the studio's gallery app tried, `OWNER--REPO.json`; `pages.mjs` puts them on top of `projects.js` |
 | `public/play/` | the pieces that run in the page, each with its licence |
 | `public/proof/` | our logs |
 | `public/stream/` | the bloodstream behind the title, in Blood |
