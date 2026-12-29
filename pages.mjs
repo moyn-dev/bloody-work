@@ -12,8 +12,8 @@ const read=f=>fs.readFileSync(at(f),"utf8");
     for(const l of logs){if(!/^[a-z0-9-]+\.txt$/.test(l))throw new Error(`entries/${f} names a log that can't be: ${l}`);fs.writeFileSync(at("proof/"+l),e.proof[l])}
     const {repo,name,group,result,text,added}=e,stars=Number.isInteger(e.stars)&&{stars:e.stars},entry={repo,name,group,result,text,...stars,...(added&&{added}),logs};
     const id=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),img=e.picture?.file;
-    // The picture is shown once someone put it into public/img, with the one for shared links beside it.
-    if(img&&/^[a-z0-9-]+\.png$/.test(img)&&fs.existsSync(at("img/"+img))&&fs.existsSync(at(`img/share/${id}.jpg`))){
+    // The studio puts the picture into public/img before it commits the entry.
+    if(img&&/^[a-z0-9-]+\.png$/.test(img)&&fs.existsSync(at("img/"+img))){
       const b=fs.readFileSync(at("img/"+img));
       entry.piece={id,...(added&&{added}),topics:"build",kind:"still",name,by:repo.split("/")[0],repo,img,ar:b.readUInt32BE(16)/b.readUInt32BE(20),alt:e.picture.alt,line:e.line||text,did:text}}
     list.push(entry)}
@@ -40,7 +40,9 @@ function page(name,title,text,picture,alt){
 }
 const DO={play:"Play it right here.",film:"Watch it here.",still:"See it here.",away:"See it here, play it at the source.",drawn:"We tried it."};
 for(const p of PIECES){
-  const picture=`img/share/${p.id}.jpg`;if(!fs.existsSync(at(picture)))throw new Error("No share picture: "+picture+" (see README.md)");
+  // Entries from the studio have no share picture of their own, so a link shows the picture itself.
+  let picture=`img/share/${p.id}.jpg`;if(!fs.existsSync(at(picture))&&/\.png$/.test(p.img))picture="img/"+p.img;
+  if(!fs.existsSync(at(picture)))throw new Error("No share picture: "+picture+" (see README.md)");
   page(p.id,p.name,`${p.line} ${DO[p.kind]}`,picture,p.alt);
 }
 for(const p of PROJECTS){const a=addressOf(p);if(!made.has(a))page(a,p.name,p.text)}

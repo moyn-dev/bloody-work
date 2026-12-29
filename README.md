@@ -18,7 +18,7 @@ Use the form on [the page](https://bloody.work/#submit), or open an issue here w
 | `public/img/share/` | the picture a shared link shows, 1200 by 630, one for each piece |
 | `share/home.html` | the picture a link to the home page shows, as a page to photograph |
 | `public/projects.js` | every project we tried, with the result |
-| `entries/` | one file for each project the studio's gallery app tried, `OWNER--REPO.json`; `pages.mjs` puts them on top of `projects.js` |
+| `entries/` | one file for each project the studio's gallery app tried, `OWNER--REPO.json`, with its picture in `public/img/`; `pages.mjs` puts them on top of `projects.js` |
 | `public/play/` | the pieces that run in the page, each with its licence |
 | `public/proof/` | our logs |
 | `public/stream/` | the bloodstream behind the title, in Blood |
@@ -33,7 +33,7 @@ Use the form on [the page](https://bloody.work/#submit), or open an issue here w
 
 A piece with nothing to show has the kind `drawn` and an illustration: four flat inks (`#4d0716`, `#d3122a`, `#f3c9c4`, `#f6cf4b`), one clear scene, no words, no logos. We make them with Nano Banana 3. The site marks them as illustrations.
 
-A new piece needs a share picture: `ffmpeg -i public/img/NAME.jpg -vf "scale=1200:630:force_original_aspect_ratio=increase,crop=1200:630" -q:v 3 public/img/share/ID.jpg`.
+A piece added by hand needs a share picture: `ffmpeg -i public/img/NAME.jpg -vf "scale=1200:630:force_original_aspect_ratio=increase,crop=1200:630" -q:v 3 public/img/share/ID.jpg`.
 
 The home page has a share picture of its own. After a change to `share/home.html`, take a picture of it with Chrome (`--headless --allow-file-access-from-files --window-size=1200,630 --screenshot`) and save it as `public/img/home-share.jpg`. Give the file a new name when it changes: apps keep the old picture for a long time.
 
