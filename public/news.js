@@ -30,3 +30,5 @@ const NEWS=[
 {id:"heroui",at:"2026-12-26T23:42+01:00",to:"heroui",name:"BloodHeroUI comes in",text:"Buttons and menus from a library for apps, and you can press them here."},
 {id:"open",at:"2026-12-26T23:05+01:00",to:"aquarium",big:true,name:"Bloody Work opens",text:"64 projects on the first evening."}
 ];
+// What the studio published gets its line by itself, from its entry (pages.mjs).
+NEWS.push(...SENT);NEWS.sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)||(b.issue||0)-(a.issue||0));
