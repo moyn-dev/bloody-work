@@ -11,6 +11,7 @@ const read=f=>fs.readFileSync(at(f),"utf8");
     for(const k of ["repo","name","group","result","text"])if(typeof e[k]!=="string"||!e[k])throw new Error(`entries/${f} has no ${k}`);
     for(const l of logs){if(!/^[a-z0-9-]+\.txt$/.test(l))throw new Error(`entries/${f} names a log that can't be: ${l}`);fs.writeFileSync(at("proof/"+l),e.proof[l])}
     const {repo,name,group,result,text,added}=e,stars=Number.isInteger(e.stars)&&{stars:e.stars},entry={repo,name,group,result,text,...stars,...(added&&{added}),logs};
+    entry.news={at:e.tried,line:`${(e.line||text).replace(/\.$/,"")}. ${{Works:"We tried it, and it works.",Partly:"We tried it, and it works in part.",Untried:"We could not try it ourselves.","Does not build":"It did not build for us."}[result]??""}`.trim(),issue:+(e.issue?.match(/\d+$/)?.[0]??0)};
     const id=name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),img=e.picture?.file;
     // The studio puts the picture into public/img before it commits the entry.
     if(img&&/^[a-z0-9-]+\.png$/.test(img)&&fs.existsSync(at("img/"+img))){
@@ -18,9 +19,11 @@ const read=f=>fs.readFileSync(at(f),"utf8");
       entry.piece={id,...(added&&{added}),topics:"build",kind:"still",name,by:repo.split("/")[0],repo,img,ar:b.readUInt32BE(16)/b.readUInt32BE(20),alt:e.picture.alt,line:e.line||text,did:text}}
     list.push(entry)}
   fs.writeFileSync(at("entries.js"),`// Written by pages.mjs from entries/.
-for(const {piece,...e} of ${JSON.stringify(list)}){
+const SENT=[]; // their lines in the news; news.js puts them in order
+for(const {piece,news,...e} of ${JSON.stringify(list)}){
   const had=PROJECTS.find(p=>p.repo.toLowerCase()===e.repo.toLowerCase());
   if(had)Object.assign(had,e,{repo:had.repo,added:had.added,logs:[...new Set([...e.logs,...had.logs])]});else PROJECTS.push({stars:null,...e}); // null: nobody counted them
+  if(news.at)SENT.push({id:"sent-"+addressOf(e),at:had?news.at:e.added||news.at,to:addressOf(had||e),name:e.name+(had?", tried again":" comes in"),text:news.line,issue:news.issue});
   if(piece&&!PIECES.some(p=>p.repo.toLowerCase()===e.repo.toLowerCase()))PIECES.push(piece)}
 `)}
 const {PROJECTS,PIECES,NEWS,addressOf}=new Function(read("projects.js")+read("pieces.js")+read("entries.js")+read("news.js")+";return{PROJECTS,PIECES,NEWS,addressOf}")();
